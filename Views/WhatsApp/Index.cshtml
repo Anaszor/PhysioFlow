@@ -1,257 +1,287 @@
-@using PhysioClinic.Services.WhatsApp
+@model WhatsAppPageDto
+@using PhysioFlow.Application.Common.Interfaces
 @{
-    ViewData["Title"] = "إدارة أتمتة رسائل واتساب السحابية";
-    var settings = ViewBag.Settings as WhatsAppSettings ?? new WhatsAppSettings();
-    var status = ViewBag.Status as WhatsAppSessionStatus ?? new WhatsAppSessionStatus();
-    var qrCode = ViewBag.QrCode as string;
-    var pairingCode = ViewBag.PairingCode as string;
+    ViewData["Title"] = L["WhatsApp_Title"].Value;
+    var settings = Model.Settings;
+    var status = Model.Status;
+    var qrCode = Model.QrCode;
+
+    var statusClass = status.IsReady ? "badge-status-confirmed"
+                    : (status.Status == "qr_ready" || status.Status == "initializing" ? "badge-status-scheduled" : "badge-status-cancelled");
+    var statusText = status.IsReady ? L["UI_440"].Value
+                   : status.Status switch
+                   {
+                       "qr_ready" => L["UI_281"].Value,
+                       "initializing" => L["UI_390"].Value,
+                       "not_configured" => L["UI_225"].Value,
+                       _ => L["UI_468"].Value
+                   };
+    var senderBadgeClass = status.IsReady ? "badge-status-confirmed"
+                         : (settings.Enabled ? "badge-status-scheduled" : "badge-status-cancelled");
+    var senderBadgeText = status.IsReady ? L["UI_509"].Value
+                        : (settings.Enabled ? L["UI_361"].Value : L["UI_501"].Value);
 }
 
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+<div class="page-header">
     <div>
-        <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-success-subtle text-success p-2 rounded-circle fs-5 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
-                <i class="bi bi-whatsapp"></i>
-            </span>
-            <div>
-                <h3 class="fw-bold mb-0 text-dark">أتمتة رسائل واتساب السحابية</h3>
-                <p class="text-muted mb-0 small">خدمة مدمجة سحابياً 100% لإرسال تأكيدات وإشعارات المواعيد آلياً من الخادم دون الحاجة لأي برامج محلية</p>
-            </div>
-        </div>
+        <h1 class="page-title">@L["WhatsApp_Title"]</h1>
+        <p class="page-subtitle">@L["WhatsApp_Subtitle"]</p>
     </div>
 
-    <div class="d-flex gap-2">
-        <a asp-action="Index" class="btn btn-modern btn-modern-soft btn-sm">
-            <i class="bi bi-arrow-clockwise me-1"></i> فحص الاتصال وتحديث الحالة
-        </a>
-    </div>
+    <a asp-action="Index" class="btn-modern btn-modern-outline btn-sm">
+        <i class="bi bi-arrow-clockwise"></i>
+        <span>@L["UI_379"]</span>
+    </a>
 </div>
 
-<!-- Status Overview Cards -->
+<!-- 3 Compact Status Metric Cards -->
 <div class="row g-3 mb-4">
     <div class="col-md-4">
-        <div class="card-modern p-3 h-100">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="text-muted small fw-semibold">نوع المزود السحابي</span>
-                <span class="badge bg-primary-subtle text-primary px-2 py-1">Direct Cloud API</span>
+        <div class="metric-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <span class="metric-label">@L["UI_326"]</span>
+                <span class="clinical-token"><bdi dir="ltr">Cloud API</bdi></span>
             </div>
-            <h5 class="fw-bold text-dark mb-1">
-                <i class="bi bi-cloud-check-fill me-1 text-success"></i> @settings.Provider
-            </h5>
-            <small class="text-muted">يعمل مباشرة من السيرفر السحابي (MonsterASP)</small>
+            <div style="font-size: 20px; font-weight: 500; color: var(--text-primary);"><bdi dir="ltr">@settings.Provider</bdi></div>
+            <div class="metric-meta">@L["UI_219"]</div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card-modern p-3 h-100">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="text-muted small fw-semibold">حالة الربط والإرسال</span>
-                <span class="badge @(status.IsReady ? "bg-success" : (status.Status == "qr_ready" ? "bg-warning text-dark" : (status.Status == "not_configured" ? "bg-info text-dark" : "bg-secondary"))) px-2 py-1" id="badgeSessionStatus">
-                    @(status.IsReady ? "متصل وجاهز للإرسال 🟢" : (status.Status == "qr_ready" ? "بانتظار مسح رمز QR 🟡" : (status.Status == "not_configured" ? "بحاجة لإدخال المفاتيح ⚙️" : status.Status)))
-                </span>
+        <div class="metric-card">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="metric-label">@L["UI_391"]</span>
+                <span class="badge-status @statusClass" id="badgeSessionStatus">@statusText</span>
             </div>
-            <h5 class="fw-bold text-dark mb-1" id="textSessionPhone">
-                @(status.IsReady ? (status.Phone ?? settings.SenderNumber) : (status.Status == "qr_ready" ? "امسح الـ QR للربط" : "غير مربوط"))
-            </h5>
-            <small class="text-muted">
-                @(string.IsNullOrEmpty(settings.InstanceId) ? "لم يتم ضبط معرّف الحساب بعد" : $"معرّف الحساب: {settings.InstanceId}")
-            </small>
+            <div class="tabular" style="font-size: 18px; font-weight: 500; color: var(--text-primary);" id="textSessionPhone">
+                @if (status.IsReady)
+                {
+                    <span class="mono"><bdi dir="ltr">@(status.Phone ?? settings.SenderNumber)</bdi></span>
+                }
+                else if (status.Status == "qr_ready")
+                {
+                    <span>@L["UI_314"]</span>
+                }
+                else
+                {
+                    <span class="text-muted">@L["UI_348"]</span>
+                }
+            </div>
+            <div class="metric-meta text-truncate" title="@settings.InstanceId">
+                @if (string.IsNullOrEmpty(settings.InstanceId))
+                {
+                    <span>@L["UI_186"]</span>
+                }
+                else
+                {
+                    <span>@L["UI_463"] <span class="mono"><bdi dir="ltr">@settings.InstanceId</bdi></span></span>
+                }
+            </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card-modern p-3 h-100">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="text-muted small fw-semibold">رقم الإرسال المعتمد</span>
-                <span class="badge bg-success px-2 py-1">نشط</span>
+        <div class="metric-card">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="metric-label">@L["UI_251"]</span>
+                <span class="badge-status @senderBadgeClass">@senderBadgeText</span>
             </div>
-            <h5 class="fw-bold text-dark mb-1 dir-ltr text-end">@settings.SenderNumber</h5>
-            <small class="text-muted">اسم المرسل: @settings.ClinicName</small>
+            <div class="mono" style="font-size: 18px; font-weight: 500; color: var(--text-primary);"><bdi dir="ltr">@settings.SenderNumber</bdi></div>
+            <div class="metric-meta text-truncate">@L["UI_474"] @settings.ClinicName</div>
         </div>
     </div>
 </div>
 
 <div class="row g-4">
-    <!-- Cloud Configuration Card -->
+    <!-- Left/Start Column: Cloud Provider Configuration -->
     <div class="col-lg-6">
-        <div class="card-modern p-4 mb-4">
-            <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
-                <h5 class="fw-bold mb-0 text-dark">
-                    <i class="bi bi-sliders me-1 text-primary"></i> إعدادات المزود السحابي المباشر
-                </h5>
-                <span class="badge bg-light text-dark border">تحديث فوري</span>
+        <div class="card-modern mb-4">
+            <div class="card-modern-header">
+                <h2 class="card-modern-title">@L["UI_207"]</h2>
             </div>
 
-            <p class="text-muted small mb-3">
-                يتم الإرسال السحابي الآلي مباشرة عبر المزود (مثل <strong>Green-API</strong> أو <strong>UltraMsg</strong>) دون الحاجة لأي برامج على جهازك.
-            </p>
+            <div class="card-modern-body">
+                <p class="text-secondary small mb-3">
+                    @L["UI_218"] <bdi dir="ltr">Gateway</bdi> @L["UI_514"] <bdi dir="ltr">Green-API</bdi> @L["UI_514"] <bdi dir="ltr">UltraMsg</bdi> @L["UI_086"]
+                </p>
 
-            <form asp-action="SaveSettings" method="post">
-                @Html.AntiForgeryToken()
+                <form asp-action="SaveSettings" method="post">
+                    @Html.AntiForgeryToken()
 
-                <div class="mb-3">
-                    <label class="form-label small fw-semibold">المزود (Provider)</label>
-                    <select name="provider" id="providerSelect" class="form-select form-control-modern" onchange="toggleProviderFields()">
-                        <option value="Gateway" selected="@(settings.Provider == "Gateway")">بوابة الواتساب الخاصة بي (My WhatsApp Gateway)</option>
-                        <option value="GreenApi" selected="@(settings.Provider == "GreenApi")">Green-API (سحابي مباشر)</option>
-                        <option value="UltraMsg" selected="@(settings.Provider == "UltraMsg")">UltraMsg (سحابي مباشر)</option>
-                    </select>
-                </div>
-
-                <div class="mb-3" id="apiUrlDiv">
-                    <label class="form-label small fw-semibold">رابط البوابة (Gateway URL / Server URL)</label>
-                    <input type="text" name="apiUrl" id="inputApiUrl" value="@settings.ApiUrl" class="form-control form-control-modern dir-ltr" placeholder="https://xxx.trycloudflare.com أو http://localhost:2785" />
-                    <small class="text-muted">رابط خادم أتمتة الواتساب الخاص بك</small>
-                </div>
-
-                <div class="row g-2 mb-3">
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold" id="labelInstanceId">معرّف الجلسة (Session ID)</label>
-                        <input type="text" name="instanceId" value="@settings.InstanceId" class="form-control form-control-modern dir-ltr" placeholder="5566fa92-1d24-4599-8321-d38aec69f931" required />
+                    <div class="mb-3">
+                        <label class="form-label-modern" for="providerSelect">@L["UI_483"]</label>
+                        <select name="provider" id="providerSelect" class="form-select-modern" onchange="toggleProviderFields()">
+                            <option value="Gateway" selected="@(settings.Provider == "Gateway")">@L["UI_137"]</option>
+                            <option value="GreenApi" selected="@(settings.Provider == "GreenApi")">Green-API</option>
+                            <option value="UltraMsg" selected="@(settings.Provider == "UltraMsg")">UltraMsg</option>
+                        </select>
                     </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold" id="labelApiToken">مفتاح API الخاص بك (API Key)</label>
-                        <input type="password" name="apiToken" value="@settings.ApiToken" class="form-control form-control-modern dir-ltr" placeholder="owa_k1_..." required />
-                    </div>
-                </div>
 
-                <div class="row g-2 mb-3">
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">رقم هاتف العيادة المرسل</label>
-                        <input type="text" name="senderNumber" value="@settings.SenderNumber" class="form-control form-control-modern dir-ltr text-end" placeholder="+962786363593" required />
+                    <div class="mb-3" id="apiUrlDiv">
+                        <label class="form-label-modern" for="inputApiUrl">@L["UI_394"] (<bdi dir="ltr">Server URL</bdi>)</label>
+                        <input type="url" name="apiUrl" id="inputApiUrl" value="@settings.ApiUrl" class="form-control-modern ltr-input mono" placeholder="https://gateway.example.com" />
                     </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">اسم العيادة في الرسائل</label>
-                        <input type="text" name="clinicName" value="@settings.ClinicName" class="form-control form-control-modern" required />
-                    </div>
-                </div>
 
-                <div class="mb-3 p-3 bg-light rounded-3">
-                    <div class="form-check form-switch mb-2">
-                        <input class="form-check-input" type="checkbox" name="autoSendOnBooking" value="true" id="chkBooking" @(settings.AutoSendOnBooking ? "checked" : "") />
-                        <label class="form-check-label small fw-semibold" for="chkBooking">
-                            إرسال تأكيد الحجز للمريض تلقائياً عند حجز الجلسة
-                        </label>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label-modern" id="labelInstanceId">@L["UI_398"]</label>
+                            <input type="text" name="instanceId" value="@settings.InstanceId" class="form-control-modern ltr-input mono" placeholder="Session / Instance ID" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-modern" id="labelApiToken">@L["UI_421"] (<bdi dir="ltr">API Key</bdi>)</label>
+                            <input type="password" name="apiToken" value="@settings.ApiToken" class="form-control-modern ltr-input mono" placeholder="API Key" required />
+                        </div>
                     </div>
-                    <div class="form-check form-switch mb-0">
-                        <input class="form-check-input" type="checkbox" name="autoSendOnCancel" value="true" id="chkCancel" @(settings.AutoSendOnCancel ? "checked" : "") />
-                        <label class="form-check-label small fw-semibold" for="chkCancel">
-                            إرسال إشعار للمريض تلقائياً عند إلغاء الجلسة
-                        </label>
-                    </div>
-                </div>
 
-                <button type="submit" class="btn btn-modern btn-modern-primary w-100">
-                    <i class="bi bi-save me-1"></i> حفظ وتطبيق الإعدادات
-                </button>
-            </form>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label-modern">@L["UI_270"]</label>
+                            <input type="tel" name="senderNumber" value="@settings.SenderNumber" class="form-control-modern ltr-input mono" placeholder="+962786363593" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-modern">@L["UI_208"]</label>
+                            <input type="text" name="clinicName" value="@settings.ClinicName" class="form-control-modern" required />
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 mb-4" style="background-color: var(--bg-app); border: 1px solid var(--border-hairline);">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" name="autoSendOnBooking" value="true" id="chkBooking" @(settings.AutoSendOnBooking ? "checked" : "") />
+                            <label class="form-check-label small" style="color: var(--text-primary);" for="chkBooking">
+                                @L["UI_079"]
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="autoSendOnCancel" value="true" id="chkCancel" @(settings.AutoSendOnCancel ? "checked" : "") />
+                            <label class="form-check-label small" style="color: var(--text-primary);" for="chkCancel">
+                                @L["UI_088"]
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-modern btn-modern-primary w-100">
+                        <i class="bi bi-check2"></i>
+                        <span>@L["UI_235"]</span>
+                    </button>
+                </form>
+            </div>
         </div>
 
-        <!-- How to get free credentials box -->
-        <div class="card border-0 bg-light p-3 rounded-3">
-            <h6 class="fw-bold mb-2 text-dark">
-                <i class="bi bi-info-circle-fill text-info me-1"></i> كيف تحصل على مفاتيح الربط المجانية في دقيقتين؟
-            </h6>
-            <ol class="small text-muted mb-0 ps-3">
-                <li>ادخل وسجل مجاناً في موقع <strong><a href="https://green-api.com" target="_blank" class="text-decoration-none fw-semibold">Green-API.com</a></strong> (أو <a href="https://ultramsg.com" target="_blank" class="text-decoration-none fw-semibold">UltraMsg.com</a>).</li>
-                <li>ستحصل فوراً على حساب تجريبي مجاني يظهر لك فيه: <strong>IdInstance</strong> و <strong>ApiToken</strong>.</li>
-                <li>امسح رمز الـ QR الظاهر في لوحة تحكمهم بواسطة واتساب على هاتفك لمرة واحدة فقط.</li>
-                <li>انسخ الـ IdInstance والـ ApiToken والصقهما في النموذج أعلاه واضغط <strong>حفظ</strong>.</li>
+        <!-- Setup Guide -->
+        <div class="card-modern p-4">
+            <h2 class="card-modern-title mb-2">@L["UI_250"]</h2>
+            <ol class="small text-secondary mb-0 ps-3" style="line-height: 1.75;">
+                <li>@L["UI_321"] <a href="https://green-api.com" target="_blank" style="color: var(--accent);"><bdi dir="ltr">Green-API.com</bdi></a> @L["UI_514"] <a href="https://ultramsg.com" target="_blank" style="color: var(--accent);"><bdi dir="ltr">UltraMsg.com</bdi></a>.</li>
+                <li>@L["UI_220"] (<bdi dir="ltr">IdInstance</bdi>) @L["UI_403"] (<bdi dir="ltr">ApiToken</bdi>).</li>
+                <li>@L["UI_465"] <bdi dir="ltr">QR</bdi> @L["UI_087"]</li>
+                <li>@L["UI_029"]</li>
             </ol>
         </div>
     </div>
 
-    <!-- Right Column: QR Scan & Test Message -->
+    <!-- Right/End Column: QR Code & Test Message -->
     <div class="col-lg-6">
         @if (!status.IsReady)
         {
-            <!-- QR Code Card -->
-            <div class="card-modern p-4 mb-4 text-center border-2 border-primary-subtle" id="qrCardSection">
-                <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
-                    <h5 class="fw-bold mb-0 text-dark">
-                        <i class="bi bi-qr-code-scan text-success me-1"></i> امسح رمز الاستجابة السريعة (QR Code)
-                    </h5>
-                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="forceRefreshQr()" id="btnRefreshQr">
-                        <i class="bi bi-arrow-clockwise me-1"></i> تحديث الرمز
+            <div class="card-modern mb-4" id="qrCardSection">
+                <div class="card-modern-header">
+                    <h2 class="card-modern-title">@L["UI_358"] (<bdi dir="ltr">QR</bdi>)</h2>
+                    <button type="button" class="btn-modern btn-modern-outline btn-sm" onclick="forceRefreshQr()" id="btnRefreshQr">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        <span>@L["UI_409"]</span>
                     </button>
                 </div>
-                <p class="text-muted small mb-2">افتح واتساب في هاتفك ⬅️ <strong>الأجهزة المرتبطة</strong> ⬅️ <strong>ربط جهاز</strong> ⬅️ وجّه الكاميرا نحو الرمز التالي:</p>
 
-                <div class="d-flex flex-column align-items-center justify-content-center my-3" id="qrContainer" style="min-height: 250px;">
-                    <img src="@(string.IsNullOrEmpty(qrCode) ? "" : qrCode)" alt="WhatsApp QR Code" class="img-fluid rounded-3 shadow border bg-white p-3" style="max-width: 250px; display: @(string.IsNullOrEmpty(qrCode) ? "none" : "block");" id="qrImage" />
-                    
-                    <div id="qrLoadingSpinner" class="text-center py-4" style="display: @(string.IsNullOrEmpty(qrCode) ? "block" : "none");">
-                        <div class="spinner-border text-primary mb-2" role="status"></div>
-                        <div class="text-muted small fw-semibold">جاري جلب رمز الاستجابة السريعة المباشر من السيرفر السحابي...</div>
+                <div class="card-modern-body text-center">
+                    <p class="text-secondary small mb-3">
+                        @L["UI_004"]
+                    </p>
+
+                    <div class="d-flex flex-column align-items-center justify-content-center my-3" id="qrContainer" style="min-height: 220px;">
+                        <img src="@(string.IsNullOrEmpty(qrCode) ? "" : qrCode)" alt="@L["UI_335"]" class="img-fluid rounded-3 p-3 bg-white" style="max-width: 240px; border: 1px solid var(--border-hairline); display: @(string.IsNullOrEmpty(qrCode) ? "none" : "block");" id="qrImage" />
+
+                        <div id="qrLoadingSpinner" class="text-center py-4" style="display: @(string.IsNullOrEmpty(qrCode) && status.Status != "error" && status.Status != "not_configured" ? "block" : "none");">
+                            <div class="spinner-border text-accent mb-2" role="status"></div>
+                            <div class="text-muted small">@L["UI_149"]</div>
+                        </div>
+
+                        <div id="qrUnavailableState" class="text-center py-4 px-3" style="display: @(string.IsNullOrEmpty(qrCode) && (status.Status == "error" || status.Status == "not_configured") ? "block" : "none");">
+                            <div class="zone-avatar mx-auto mb-3" style="width: 44px; height: 44px;">
+                                <i class="bi bi-wifi-off"></i>
+                            </div>
+                            <div style="font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px;">
+                                @(status.Status == "not_configured" ? L["UI_117"].Value : L["UI_093"].Value)
+                            </div>
+                            <div class="text-muted small">@L["UI_006"]</div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="d-flex align-items-center justify-content-center gap-2 text-muted small">
-                    <span class="spinner-grow spinner-grow-sm text-success" role="status"></span>
-                    <span>يتجدد الرمز تلقائياً وبشكل حي حتى يكتمل الربط.</span>
+                    <div class="text-muted small" id="qrFooterHint">@L["UI_046"]</div>
                 </div>
             </div>
         }
 
         <!-- Test Message Card -->
-        <div class="card-modern p-4 mb-4">
-            <h5 class="fw-bold mb-3 text-dark border-bottom pb-2">
-                <i class="bi bi-send-fill me-1 text-primary"></i> إرسال رسالة واتساب تجريبية فورية
-            </h5>
-            <p class="text-muted small">
-                يمكنك تجربة إرسال رسالة فورية لأي رقم هاتف للتحقق من الاتصال ووصول الرسالة.
-            </p>
+        <div class="card-modern mb-4">
+            <div class="card-modern-header">
+                <h2 class="card-modern-title">@L["UI_240"]</h2>
+            </div>
 
-            <form asp-action="SendTest" method="post">
-                @Html.AntiForgeryToken()
-                <div class="mb-3">
-                    <label class="form-label small fw-semibold">رقم هاتف المستقبل</label>
-                    <input type="text" name="phone" value="@settings.SenderNumber" class="form-control form-control-modern dir-ltr text-end" placeholder="+962786363593 أو 0786363593" required />
-                    <small class="text-muted">يدعم الأرقام الأردنية (07XXXXXXXX أو +962) والدولية مباشرة.</small>
-                </div>
+            <div class="card-modern-body">
+                <form asp-action="SendTest" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label-modern">@L["UI_395"]</label>
+                        <input type="tel" name="phone" value="@settings.SenderNumber" class="form-control-modern ltr-input mono" placeholder="+962786363593" required />
+                        <small class="text-muted d-block mt-1">@L["UI_142"]</small>
+                    </div>
 
-                <div class="mb-3">
-                    <label class="form-label small fw-semibold">نص الرسالة</label>
-                    <textarea name="message" rows="3" class="form-control form-control-modern" required>مرحباً بك! هذه رسالة تجريبية من نظام أتمتة عيادة PhysioFlow عبر الواتساب السحابي 🌿✨</textarea>
-                </div>
+                    <div class="mb-3">
+                        <label class="form-label-modern">@L["UI_442"]</label>
+                        <textarea name="message" rows="3" class="form-control-modern" required>@L["UI_005"]</textarea>
+                    </div>
 
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-modern btn-modern-success flex-grow-1">
-                        <i class="bi bi-send-check me-1"></i> إرسال آلي عبر السحابة
-                    </button>
-                    <a href="https://wa.me/962786363593?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%83%20%D9%85%D9%86%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%81%D9%8A%D8%B2%D9%8A%D9%88%20%D9%81%D9%84%D9%88" target="_blank" class="btn btn-modern btn-modern-soft" title="فتح محادثة واتساب ويب مباشرة">
-                        <i class="bi bi-box-arrow-up-right me-1"></i> فتح WhatsApp Web
-                    </a>
-                </div>
-            </form>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn-modern btn-modern-primary flex-grow-1">
+                            <i class="bi bi-send"></i>
+                            <span>@L["UI_364"]</span>
+                        </button>
+                        <a href="https://wa.me/962786363593?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%86%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%81%D9%8A%D8%B2%D9%8A%D9%88%20%D9%81%D9%84%D9%88" target="_blank" class="btn-modern btn-modern-outline">
+                            <span>@L["UI_513"] <bdi dir="ltr">WhatsApp Web</bdi></span>
+                        </a>
+                    </div>
+                </form>
+            </div>
         </div>
 
-        <!-- Automation Features Info -->
-        <div class="card-modern p-4">
-            <h6 class="fw-bold mb-3 text-dark">
-                <i class="bi bi-lightning-charge-fill text-warning me-1"></i> ميزات الأتمتة المفعّلة في النظام
-            </h6>
-            <div class="list-group list-group-flush small">
-                <div class="list-group-item d-flex align-items-center justify-content-between px-0">
+        <!-- Automation Rules Summary -->
+        <div class="card-modern">
+            <div class="card-modern-header">
+                <h2 class="card-modern-title">@L["UI_212"]</h2>
+            </div>
+            <div class="card-modern-body d-flex flex-column gap-3">
+                <div class="d-flex align-items-start justify-content-between gap-3 pb-3 border-bottom" style="border-color: var(--border-hairline) !important;">
                     <div>
-                        <strong>تأكيد الحجز الفوري:</strong>
-                        <div class="text-muted">إرسال تفاصيل الموعد واسم الأخصائي ورقم الجلسة تلقائياً للمريض فور حجز الجلسة.</div>
+                        <div style="font-size: 14px; font-weight: 500;">@L["UI_407"]</div>
+                        <div class="small text-muted">@L["UI_013"]</div>
                     </div>
-                    <span class="badge bg-success-subtle text-success">تلقائي 100%</span>
+                    <span class="clinical-token clinical-token-ar">@L["UI_486"]</span>
                 </div>
-                <div class="list-group-item d-flex align-items-center justify-content-between px-0">
+
+                <div class="d-flex align-items-start justify-content-between gap-3 pb-3 border-bottom" style="border-color: var(--border-hairline) !important;">
                     <div>
-                        <strong>إشعار الإلغاء:</strong>
-                        <div class="text-muted">إرسال إشعار اعتذار وإلغاء للمريض مع سبب الإلغاء عند إلغاء الجلسة من الجدول.</div>
+                        <div style="font-size: 14px; font-weight: 500;">@L["UI_338"]</div>
+                        <div class="small text-muted">@L["UI_042"]</div>
                     </div>
-                    <span class="badge bg-success-subtle text-success">تلقائي 100%</span>
+                    <span class="clinical-token clinical-token-ar">@L["UI_486"]</span>
                 </div>
-                <div class="list-group-item d-flex align-items-center justify-content-between px-0">
+
+                <div class="d-flex align-items-start justify-content-between gap-3">
                     <div>
-                        <strong>زر التذكير بنقرة واحدة:</strong>
-                        <div class="text-muted">زر أخضر متاح في جدول المواعيد لإرسال تذكير فوري لأي مريض بنقرة زر.</div>
+                        <div style="font-size: 14px; font-weight: 500;">@L["UI_380"]</div>
+                        <div class="small text-muted">@L["UI_065"]</div>
                     </div>
-                    <span class="badge bg-info-subtle text-info">يدوي وسريع</span>
+                    <span class="clinical-token clinical-token-ar">@L["UI_511"]</span>
                 </div>
             </div>
         </div>
@@ -260,44 +290,87 @@
 
 @section Scripts {
     <script>
+        function toggleProviderFields() {
+            const provider = document.getElementById('providerSelect')?.value;
+            const apiUrlDiv = document.getElementById('apiUrlDiv');
+            if (apiUrlDiv) {
+                apiUrlDiv.style.display = provider === 'Gateway' ? 'block' : 'none';
+            }
+        }
+
+        function setQrViewState(state, qrSrc) {
+            const img = document.getElementById('qrImage');
+            const spinner = document.getElementById('qrLoadingSpinner');
+            const unavailable = document.getElementById('qrUnavailableState');
+            if (!img || !spinner || !unavailable) return;
+
+            if (state === 'qr' && qrSrc) {
+                img.src = qrSrc;
+                img.style.display = 'block';
+                spinner.style.display = 'none';
+                unavailable.style.display = 'none';
+            } else if (state === 'loading') {
+                img.style.display = 'none';
+                spinner.style.display = 'block';
+                unavailable.style.display = 'none';
+            } else {
+                img.style.display = 'none';
+                spinner.style.display = 'none';
+                unavailable.style.display = 'block';
+            }
+        }
+
         function updateQrAndStatus() {
             fetch('/WhatsApp/LiveStatus')
                 .then(res => res.json())
                 .then(data => {
                     if (data.isReady) {
                         window.location.reload();
-                    } else {
-                        const img = document.getElementById('qrImage');
-                        const spinner = document.getElementById('qrLoadingSpinner');
-                        if (data.qrCode && img) {
-                            img.src = data.qrCode;
-                            img.style.display = 'block';
-                            if (spinner) spinner.style.display = 'none';
+                        return;
+                    }
+
+                    const badge = document.getElementById('badgeSessionStatus');
+                    if (data.qrCode) {
+                        setQrViewState('qr', data.qrCode);
+                        if (badge) {
+                            badge.className = 'badge-status badge-status-scheduled';
+                            badge.innerText = '@L["UI_281"]';
                         }
-                        const badge = document.getElementById('badgeSessionStatus');
-                        if (badge && data.status) {
-                            if (data.status === 'qr_ready') {
-                                badge.className = 'badge bg-warning text-dark px-2 py-1';
-                                badge.innerText = 'بانتظار مسح رمز QR 🟡';
-                            }
+                    } else if (data.status === 'initializing') {
+                        setQrViewState('loading');
+                        if (badge) {
+                            badge.className = 'badge-status badge-status-scheduled';
+                            badge.innerText = '@L["UI_390"]';
+                        }
+                    } else {
+                        setQrViewState('unavailable');
+                        if (badge) {
+                            badge.className = 'badge-status badge-status-cancelled';
+                            badge.innerText = data.status === 'not_configured' ? '@L["UI_225"]' : '@L["UI_468"]';
                         }
                     }
                 })
-                .catch(err => console.log('Polling status...', err));
+                .catch(() => {
+                    setQrViewState('unavailable');
+                });
         }
 
         function forceRefreshQr() {
             const btn = document.getElementById('btnRefreshQr');
             if (btn) btn.disabled = true;
+            setQrViewState('loading');
             updateQrAndStatus();
             setTimeout(() => { if (btn) btn.disabled = false; }, 2000);
         }
 
+        document.addEventListener('DOMContentLoaded', () => {
+            toggleProviderFields();
+        });
+
         @if (!status.IsReady)
         {
             <text>
-            setInterval(updateQrAndStatus, 3000);
-            updateQrAndStatus();
+            setInterval(updateQrAndStatus, 10000);
             </text>
         }
     </script>

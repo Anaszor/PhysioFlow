@@ -1,330 +1,266 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using PhysioClinic.Data;
-using PhysioClinic.Models;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Localization;
+using PhysioClinic.Resources;
 using PhysioClinic.ViewModels;
+using PhysioFlow.Application.Common.Interfaces;
+using PhysioFlow.Application.Features.Users;
+using PhysioFlow.Domain.Enums;
+using PhysioFlow.Infrastructure.Identity;
 
-namespace PhysioClinic.Controllers
+namespace PhysioClinic.Controllers;
+
+public sealed class AccountController : Controller
 {
-    public class AccountController : Controller
+    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly IUserManagementService _userManagementService;
+    private readonly IAuditLogger _auditLogger;
+    private readonly IStringLocalizer<SharedResource> _localizer;
+
+    public AccountController(
+        UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager,
+        IUserManagementService userManagementService,
+        IAuditLogger auditLogger,
+        IStringLocalizer<SharedResource> localizer)
     {
-        private readonly UserManager<ApplicationUser> _userManager;
-        private readonly SignInManager<ApplicationUser> _signInManager;
-        private readonly RoleManager<IdentityRole> _roleManager;
-        private readonly PhysioDbContext _context;
+        _userManager = userManager;
+        _signInManager = signInManager;
+        _userManagementService = userManagementService;
+        _auditLogger = auditLogger;
+        _localizer = localizer;
+    }
 
-        public AccountController(
-            UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager,
-            RoleManager<IdentityRole> roleManager,
-            PhysioDbContext context)
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult Login(string? returnUrl = null)
+    {
+        if (User.Identity?.IsAuthenticated == true)
         {
-            _userManager = userManager;
-            _signInManager = signInManager;
-            _roleManager = roleManager;
-            _context = context;
+            return RedirectToAction("Index", "Dashboard");
         }
 
-        // GET: Account/Login
-        [HttpGet]
-        [AllowAnonymous]
-        public IActionResult Login(string? returnUrl = null)
+        ViewData["ReturnUrl"] = returnUrl;
+        return View(new LoginViewModel { ReturnUrl = returnUrl });
+    }
+
+    [HttpPost]
+    [AllowAnonymous]
+    [ValidateAntiForgeryToken]
+    [EnableRateLimiting("auth")]
+    public async Task<IActionResult> Login(LoginViewModel model, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
         {
-            if (User.Identity?.IsAuthenticated == true)
-            {
-                return RedirectToAction("Index", "Dashboard");
-            }
-
-            ViewData["ReturnUrl"] = returnUrl;
-            return View(new LoginViewModel { ReturnUrl = returnUrl });
-        }
-
-        // POST: Account/Login
-        [HttpPost]
-        [AllowAnonymous]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginViewModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
-
-            var user = await _userManager.FindByEmailAsync(model.Email);
-            if (user == null)
-            {
-                ModelState.AddModelError(string.Empty, "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
-                return View(model);
-            }
-
-            var result = await _signInManager.PasswordSignInAsync(
-                user.UserName!,
-                model.Password,
-                model.RememberMe,
-                lockoutOnFailure: false);
-
-            if (result.Succeeded)
-            {
-                var destination = (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
-                    ? model.ReturnUrl
-                    : Url.Action("Index", "Dashboard") ?? "/";
-
-                Response.ContentType = "text/html; charset=utf-8";
-                return LocalRedirect(destination);
-            }
-
-            if (result.IsLockedOut)
-            {
-                ModelState.AddModelError(string.Empty, "تم حظر الحساب مؤقتاً بسبب تكرار محاولات الدخول الخاطئة.");
-                return View(model);
-            }
-
-            ModelState.AddModelError(string.Empty, "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
             return View(model);
         }
 
-        // POST: Account/Logout
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Logout()
+        var user = await _userManager.FindByEmailAsync(model.Email.Trim());
+        if (user is null || !user.IsActive || user.IsDeleted)
         {
-            await _signInManager.SignOutAsync();
-            TempData["SuccessMessage"] = "تم تسجيل الخروج بنجاح.";
-            return RedirectToAction("Login", "Account");
+            await _auditLogger.LogAsync(
+                "LoginFailed",
+                "ApplicationUser",
+                null,
+                null,
+                new { Email = model.Email.Trim(), Reason = "NotFoundOrInactive" },
+                explicitUserEmail: model.Email.Trim(),
+                cancellationToken: cancellationToken);
+
+            ModelState.AddModelError(string.Empty, _localizer["Auth_InvalidCredentials"].Value);
+            return View(model);
         }
 
-        // GET: Account/AccessDenied
-        [HttpGet]
-        [AllowAnonymous]
-        public IActionResult AccessDenied()
+        var result = await _signInManager.PasswordSignInAsync(
+            user.UserName!,
+            model.Password,
+            model.RememberMe,
+            lockoutOnFailure: true);
+
+        if (result.Succeeded)
         {
-            return View();
-        }
-
-        // ==========================================
-        // Staff & Roles Management (Admin Only)
-        // ==========================================
-
-        // GET: Account/Users
-        [HttpGet]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> Users()
-        {
-            var users = await _userManager.Users
-                .Include(u => u.Therapist)
-                .OrderBy(u => u.CreatedAt)
-                .ToListAsync();
-
-            var list = new List<UserItemViewModel>();
-            foreach (var user in users)
-            {
-                var roles = await _userManager.GetRolesAsync(user);
-                list.Add(new UserItemViewModel
+            var lang = string.Equals(user.PreferredLanguage, "en", StringComparison.OrdinalIgnoreCase) ? "en" : "ar";
+            Response.Cookies.Append(
+                CookieRequestCultureProvider.DefaultCookieName,
+                CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(lang)),
+                new CookieOptions
                 {
-                    Id = user.Id,
-                    FullName = user.FullName,
-                    Email = user.Email ?? "",
-                    Role = roles.FirstOrDefault() ?? "بدون دور",
-                    RoleTitle = user.RoleTitle,
-                    TherapistId = user.TherapistId,
-                    LinkedTherapist = user.Therapist?.FullName,
-                    CreatedAt = user.CreatedAt
+                    Expires = DateTimeOffset.UtcNow.AddYears(1),
+                    HttpOnly = false,
+                    IsEssential = true,
+                    SameSite = SameSiteMode.Lax,
+                    Secure = Request.IsHttps
                 });
-            }
 
-            return View(list);
+            await _auditLogger.LogAsync(
+                "LoginSucceeded",
+                "ApplicationUser",
+                user.Id,
+                null,
+                new { user.Email, user.PreferredLanguage },
+                explicitUserId: user.Id,
+                explicitUserEmail: user.Email,
+                cancellationToken: cancellationToken);
+
+            var destination = !string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl)
+                ? model.ReturnUrl
+                : Url.Action("Index", "Dashboard") ?? "/";
+
+            Response.ContentType = "text/html; charset=utf-8";
+            return LocalRedirect(destination);
         }
 
-        // GET: Account/CreateUser
-        [HttpGet]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> CreateUser()
+        if (result.IsLockedOut)
         {
-            ViewBag.Therapists = await _context.Therapists.Where(t => t.IsActive).OrderBy(t => t.FullName).ToListAsync();
-            return View(new CreateStaffViewModel());
-        }
+            await _auditLogger.LogAsync(
+                "LoginLockedOut",
+                "ApplicationUser",
+                user.Id,
+                null,
+                new { user.Email },
+                explicitUserId: user.Id,
+                explicitUserEmail: user.Email,
+                cancellationToken: cancellationToken);
 
-        // POST: Account/CreateUser
-        [HttpPost]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateUser(CreateStaffViewModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                ViewBag.Therapists = await _context.Therapists.Where(t => t.IsActive).OrderBy(t => t.FullName).ToListAsync();
-                return View(model);
-            }
-
-            var existing = await _userManager.FindByEmailAsync(model.Email);
-            if (existing != null)
-            {
-                ModelState.AddModelError("Email", "هذا البريد الإلكتروني مسجل مسبقاً لمستخدم آخر.");
-                ViewBag.Therapists = await _context.Therapists.Where(t => t.IsActive).OrderBy(t => t.FullName).ToListAsync();
-                return View(model);
-            }
-
-            var user = new ApplicationUser
-            {
-                UserName = model.Email,
-                Email = model.Email,
-                FullName = model.FullName,
-                RoleTitle = model.RoleTitle ?? ClinicRoles.GetArabicTitle(model.Role),
-                TherapistId = model.Role == ClinicRoles.Doctor ? model.TherapistId : null,
-                EmailConfirmed = true,
-                CreatedAt = DateTime.UtcNow
-            };
-
-            var result = await _userManager.CreateAsync(user, model.Password);
-            if (!result.Succeeded)
-            {
-                foreach (var err in result.Errors)
-                {
-                    ModelState.AddModelError(string.Empty, err.Description);
-                }
-                ViewBag.Therapists = await _context.Therapists.Where(t => t.IsActive).OrderBy(t => t.FullName).ToListAsync();
-                return View(model);
-            }
-
-            if (!await _roleManager.RoleExistsAsync(model.Role))
-            {
-                await _roleManager.CreateAsync(new IdentityRole(model.Role));
-            }
-            await _userManager.AddToRoleAsync(user, model.Role);
-
-            TempData["SuccessMessage"] = $"تم إضافة المستخدم ({model.FullName}) وتعيين دور ({ClinicRoles.GetArabicTitle(model.Role)}) بنجاح.";
-            return RedirectToAction(nameof(Users));
-        }
-
-        // GET: Account/EditUser/5
-        [HttpGet]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> EditUser(string id)
-        {
-            if (string.IsNullOrWhiteSpace(id)) return NotFound();
-
-            var user = await _userManager.Users
-                .Include(u => u.Therapist)
-                .FirstOrDefaultAsync(u => u.Id == id);
-
-            if (user == null) return NotFound();
-
-            var roles = await _userManager.GetRolesAsync(user);
-            var currentRole = roles.FirstOrDefault() ?? ClinicRoles.Receptionist;
-
-            var model = new EditStaffViewModel
-            {
-                Id = user.Id,
-                FullName = user.FullName,
-                Email = user.Email ?? "",
-                Role = currentRole,
-                RoleTitle = user.RoleTitle,
-                TherapistId = user.TherapistId
-            };
-
-            ViewBag.Therapists = await _context.Therapists.OrderBy(t => t.FullName).ToListAsync();
+            ModelState.AddModelError(string.Empty, _localizer["Auth_LockedOut"].Value);
             return View(model);
         }
 
-        // POST: Account/EditUser/5
-        [HttpPost]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditUser(EditStaffViewModel model)
+        await _auditLogger.LogAsync(
+            "LoginFailed",
+            "ApplicationUser",
+            user.Id,
+            null,
+            new { user.Email, Reason = "InvalidPassword" },
+            explicitUserId: user.Id,
+            explicitUserEmail: user.Email,
+            cancellationToken: cancellationToken);
+
+        ModelState.AddModelError(string.Empty, _localizer["Auth_InvalidCredentials"].Value);
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout(CancellationToken cancellationToken)
+    {
+        await _auditLogger.LogAsync("Logout", "ApplicationUser", cancellationToken: cancellationToken);
+        await _signInManager.SignOutAsync();
+        TempData["SuccessMessage"] = _localizer["Auth_LogoutSuccess"].Value;
+        return RedirectToAction("Login", "Account");
+    }
+
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult AccessDenied()
+    {
+        return View();
+    }
+
+    [HttpGet]
+    [Authorize(Policy = Permissions.Users.Manage)]
+    public async Task<IActionResult> Users(int page = 1, CancellationToken cancellationToken = default)
+    {
+        var paged = await _userManagementService.GetStaffUsersAsync(page, 50, cancellationToken);
+        return View(paged);
+    }
+
+    [HttpGet]
+    [Authorize(Policy = Permissions.Users.Manage)]
+    public async Task<IActionResult> CreateUser(CancellationToken cancellationToken)
+    {
+        var model = await _userManagementService.GetCreateStaffPageAsync(cancellationToken);
+        return View(model);
+    }
+
+    [HttpPost]
+    [Authorize(Policy = Permissions.Users.Manage)]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateUser(CreateStaffRequest model, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
         {
-            if (!ModelState.IsValid)
-            {
-                ViewBag.Therapists = await _context.Therapists.OrderBy(t => t.FullName).ToListAsync();
-                return View(model);
-            }
-
-            var user = await _userManager.FindByIdAsync(model.Id);
-            if (user == null) return NotFound();
-
-            // Check if email changed and is taken
-            if (user.Email != model.Email)
-            {
-                var existing = await _userManager.FindByEmailAsync(model.Email);
-                if (existing != null && existing.Id != model.Id)
-                {
-                    ModelState.AddModelError("Email", "هذا البريد الإلكتروني مسجل مسبقاً لمستخدم آخر.");
-                    ViewBag.Therapists = await _context.Therapists.OrderBy(t => t.FullName).ToListAsync();
-                    return View(model);
-                }
-                user.Email = model.Email;
-                user.UserName = model.Email;
-            }
-
-            user.FullName = model.FullName;
-            user.RoleTitle = model.RoleTitle ?? ClinicRoles.GetArabicTitle(model.Role);
-            user.TherapistId = model.Role == ClinicRoles.Doctor ? model.TherapistId : null;
-
-            var updateResult = await _userManager.UpdateAsync(user);
-            if (!updateResult.Succeeded)
-            {
-                foreach (var err in updateResult.Errors)
-                {
-                    ModelState.AddModelError(string.Empty, err.Description);
-                }
-                ViewBag.Therapists = await _context.Therapists.OrderBy(t => t.FullName).ToListAsync();
-                return View(model);
-            }
-
-            // Update role if changed
-            var currentRoles = await _userManager.GetRolesAsync(user);
-            if (!currentRoles.Contains(model.Role))
-            {
-                await _userManager.RemoveFromRolesAsync(user, currentRoles);
-                if (!await _roleManager.RoleExistsAsync(model.Role))
-                {
-                    await _roleManager.CreateAsync(new IdentityRole(model.Role));
-                }
-                await _userManager.AddToRoleAsync(user, model.Role);
-            }
-
-            // Password reset if provided
-            if (!string.IsNullOrWhiteSpace(model.NewPassword))
-            {
-                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                var passResult = await _userManager.ResetPasswordAsync(user, token, model.NewPassword);
-                if (!passResult.Succeeded)
-                {
-                    foreach (var err in passResult.Errors)
-                    {
-                        ModelState.AddModelError(string.Empty, err.Description);
-                    }
-                    ViewBag.Therapists = await _context.Therapists.OrderBy(t => t.FullName).ToListAsync();
-                    return View(model);
-                }
-            }
-
-            TempData["SuccessMessage"] = $"تم تحديث بيانات المستخدم ({user.FullName}) بنجاح.";
-            return RedirectToAction(nameof(Users));
+            var pageData = await _userManagementService.GetCreateStaffPageAsync(cancellationToken);
+            model.Therapists = pageData.Therapists;
+            return View(model);
         }
 
-        // POST: Account/DeleteUser
-        [HttpPost]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteUser(string id)
+        var result = await _userManagementService.CreateStaffAsync(model, cancellationToken);
+        if (!result.Succeeded)
         {
-            var currentUser = await _userManager.GetUserAsync(User);
-            if (currentUser != null && currentUser.Id == id)
-            {
-                TempData["ErrorMessage"] = "لا يمكنك حذف حسابك الحالي أثناء تسجيل الدخول منه.";
-                return RedirectToAction(nameof(Users));
-            }
-
-            var user = await _userManager.FindByIdAsync(id);
-            if (user != null)
-            {
-                await _userManager.DeleteAsync(user);
-                TempData["SuccessMessage"] = "تم حذف حساب المستخدم بنجاح.";
-            }
-
-            return RedirectToAction(nameof(Users));
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            var pageData = await _userManagementService.GetCreateStaffPageAsync(cancellationToken);
+            model.Therapists = pageData.Therapists;
+            return View(model);
         }
+
+        TempData["SuccessMessage"] = _localizer["Users_CreatedSuccess"].Value;
+        return RedirectToAction(nameof(Users));
+    }
+
+    [HttpGet]
+    [Authorize(Policy = Permissions.Users.Manage)]
+    public async Task<IActionResult> EditUser(string id, CancellationToken cancellationToken)
+    {
+        var model = await _userManagementService.GetEditStaffPageAsync(id, cancellationToken);
+        if (model is null)
+        {
+            return NotFound();
+        }
+
+        return View(model);
+    }
+
+    [HttpPost]
+    [Authorize(Policy = Permissions.Users.Manage)]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditUser(EditStaffRequest model, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
+        {
+            var pageData = await _userManagementService.GetEditStaffPageAsync(model.Id, cancellationToken);
+            if (pageData is not null)
+            {
+                model.Therapists = pageData.Therapists;
+            }
+            return View(model);
+        }
+
+        var result = await _userManagementService.UpdateStaffAsync(model, cancellationToken);
+        if (!result.Succeeded)
+        {
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            var pageData = await _userManagementService.GetEditStaffPageAsync(model.Id, cancellationToken);
+            if (pageData is not null)
+            {
+                model.Therapists = pageData.Therapists;
+            }
+            return View(model);
+        }
+
+        TempData["SuccessMessage"] = _localizer["Users_UpdatedSuccess"].Value;
+        return RedirectToAction(nameof(Users));
+    }
+
+    [HttpPost]
+    [Authorize(Policy = Permissions.Users.Manage)]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteUser(string id, CancellationToken cancellationToken)
+    {
+        var result = await _userManagementService.SoftDeleteStaffAsync(id, cancellationToken);
+        if (!result.Succeeded)
+        {
+            TempData["ErrorMessage"] = result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value;
+        }
+        else
+        {
+            TempData["SuccessMessage"] = _localizer["Users_DeletedSuccess"].Value;
+        }
+
+        return RedirectToAction(nameof(Users));
     }
 }

@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Subtitle" xml:space="preserve"><value>العلاج الطبيعي والتأهيل</value></data>
+  <data name="Nav_ClinicWorkflow" xml:space="preserve"><value>العيادة وسير العمل</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>لوحة المتابعة</value></data>
+  <data name="Nav_Intake" xml:space="preserve"><value>تسجيل وتقييم مريض</value></data>
+  <data name="Nav_MySchedule" xml:space="preserve"><value>جدول جلساتي</value></data>
+  <data name="Nav_Appointments" xml:space="preserve"><value>جدول المواعيد</value></data>
+  <data name="Nav_BookSession" xml:space="preserve"><value>حجز موعد جلسة</value></data>
+  <data name="Nav_MedicalRecords" xml:space="preserve"><value>الملفات الطبية والتأهيل</value></data>
+  <data name="Nav_Patients" xml:space="preserve"><value>سجلات المرضى</value></data>
+  <data name="Nav_Therapists" xml:space="preserve"><value>الأخصائيون المعالجون</value></data>
+  <data name="Nav_Consultation" xml:space="preserve"><value>فحص وتشخيص سريري</value></data>
+  <data name="Nav_TreatmentPlans" xml:space="preserve"><value>الخطط العلاجية</value></data>
+  <data name="Nav_AdminSystem" xml:space="preserve"><value>إدارة النظام</value></data>
+  <data name="Nav_WhatsApp" xml:space="preserve"><value>بوابة واتساب</value></data>
+  <data name="Nav_StaffUsers" xml:space="preserve"><value>الموظفون والصلاحيات</value></data>
+  <data name="Nav_AuditLogs" xml:space="preserve"><value>سجل التدقيق الأمني</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>ملفي الشخصي</value></data>
+  <data name="Nav_SignOut" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Nav_SignIn" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Topbar_SearchPatient" xml:space="preserve"><value>بحث عن مريض</value></data>
+  <data name="Topbar_NewPatient" xml:space="preserve"><value>مريض جديد</value></data>
+  <data name="Topbar_BookSession" xml:space="preserve"><value>حجز جلسة</value></data>
+  <data name="Topbar_ClinicalExam" xml:space="preserve"><value>فحص سريري</value></data>
+  <data name="Topbar_TodaySessions" xml:space="preserve"><value>جلساتي اليوم</value></data>
+  <data name="Notif_Title" xml:space="preserve"><value>تنبيهات الجلسات</value></data>
+  <data name="Notif_Live" xml:space="preserve"><value>مباشر</value></data>
+  <data name="Notif_SoundOn" xml:space="preserve"><value>الصوت مفعّل</value></data>
+  <data name="Notif_Imminent" xml:space="preserve"><value>قادمة</value></data>
+  <data name="Notif_Waiting" xml:space="preserve"><value>في الانتظار</value></data>
+  <data name="Notif_LaterToday" xml:space="preserve"><value>لاحقاً اليوم</value></data>
+  <data name="Notif_NoImminent" xml:space="preserve"><value>لا توجد جلسات خلال الدقائق الـ 45 القادمة</value></data>
+  <data name="Notif_NoWaiting" xml:space="preserve"><value>لا يوجد مرضى في صالة الانتظار حالياً</value></data>
+  <data name="Notif_NoLater" xml:space="preserve"><value>لا توجد مواعيد أخرى مجدولة اليوم</value></data>
+  <data name="Notif_OpenSchedule" xml:space="preserve"><value>فتح جدول المواعيد</value></data>
+  <data name="Role_Admin" xml:space="preserve"><value>مدير النظام</value></data>
+  <data name="Role_Doctor" xml:space="preserve"><value>أخصائي معالج</value></data>
+  <data name="Role_Receptionist" xml:space="preserve"><value>موظف استقبال</value></data>
+  <data name="Role_Staff" xml:space="preserve"><value>طاقم العيادة</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Common_SaveChanges" xml:space="preserve"><value>حفظ التعديلات</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Common_Filter" xml:space="preserve"><value>تصفية</value></data>
+  <data name="Common_Reset" xml:space="preserve"><value>إعادة ضبط</value></data>
+  <data name="Common_All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Common_Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Common_Tomorrow" xml:space="preserve"><value>غداً</value></data>
+  <data name="Common_DayAfter" xml:space="preserve"><value>بعد غد</value></data>
+  <data name="Common_Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Common_Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Common_Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Common_Time" xml:space="preserve"><value>الوقت</value></data>
+  <data name="Common_Notes" xml:space="preserve"><value>الملاحظات</value></data>
+  <data name="Common_Male" xml:space="preserve"><value>ذكر</value></data>
+  <data name="Common_Female" xml:space="preserve"><value>أنثى</value></data>
+  <data name="Common_Years" xml:space="preserve"><value>سنة</value></data>
+  <data name="Common_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Common_Inactive" xml:space="preserve"><value>معطل</value></data>
+  <data name="Common_Completed" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="Common_Confirmed" xml:space="preserve"><value>حاضر</value></data>
+  <data name="Common_Scheduled" xml:space="preserve"><value>مجدول</value></data>
+  <data name="Common_Cancelled" xml:space="preserve"><value>ملغي</value></data>
+  <data name="Common_None" xml:space="preserve"><value>لا يوجد</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Common_Print" xml:space="preserve"><value>طباعة</value></data>
+  <data name="Common_Session" xml:space="preserve"><value>جلسة</value></data>
+  <data name="Common_ConsultationEval" xml:space="preserve"><value>استشارة وتقييم</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>تسجيل دخول الطاقم</value></data>
+  <data name="Auth_LoginSubtitle" xml:space="preserve"><value>أدخل البريد المهني وكلمة المرور للوصول إلى ملفات العيادة</value></data>
+  <data name="Auth_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Auth_RememberMe" xml:space="preserve"><value>تذكرني على هذا الجهاز</value></data>
+  <data name="Auth_SignInButton" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Auth_DemoAccounts" xml:space="preserve"><value>حسابات تجريبية</value></data>
+  <data name="Auth_ClickToFill" xml:space="preserve"><value>انقر للتعبئة</value></data>
+  <data name="Auth_StaffOnlyNotice" xml:space="preserve"><value>حسابات الدخول مخصصة لكوادر العيادة فقط. تُدار ملفات المرضى وجلساتهم من قِبل الاستقبال والفريق الطبي مباشرة.</value></data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
+  <data name="Auth_LockedOut" xml:space="preserve"><value>تم حظر الحساب مؤقتاً بسبب تكرار محاولات الدخول الخاطئة.</value></data>
+  <data name="Auth_LogoutSuccess" xml:space="preserve"><value>تم تسجيل الخروج بنجاح.</value></data>
+  <data name="Auth_AccessDeniedTitle" xml:space="preserve"><value>وصول غير مصرح به</value></data>
+  <data name="Auth_AccessDeniedDesc" xml:space="preserve"><value>ليس لديك صلاحية للوصول إلى هذه الصفحة.</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>ملخص جلسات اليوم وتقدم الخطط العلاجية</value></data>
+  <data name="Dashboard_TodaySessions" xml:space="preserve"><value>جلسات اليوم</value></data>
+  <data name="Dashboard_ActivePlans" xml:space="preserve"><value>البرامج العلاجية النشطة</value></data>
+  <data name="Dashboard_CompletedWeek" xml:space="preserve"><value>الجلسات المنجزة</value></data>
+  <data name="Dashboard_Last7Days" xml:space="preserve"><value>خلال آخر 7 أيام</value></data>
+  <data name="Dashboard_PatientRecords" xml:space="preserve"><value>سجلات المرضى</value></data>
+  <data name="Dashboard_ActiveTherapists" xml:space="preserve"><value>أخصائي نشط في العيادة</value></data>
+  <data name="Dashboard_TodaySchedule" xml:space="preserve"><value>جدول جلسات اليوم</value></data>
+  <data name="Dashboard_TodayScheduleSub" xml:space="preserve"><value>متابعة حضور المرضى وتوثيق الجلسات السريرية</value></data>
+  <data name="Dashboard_ViewSchedule" xml:space="preserve"><value>عرض الجدول</value></data>
+  <data name="Dashboard_NoSessionsToday" xml:space="preserve"><value>لا توجد جلسات مجدولة اليوم</value></data>
+  <data name="Dashboard_NoSessionsHint" xml:space="preserve"><value>يمكنك حجز أول جلسة في فترات اليوم المتاحة</value></data>
+  <data name="Dashboard_OngoingPlans" xml:space="preserve"><value>برامج التأهيل الجارية</value></data>
+  <data name="Dashboard_OngoingPlansSub" xml:space="preserve"><value>تقدم الجلسات المنجزة لكل خطة</value></data>
+  <data name="Dashboard_NoActivePlans" xml:space="preserve"><value>لا توجد برامج علاجية نشطة</value></data>
+  <data name="Dashboard_ManageStaff" xml:space="preserve"><value>إدارة الطاقم</value></data>
+  <data name="Dashboard_TherapistsRosterSub" xml:space="preserve"><value>الطاقم السريري المعتمد المتاح للحجز</value></data>
+  <data name="Appt_ScheduleTitle" xml:space="preserve"><value>جدول المواعيد</value></data>
+  <data name="Appt_MyScheduleTitle" xml:space="preserve"><value>جدول جلساتي اليومية</value></data>
+  <data name="Appt_ScheduleSub" xml:space="preserve"><value>إدارة مواعيد العيادة وتأكيد حضور المراجعين</value></data>
+  <data name="Appt_DoctorSub" xml:space="preserve"><value>متابعة المرضى وتوثيق الجلسات السريرية واعتماد تقارير التطور</value></data>
+  <data name="Appt_BookNew" xml:space="preserve"><value>حجز موعد جديد</value></data>
+  <data name="Appt_AllTherapists" xml:space="preserve"><value>جميع الأخصائيين</value></data>
+  <data name="Appt_NoAppointmentsDate" xml:space="preserve"><value>لا توجد مواعيد في</value></data>
+  <data name="Appt_Document" xml:space="preserve"><value>توثيق</value></data>
+  <data name="Appt_Arrived" xml:space="preserve"><value>وصل</value></data>
+  <data name="Appt_MedicalFile" xml:space="preserve"><value>الملف الطبي</value></data>
+  <data name="Appt_Report" xml:space="preserve"><value>تقرير</value></data>
+  <data name="Book_Title" xml:space="preserve"><value>حجز موعد جلسة</value></data>
+  <data name="Book_Subtitle" xml:space="preserve"><value>اختيار المريض والأخصائي والفترة الزمنية المتاحة دون تعارض</value></data>
+  <data name="Book_BackToSchedule" xml:space="preserve"><value>العودة للمواعيد</value></data>
+  <data name="Book_PatientAndPlan" xml:space="preserve"><value>المريض والبرنامج العلاجي</value></data>
+  <data name="Book_RegisterNewPatient" xml:space="preserve"><value>تسجيل مريض جديد</value></data>
+  <data name="Book_Patient" xml:space="preserve"><value>المريض</value></data>
+  <data name="Book_SearchPlaceholder" xml:space="preserve"><value>ابحث بالاسم أو رقم الجوال</value></data>
+  <data name="Book_TreatmentPlan" xml:space="preserve"><value>الخطة العلاجية</value></data>
+  <data name="Book_PreSessionNotes" xml:space="preserve"><value>ملاحظات قبل الجلسة (اختياري)</value></data>
+  <data name="Book_PreSessionPlaceholder" xml:space="preserve"><value>توجيهات أو ملاحظات إدارية</value></data>
+  <data name="Book_TherapistAndDate" xml:space="preserve"><value>الأخصائي والتاريخ</value></data>
+  <data name="Book_Therapist" xml:space="preserve"><value>الأخصائي المعالج</value></data>
+  <data name="Book_SessionDate" xml:space="preserve"><value>تاريخ الجلسة</value></data>
+  <data name="Book_AvailableSlots" xml:space="preserve"><value>الفترة الزمنية المتاحة</value></data>
+  <data name="Book_Duration60" xml:space="preserve"><value>مدة الجلسة 60 دقيقة</value></data>
+  <data name="Book_MorningPeriod" xml:space="preserve"><value>الفترة الصباحية</value></data>
+  <data name="Book_AfternoonPeriod" xml:space="preserve"><value>فترة الظهيرة والعصر</value></data>
+  <data name="Book_EveningPeriod" xml:space="preserve"><value>الفترة المسائية</value></data>
+  <data name="Book_Summary" xml:space="preserve"><value>ملخص الحجز</value></data>
+  <data name="Book_NotSelected" xml:space="preserve"><value>لم يتم التحديد</value></data>
+  <data name="Book_ChooseSlot" xml:space="preserve"><value>اختر فترة زمنية</value></data>
+  <data name="Book_ConfirmButton" xml:space="preserve"><value>تأكيد حجز الموعد</value></data>
+  <data name="Book_Minutes60" xml:space="preserve"><value>60 دقيقة</value></data>
+  <data name="Patients_Title" xml:space="preserve"><value>سجلات المرضى</value></data>
+  <data name="Patients_Subtitle" xml:space="preserve"><value>ملفات المراجعين والتاريخ المرضي والخطط العلاجية</value></data>
+  <data name="Patients_SearchPlaceholder" xml:space="preserve"><value>بحث بالاسم أو رقم الجوال أو الهوية</value></data>
+  <data name="Patients_AgeGender" xml:space="preserve"><value>العمر والجنس</value></data>
+  <data name="Patients_Occupation" xml:space="preserve"><value>المهنة</value></data>
+  <data name="Patients_LatestInjury" xml:space="preserve"><value>آخر إصابة مسجلة</value></data>
+  <data name="Patients_ActivePlans" xml:space="preserve"><value>الخطط النشطة</value></data>
+  <data name="Patients_Visits" xml:space="preserve"><value>الزيارات</value></data>
+  <data name="Patients_File" xml:space="preserve"><value>الملف</value></data>
+  <data name="Patients_CreateTitle" xml:space="preserve"><value>تسجيل ملف مريض جديد</value></data>
+  <data name="Patients_EditTitle" xml:space="preserve"><value>تعديل بيانات المريض</value></data>
+  <data name="Patients_FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Patients_Phone" xml:space="preserve"><value>رقم الجوال</value></data>
+  <data name="Patients_Gender" xml:space="preserve"><value>الجنس</value></data>
+  <data name="Patients_DateOfBirth" xml:space="preserve"><value>تاريخ الميلاد</value></data>
+  <data name="Patients_NationalId" xml:space="preserve"><value>الرقم الوطني أو الإقامة</value></data>
+  <data name="Patients_EmergencyContact" xml:space="preserve"><value>جهة اتصال الطوارئ</value></data>
+  <data name="Patients_CreatedSuccess" xml:space="preserve"><value>تم تسجيل المريض بنجاح.</value></data>
+  <data name="Patients_UpdatedSuccess" xml:space="preserve"><value>تم تحديث بيانات المريض بنجاح.</value></data>
+  <data name="Patients_DeletedSuccess" xml:space="preserve"><value>تمت أرشفة سجل المريض بنجاح.</value></data>
+  <data name="Intake_Title" xml:space="preserve"><value>استبيان تقييم الإصابة</value></data>
+  <data name="Intake_Subtitle" xml:space="preserve"><value>تسجيل بيانات المريض وتحديد موضع الألم تشريحياً وقياس شدته قبل الفحص السريري</value></data>
+  <data name="Intake_CreatedSuccess" xml:space="preserve"><value>تم حفظ نموذج التقييم الأولي بنجاح.</value></data>
+  <data name="Consult_Title" xml:space="preserve"><value>الفحص والاستشارة السريرية</value></data>
+  <data name="Consult_Subtitle" xml:space="preserve"><value>توثيق المدى الحركي والقوة العضلية واعتماد التشخيص السريري</value></data>
+  <data name="Consultations_CreatedSuccess" xml:space="preserve"><value>تم حفظ الفحص السريري بنجاح. يمكنك الآن إعداد الخطة العلاجية.</value></data>
+  <data name="Plans_Title" xml:space="preserve"><value>الخطط العلاجية</value></data>
+  <data name="Plans_Subtitle" xml:space="preserve"><value>متابعة برامج التأهيل والأساليب المعتمدة وتقدم الجلسات</value></data>
+  <data name="Plans_New" xml:space="preserve"><value>خطة علاجية جديدة</value></data>
+  <data name="Plans_CreatedSuccess" xml:space="preserve"><value>تم إنشاء الخطة العلاجية بنجاح.</value></data>
+  <data name="Plans_SessionIncremented" xml:space="preserve"><value>تم تحديث عدد الجلسات المنجزة.</value></data>
+  <data name="Therapists_Title" xml:space="preserve"><value>الأخصائيون المعالجون</value></data>
+  <data name="Therapists_Subtitle" xml:space="preserve"><value>إدارة طاقم العلاج الطبيعي والتخصصات وألوان تمييز الجدول</value></data>
+  <data name="Therapists_Add" xml:space="preserve"><value>إضافة أخصائي</value></data>
+  <data name="Therapists_Specialization" xml:space="preserve"><value>التخصص</value></data>
+  <data name="Therapists_CreatedSuccess" xml:space="preserve"><value>تمت إضافة الأخصائي المعالج بنجاح.</value></data>
+  <data name="Therapists_UpdatedSuccess" xml:space="preserve"><value>تم تحديث بيانات الأخصائي بنجاح.</value></data>
+  <data name="Therapists_StatusToggled" xml:space="preserve"><value>تم تحديث حالة الأخصائي.</value></data>
+  <data name="Therapists_DeletedSuccess" xml:space="preserve"><value>تمت أرشفة ملف الأخصائي بنجاح.</value></data>
+  <data name="Therapists_DeactivatedSuccess" xml:space="preserve"><value>تم إيقاف تفعيل الأخصائي للحفاظ على السجلات الطبية المرتبطة به.</value></data>
+  <data name="Users_Title" xml:space="preserve"><value>الطاقم والصلاحيات</value></data>
+  <data name="Users_Subtitle" xml:space="preserve"><value>إدارة حسابات الأطباء وموظفي الاستقبال ومسؤولي النظام</value></data>
+  <data name="Users_Add" xml:space="preserve"><value>إضافة موظف</value></data>
+  <data name="Users_CreatedSuccess" xml:space="preserve"><value>تم إنشاء حساب الموظف بنجاح.</value></data>
+  <data name="Users_UpdatedSuccess" xml:space="preserve"><value>تم تحديث حساب الموظف بنجاح.</value></data>
+  <data name="Users_DeletedSuccess" xml:space="preserve"><value>تم تعطيل وأرشفة حساب الموظف.</value></data>
+  <data name="WhatsApp_Title" xml:space="preserve"><value>رسائل واتساب الآلية</value></data>
+  <data name="WhatsApp_Subtitle" xml:space="preserve"><value>إعداد الربط السحابي وإرسال تأكيدات وتذكيرات المواعيد للمرضى</value></data>
+  <data name="WhatsApp_SessionStarted" xml:space="preserve"><value>تم إرسال طلب تهيئة جلسة واتساب.</value></data>
+  <data name="WhatsApp_SettingsSaved" xml:space="preserve"><value>تم حفظ إعدادات بوابة واتساب بنجاح.</value></data>
+  <data name="WhatsApp_PairingGenerated" xml:space="preserve"><value>تم إصدار رمز الربط بنجاح.</value></data>
+  <data name="WhatsApp_TestSent" xml:space="preserve"><value>تم إرسال الرسالة التجريبية بنجاح.</value></data>
+  <data name="WhatsApp_OutboxRetried" xml:space="preserve"><value>تمت إعادة جدولة الرسائل المتعثرة بنجاح.</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>الملف الشخصي وأمان الحساب</value></data>
+  <data name="Profile_Subtitle" xml:space="preserve"><value>إدارة بياناتك الشخصية، اللغة، الصورة الشخصية، وأمان الحساب.</value></data>
+  <data name="Profile_Photo" xml:space="preserve"><value>الصورة الشخصية</value></data>
+  <data name="Profile_Upload" xml:space="preserve"><value>رفع صورة</value></data>
+  <data name="Profile_Remove" xml:space="preserve"><value>حذف</value></data>
+  <data name="Profile_PersonalInfo" xml:space="preserve"><value>المعلومات الشخصية والتفضيلات</value></data>
+  <data name="Profile_JobTitle" xml:space="preserve"><value>المسمى الوظيفي</value></data>
+  <data name="Profile_PreferredLanguage" xml:space="preserve"><value>اللغة المفضلة</value></data>
+  <data name="Profile_TimeZone" xml:space="preserve"><value>المنطقة الزمنية</value></data>
+  <data name="Profile_EmailNotifications" xml:space="preserve"><value>تفعيل إشعارات البريد الإلكتروني</value></data>
+  <data name="Profile_EmailSection" xml:space="preserve"><value>تغيير البريد الإلكتروني</value></data>
+  <data name="Profile_Current" xml:space="preserve"><value>الحالي:</value></data>
+  <data name="Profile_NewEmail" xml:space="preserve"><value>البريد الإلكتروني الجديد</value></data>
+  <data name="Profile_CurrentPassword" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+  <data name="Profile_RequestVerification" xml:space="preserve"><value>طلب التحقق</value></data>
+  <data name="Profile_ChangePassword" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="Profile_NewPassword" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="Profile_ConfirmNewPassword" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
+  <data name="Profile_UpdatePassword" xml:space="preserve"><value>تحديث كلمة المرور</value></data>
+  <data name="Profile_MfaSessions" xml:space="preserve"><value>المصادقة الثنائية والجلسات</value></data>
+  <data name="Profile_SignOutOthers" xml:space="preserve"><value>تسجيل الخروج من جميع الأجهزة الأخرى</value></data>
+  <data name="Profile_UpdatedSuccess" xml:space="preserve"><value>تم حفظ إعدادات الملف الشخصي بنجاح.</value></data>
+  <data name="Profile_PasswordChangedSuccess" xml:space="preserve"><value>تم تغيير كلمة المرور وإنهاء الجلسات الأخرى.</value></data>
+  <data name="Profile_EmailChangeRequested" xml:space="preserve"><value>تم إنشاء رمز التحقق للبريد الإلكتروني الجديد.</value></data>
+  <data name="Profile_EmailConfirmedSuccess" xml:space="preserve"><value>تم تأكيد وتحديث البريد الإلكتروني بنجاح.</value></data>
+  <data name="Profile_AvatarRequired" xml:space="preserve"><value>يرجى اختيار صورة صالحة (JPEG أو PNG أو WebP).</value></data>
+  <data name="Profile_AvatarUpdatedSuccess" xml:space="preserve"><value>تم تحديث الصورة الشخصية بنجاح.</value></data>
+  <data name="Profile_AvatarRemovedSuccess" xml:space="preserve"><value>تم حذف الصورة الشخصية.</value></data>
+  <data name="Profile_MfaEnabledSuccess" xml:space="preserve"><value>تم تفعيل المصادقة الثنائية. يرجى حفظ رموز الاسترداد في مكان آمن.</value></data>
+  <data name="Profile_MfaDisabledSuccess" xml:space="preserve"><value>تم تعطيل المصادقة الثنائية.</value></data>
+  <data name="Profile_SessionsRevokedSuccess" xml:space="preserve"><value>تم إنهاء جميع الجلسات النشطة الأخرى بنجاح.</value></data>
+  <data name="AuditLogs_Title" xml:space="preserve"><value>سجل التدقيق الأمني والعمليات</value></data>
+  <data name="AuditLogs_Subtitle" xml:space="preserve"><value>سجل غير قابل للتعديل للأحداث الأمنية والعمليات الطبية.</value></data>
+  <data name="AuditLogs_Timestamp" xml:space="preserve"><value>الوقت (UTC)</value></data>
+  <data name="AuditLogs_User" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="AuditLogs_Action" xml:space="preserve"><value>الإجراء</value></data>
+  <data name="AuditLogs_Entity" xml:space="preserve"><value>الكيان</value></data>
+  <data name="AuditLogs_IpAddress" xml:space="preserve"><value>عنوان IP</value></data>
+  <data name="AuditLogs_CorrelationId" xml:space="preserve"><value>معرّف التتبع</value></data>
+  <data name="AuditLogs_Empty" xml:space="preserve"><value>لا توجد سجلات تدقيق مطابقة.</value></data>
+  <data name="Appointments_BookedSuccess" xml:space="preserve"><value>تم حجز الموعد بنجاح.</value></data>
+  <data name="Appointments_CompletedSuccess" xml:space="preserve"><value>تم توثيق وإتمام الجلسة بنجاح.</value></data>
+  <data name="Appointments_ConfirmedSuccess" xml:space="preserve"><value>تم تأكيد حضور المريض.</value></data>
+  <data name="Appointments_CancelledSuccess" xml:space="preserve"><value>تم إلغاء الموعد.</value></data>
+  <data name="Appointments_ReminderQueued" xml:space="preserve"><value>تمت إضافة تذكير واتساب إلى قائمة الإرسال.</value></data>
+  <data name="Appointments_UpdatedSuccess" xml:space="preserve"><value>تم تحديث بيانات الموعد بنجاح.</value></data>
+  <data name="Appointments_DeletedSuccess" xml:space="preserve"><value>تمت أرشفة الموعد بنجاح.</value></data>
+  <data name="Error_ConcurrencyConflict" xml:space="preserve"><value>تم تعديل هذا السجل بواسطة مستخدم آخر. يرجى التحديث والمحاولة مجدداً.</value></data>
+  <data name="Error_NotFound" xml:space="preserve"><value>السجل المطلوب غير موجود.</value></data>
+  <data name="Error_Forbidden" xml:space="preserve"><value>ليس لديك صلاحية لتنفيذ هذا الإجراء.</value></data>
+  <data name="Error_DomainValidation" xml:space="preserve"><value>البيانات المدخلة غير صالحة.</value></data>
+  <data name="Error_RequestCancelled" xml:space="preserve"><value>تم إلغاء الطلب.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>حدث خطأ غير متوقع. يرجى المحاولة لاحقاً.</value></data>
+  <data name="Error_OperationFailed" xml:space="preserve"><value>تعذر إتمام العملية المطلوبة.</value></data>
+  <data name="Error_ValidationFailed" xml:space="preserve"><value>يرجى التحقق من الحقول المطلوبة والمحاولة مجدداً.</value></data>
+  <data name="UI_001" xml:space="preserve"><value>حسابات الدخول مخصصة لكوادر العيادة فقط (المدير، الأخصائي، الاستقبال). لا يمتلك المرضى حسابات دخول، وتُدار ملفاتهم من قِبل الفريق الطبي مباشرة.</value></data>
+  <data name="UI_002" xml:space="preserve"><value>حدث خطأ غير متوقع أثناء معالجة طلبك. يرجى المحاولة مرة أخرى أو العودة إلى لوحة المتابعة.</value></data>
+  <data name="UI_003" xml:space="preserve"><value>هذا الإجراء مخصص لأدوار وظيفية محددة داخل العيادة مثل الأطباء المعالجين أو مديري النظام.</value></data>
+  <data name="UI_004" xml:space="preserve"><value>افتح واتساب في هاتفك، انتقل إلى الأجهزة المرتبطة ثم ربط جهاز، ووجّه الكاميرا نحو الرمز.</value></data>
+  <data name="UI_005" xml:space="preserve"><value>مرحباً، هذه رسالة تجريبية من نظام عيادة PhysioFlow للتحقق من ربط رسائل واتساب.</value></data>
+  <data name="UI_006" xml:space="preserve"><value>تحقق من رابط البوابة ومفاتيح الربط في النموذج المجاور ثم انقر تحديث الرمز</value></data>
+  <data name="UI_007" xml:space="preserve"><value>كمادات باردة 15 دقيقة بعد الجلسة وتجنب الجلوس أكثر من 45 دقيقة متواصلة</value></data>
+  <data name="UI_008" xml:space="preserve"><value>يوقّع المريض أو ولي أمره باللمس أو الفأرة لتأكيد إتمام الجلسة</value></data>
+  <data name="UI_009" xml:space="preserve"><value>تقرير صادر وموثق في السجل الطبي لمركز فيزيو فلو · رمز التحقق</value></data>
+  <data name="UI_010" xml:space="preserve"><value>انقر على المجسم التشريحي أو اختر المنطقة المصابة من القائمة</value></data>
+  <data name="UI_011" xml:space="preserve"><value>تُنشأ الخطة العلاجية من قِبل الطبيب المعالج بعد جلسة الفحص</value></data>
+  <data name="UI_012" xml:space="preserve"><value>تحديد عدد الجلسات وأساليب العلاج والبرنامج المنزلي للمريض</value></data>
+  <data name="UI_013" xml:space="preserve"><value>إرسال تفاصيل الموعد واسم الأخصائي للمريض عند تسجيل الحجز</value></data>
+  <data name="UI_014" xml:space="preserve"><value>ابدأ بتسجيل أول مريض لإدخال التقييم السريري وحجز الجلسات</value></data>
+  <data name="UI_015" xml:space="preserve"><value>الانزلاق الغضروفي القطني L5-S1 أو تمزق جزئي في وتر الكتف</value></data>
+  <data name="UI_016" xml:space="preserve"><value>تقليل الألم، استعادة المدى الحركي، العودة للنشاط اليومي</value></data>
+  <data name="UI_017" xml:space="preserve"><value>جرّب عبارة بحث مختلفة أو امسح التصفية لعرض جميع السجلات</value></data>
+  <data name="UI_018" xml:space="preserve"><value>أنشئ خطة علاجية بعد جلسة الفحص السريري لمتابعة الجلسات</value></data>
+  <data name="UI_019" xml:space="preserve"><value>اختر تاريخاً آخر أو احجز جلسة جديدة في الفترات المتاحة</value></data>
+  <data name="UI_020" xml:space="preserve"><value>يظهر كنقطة تعريفية بجانب اسم الأخصائي في جدول المواعيد</value></data>
+  <data name="UI_021" xml:space="preserve"><value>الاستمرار على التمارين المنزلية والكمادات الموصى بها.</value></data>
+  <data name="UI_022" xml:space="preserve"><value>يُعبّأ تلقائياً عند اختيار منطقة الجسم أو اكتب يدوياً</value></data>
+  <data name="UI_023" xml:space="preserve"><value>تحديث معلومات الحساب والصلاحيات والربط بملف الأخصائي</value></data>
+  <data name="UI_024" xml:space="preserve"><value>تسجيل أخصائي في كادر العيادة وتحديد تخصصه ولون جدوله</value></data>
+  <data name="UI_025" xml:space="preserve"><value>هل تريد إرسال رسالة تذكير بالموعد للمريض عبر واتساب؟</value></data>
+  <data name="UI_026" xml:space="preserve"><value>تمزق أربطة (ACL/MCL) أو غضروف هلالي أو خشونة صابونة</value></data>
+  <data name="UI_027" xml:space="preserve"><value>درجات ثني وبسط المفصل ومقارنة الجانب المصاب بالسليم</value></data>
+  <data name="UI_028" xml:space="preserve"><value>تمارين تقوية واستقرار حركي (Therapeutic Exercises)</value></data>
+  <data name="UI_029" xml:space="preserve"><value>أدخل المفاتيح في النموذج أعلاه ثم احفظ الإعدادات.</value></data>
+  <data name="UI_030" xml:space="preserve"><value>إنشاء حساب للطاقم وتحديد الدور الوظيفي والصلاحيات</value></data>
+  <data name="UI_031" xml:space="preserve"><value>التقييم البصري المعياري لشدة الألم وتفاصيل الشكوى</value></data>
+  <data name="UI_032" xml:space="preserve"><value>تحديث البيانات الشخصية ومعلومات التواصل الخاصة بـ</value></data>
+  <data name="UI_033" xml:space="preserve"><value>تحديث البيانات المهنية ومعلومات التواصل الخاصة بـ</value></data>
+  <data name="UI_034" xml:space="preserve"><value>تمت متابعة الحالة وفق البروتوكول السريري المعتمد.</value></data>
+  <data name="UI_035" xml:space="preserve"><value>يربط الحساب بجدول جلسات الأخصائي وسجلاته السريرية</value></data>
+  <data name="UI_036" xml:space="preserve"><value>التهاب أوتار الكفة المدورة أو تيبس الكتف المتجمد</value></data>
+  <data name="UI_037" xml:space="preserve"><value>درجة قوة العضلات (4/5) واختبارات الثبات السريرية</value></data>
+  <data name="UI_038" xml:space="preserve"><value>علاج طبيعي وتأهيل حركي قياسي وفق الخطة المعتمدة.</value></data>
+  <data name="UI_039" xml:space="preserve"><value>أنشئ خطة تأهيل لتتبع الجلسات والتمارين المنزلية</value></data>
+  <data name="UI_040" xml:space="preserve"><value>برنامج تأهيل تمزق أربطة الركبة واستعادة التوازن</value></data>
+  <data name="UI_041" xml:space="preserve"><value>ضغط، سكري، عمليات بالعمود الفقري، شرائح ومسامير</value></data>
+  <data name="UI_042" xml:space="preserve"><value>إبلاغ المريض عند إلغاء الجلسة من جدول المواعيد</value></data>
+  <data name="UI_043" xml:space="preserve"><value>مركز فيزيو فلو للعلاج الطبيعي والتأهيل السريري</value></data>
+  <data name="UI_044" xml:space="preserve"><value>إقرار إتمام الجلسة واستلام التوجيهات المنزلية</value></data>
+  <data name="UI_045" xml:space="preserve"><value>رموز استرداد المصادقة الثنائية (احفظها الآن):</value></data>
+  <data name="UI_046" xml:space="preserve"><value>يتجدد الرمز تلقائياً عند توفر الاتصال بالخادم</value></data>
+  <data name="UI_047" xml:space="preserve"><value>اتركه فارغاً للإبقاء على كلمة المرور الحالية</value></data>
+  <data name="UI_048" xml:space="preserve"><value>انزلاق غضروفي قطني (ديسك L4-S1) أو عرق النسا</value></data>
+  <data name="UI_049" xml:space="preserve"><value>ليزر علاجي عالي الشدة (High-Intensity Laser)</value></data>
+  <data name="UI_050" xml:space="preserve"><value>انقر على نقطة في المجسم لتحديد موضع الإصابة</value></data>
+  <data name="UI_051" xml:space="preserve"><value>تسجيل الفحص والتشخيص متاح للأطباء المعالجين</value></data>
+  <data name="UI_052" xml:space="preserve"><value>تظهر هنا نسب إنجاز خطط التأهيل فور اعتمادها</value></data>
+  <data name="UI_053" xml:space="preserve"><value>خشونة مفصل الورك أو متلازمة العضلة الكمثرية</value></data>
+  <data name="UI_054" xml:space="preserve"><value>أربطة الكاحل واللفافة الأخمصية ووتر أكيليس</value></data>
+  <data name="UI_055" xml:space="preserve"><value>أسفل الظهر والفقرات القطنية (Lumbar Spine)</value></data>
+  <data name="UI_056" xml:space="preserve"><value>التواء كاحل حاد أو التهاب اللفافة الأخمصية</value></data>
+  <data name="UI_057" xml:space="preserve"><value>تمرين مكينزي 3 مرات يومياً مع كمادات باردة</value></data>
+  <data name="UI_058" xml:space="preserve"><value>متلازمة النفق الرسغي أو التهاب وتر الإبهام</value></data>
+  <data name="UI_059" xml:space="preserve"><value>، نذكرك بموعد جلستك العلاجية اليوم الساعة</value></data>
+  <data name="UI_060" xml:space="preserve"><value>تأكيد تقديم الجلسة وتوثيق الحالة السريرية</value></data>
+  <data name="UI_061" xml:space="preserve"><value>تسجيل ملف جديد أو اختيار مريض مسجل مسبقاً</value></data>
+  <data name="UI_062" xml:space="preserve"><value>تمزق أربطة أو متلازمة الألم الفخذي الرضفي</value></data>
+  <data name="UI_063" xml:space="preserve"><value>يربط الحساب بجدول مواعيد الأخصائي وجلساته</value></data>
+  <data name="UI_064" xml:space="preserve"><value>ألم في أسفل الحوض وأعلى الفخذ عند الوقوف</value></data>
+  <data name="UI_065" xml:space="preserve"><value>إرسال تذكير مباشر من صف الموعد في الجدول</value></data>
+  <data name="UI_066" xml:space="preserve"><value>استجابة مستقرة دون مضاعفات أثناء الجلسة.</value></data>
+  <data name="UI_067" xml:space="preserve"><value>التهاب اللقيمة الوحشية أو الإنسية للمرفق</value></data>
+  <data name="UI_068" xml:space="preserve"><value>الفقرات العنقية والرقبة (Cervical Spine)</value></data>
+  <data name="UI_069" xml:space="preserve"><value>أخصائي معالج — فحص، خطط، وتوثيق الجلسات</value></data>
+  <data name="UI_070" xml:space="preserve"><value>خريطة تشريحية تفاعلية لتحديد موضع الألم</value></data>
+  <data name="UI_071" xml:space="preserve"><value>علاج يدوي وتحريك مفاصل (Manual Therapy)</value></data>
+  <data name="UI_072" xml:space="preserve"><value>علاج يدوي، تيار TENS 15 دقيقة، إبر جافة</value></data>
+  <data name="UI_073" xml:space="preserve"><value>هل أنت متأكد من حذف هذا الموعد نهائياً؟</value></data>
+  <data name="UI_074" xml:space="preserve"><value>أعلى الظهر والفقرات الصدرية (Thoracic)</value></data>
+  <data name="UI_075" xml:space="preserve"><value>الكاحل والقدم (Ankle &amp; Plantar Fascia)</value></data>
+  <data name="UI_076" xml:space="preserve"><value>تمرين رياضي، حمل وزن ثقيل، جلوس متواصل</value></data>
+  <data name="UI_077" xml:space="preserve"><value>هل أنت متأكد من حذف حساب هذا المستخدم؟</value></data>
+  <data name="UI_078" xml:space="preserve"><value>ألم يمتد للساق، زيادة الألم مع الجلوس</value></data>
+  <data name="UI_079" xml:space="preserve"><value>إرسال تأكيد الموعد تلقائياً عند الحجز</value></data>
+  <data name="UI_080" xml:space="preserve"><value>انزلاق غضروفي عنقي أو شد عضلات الرقبة</value></data>
+  <data name="UI_081" xml:space="preserve"><value>ألم عند القبض على الأشياء أو حمل كوب</value></data>
+  <data name="UI_082" xml:space="preserve"><value>إبر جافة لعقد العضلات (Dry Needling)</value></data>
+  <data name="UI_083" xml:space="preserve"><value>اختر من الوسوم أدناه أو اكتب الأعراض</value></data>
+  <data name="UI_084" xml:space="preserve"><value>التمارين المنزلية حتى الجلسة القادمة</value></data>
+  <data name="UI_085" xml:space="preserve"><value>التهاب أو عدم استقرار المفصل الحرقفي</value></data>
+  <data name="UI_086" xml:space="preserve"><value>دون الحاجة لبرامج إضافية على الجهاز.</value></data>
+  <data name="UI_087" xml:space="preserve"><value>من تطبيق واتساب في هاتفك لمرة واحدة.</value></data>
+  <data name="UI_088" xml:space="preserve"><value>إرسال إشعار تلقائي عند إلغاء الجلسة</value></data>
+  <data name="UI_089" xml:space="preserve"><value>الأربطة الصليبية والغضروف والصابونة</value></data>
+  <data name="UI_090" xml:space="preserve"><value>ألم بين لوحي الكتف، صعوبة نفس عميق</value></data>
+  <data name="UI_091" xml:space="preserve"><value>القوة العضلية والاختبارات السريرية</value></data>
+  <data name="UI_092" xml:space="preserve"><value>تحديث سريع لمعلومات التواصل والملف</value></data>
+  <data name="UI_093" xml:space="preserve"><value>تعذّر الاتصال ببوابة واتساب حالياً</value></data>
+  <data name="UI_094" xml:space="preserve"><value>جلستان أسبوعياً (التأهيل والتقوية)</value></data>
+  <data name="UI_095" xml:space="preserve"><value>لا تمتلك صلاحية الوصول لهذه الصفحة</value></data>
+  <data name="UI_096" xml:space="preserve"><value>مرفق التنس والجولف والتهاب الأوتار</value></data>
+  <data name="UI_097" xml:space="preserve"><value>نابض يزداد مع الانحناء، متقطع، حاد</value></data>
+  <data name="UI_098" xml:space="preserve"><value>نقطة التمييز بجانب الاسم في الجدول</value></data>
+  <data name="UI_099" xml:space="preserve"><value>التهاب أوتار أو اصطدام مفصل الكتف</value></data>
+  <data name="UI_100" xml:space="preserve"><value>الرباط الصليبي والغضاريف المفصلية</value></data>
+  <data name="UI_101" xml:space="preserve"><value>الكتف الأيمن (Right Rotator Cuff)</value></data>
+  <data name="UI_102" xml:space="preserve"><value>تسجيل الجلسات خاص بالطبيب المعالج</value></data>
+  <data name="UI_103" xml:space="preserve"><value>هل أنت متأكد من إلغاء هذا الموعد؟</value></data>
+  <data name="UI_104" xml:space="preserve"><value>، نذكرك بموعد جلستك اليوم الساعة</value></data>
+  <data name="UI_105" xml:space="preserve"><value>أوتار الكفة المدورة ومفصل الأخرم</value></data>
+  <data name="UI_106" xml:space="preserve"><value>اختر المريض بالاسم أو رقم الجوال</value></data>
+  <data name="UI_107" xml:space="preserve"><value>الكتف الأيسر (Left Rotator Cuff)</value></data>
+  <data name="UI_108" xml:space="preserve"><value>المفصل العجزي الحرقفي (SI Joint)</value></data>
+  <data name="UI_109" xml:space="preserve"><value>تفعيل الأخصائي لاستقبال الحجوزات</value></data>
+  <data name="UI_110" xml:space="preserve"><value>تورم، طقطقة، عدم ثبات عند النزول</value></data>
+  <data name="UI_111" xml:space="preserve"><value>جلسات أسبوعياً (للإصابات الحادة)</value></data>
+  <data name="UI_112" xml:space="preserve"><value>رمز التحقق المؤقت للبريد الجديد:</value></data>
+  <data name="UI_113" xml:space="preserve"><value>محاذير التمارين أو الحاجة لدعامة</value></data>
+  <data name="UI_114" xml:space="preserve"><value>ألم حاد مع نزول الدرج أو الركوع</value></data>
+  <data name="UI_115" xml:space="preserve"><value>استشاري علاج طبيعي وتأهيل رياضي</value></data>
+  <data name="UI_116" xml:space="preserve"><value>التاريخ الصحي والعمليات السابقة</value></data>
+  <data name="UI_117" xml:space="preserve"><value>بحاجة لإعداد مفاتيح الربط أولاً</value></data>
+  <data name="UI_118" xml:space="preserve"><value>بين لوحي الكتف والفقرات الصدرية</value></data>
+  <data name="UI_119" xml:space="preserve"><value>حفظ التقييم والانتقال للاستشارة</value></data>
+  <data name="UI_120" xml:space="preserve"><value>سحب فقرات وتخفيف ضغط (Traction)</value></data>
+  <data name="UI_121" xml:space="preserve"><value>كمادات حارة/باردة وتصريف لمفاوي</value></data>
+  <data name="UI_122" xml:space="preserve"><value>لا توجد خطط علاجية مسجلة حالياً</value></data>
+  <data name="UI_123" xml:space="preserve"><value>لم تُجدول مواعيد لهذه الخطة بعد</value></data>
+  <data name="UI_124" xml:space="preserve"><value>لم تُحجز مواعيد لهذا المريض بعد</value></data>
+  <data name="UI_125" xml:space="preserve"><value>ألم شديد جداً يتطلب راحة فورية</value></data>
+  <data name="UI_126" xml:space="preserve"><value>ألم متوسط يؤثر على بعض الحركات</value></data>
+  <data name="UI_127" xml:space="preserve"><value>ألم مع المشي وثني الفخذ للداخل</value></data>
+  <data name="UI_128" xml:space="preserve"><value>إصابات رياضية وتأهيل عمود فقري</value></data>
+  <data name="UI_129" xml:space="preserve"><value>استجابة المريض وتحمله للتمارين</value></data>
+  <data name="UI_130" xml:space="preserve"><value>المرفق (Tennis / Golfer Elbow)</value></data>
+  <data name="UI_131" xml:space="preserve"><value>تحسن في المدى الحركي دون تنميل</value></data>
+  <data name="UI_132" xml:space="preserve"><value>عضلات الورك والكمثرية والمحفظة</value></data>
+  <data name="UI_133" xml:space="preserve"><value>ملاحظات الطبيب حول تطور الحالة</value></data>
+  <data name="UI_134" xml:space="preserve"><value>موظف استقبال — حجز وتقييم أولي</value></data>
+  <data name="UI_135" xml:space="preserve"><value>هل أنت متأكد من حذف ملف المريض</value></data>
+  <data name="UI_136" xml:space="preserve"><value>المريض يحمل صور رنين مغناطيسي</value></data>
+  <data name="UI_137" xml:space="preserve"><value>بوابة واتساب الخاصة (Gateway)</value></data>
+  <data name="UI_138" xml:space="preserve"><value>تنميل بالأصابع وضعف قبضة اليد</value></data>
+  <data name="UI_139" xml:space="preserve"><value>لا توجد استبيانات إصابة مسجلة</value></data>
+  <data name="UI_140" xml:space="preserve"><value>لا توجد استشارات سريرية مسجلة</value></data>
+  <data name="UI_141" xml:space="preserve"><value>مفصل الحوض والورك (Hip Joint)</value></data>
+  <data name="UI_142" xml:space="preserve"><value>يدعم الأرقام المحلية والدولية</value></data>
+  <data name="UI_143" xml:space="preserve"><value>ألم عند رفع الذراع، ألم ليلي</value></data>
+  <data name="UI_144" xml:space="preserve"><value>ألم مع الخطوات الأولى صباحاً</value></data>
+  <data name="UI_145" xml:space="preserve"><value>الأساليب العلاجية والتوجيهات</value></data>
+  <data name="UI_146" xml:space="preserve"><value>التوجيهات المنزلية والتمارين</value></data>
+  <data name="UI_147" xml:space="preserve"><value>المنطقة العجزية وجوانب الحوض</value></data>
+  <data name="UI_148" xml:space="preserve"><value>تيبس عضلي وضعف التمدد الصدري</value></data>
+  <data name="UI_149" xml:space="preserve"><value>جارٍ جلب رمز الربط من الخادم</value></data>
+  <data name="UI_150" xml:space="preserve"><value>جلسة واحدة أسبوعياً (متابعة)</value></data>
+  <data name="UI_151" xml:space="preserve"><value>لا توجد خطة علاجية مسجلة بعد</value></data>
+  <data name="UI_152" xml:space="preserve"><value>لا توجد ملفات مرضى مسجلة بعد</value></data>
+  <data name="UI_153" xml:space="preserve"><value>مدير النظام — كامل الصلاحيات</value></data>
+  <data name="UI_154" xml:space="preserve"><value>مفتاح تطبيق المصادقة (TOTP):</value></data>
+  <data name="UI_155" xml:space="preserve"><value>هل أنت متأكد من حذف الأخصائي</value></data>
+  <data name="UI_156" xml:space="preserve"><value>وصف شكوى المريض وألمه الحالي</value></data>
+  <data name="UI_157" xml:space="preserve"><value>أسفل الظهر والفقرات القطنية</value></data>
+  <data name="UI_158" xml:space="preserve"><value>أعلى الظهر والفقرات الصدرية</value></data>
+  <data name="UI_159" xml:space="preserve"><value>اختر الوسائل لإضافتها للخطة</value></data>
+  <data name="UI_160" xml:space="preserve"><value>الرسغ واليد (Carpal Tunnel)</value></data>
+  <data name="UI_161" xml:space="preserve"><value>الكفة المدورة والوتر الرأسي</value></data>
+  <data name="UI_162" xml:space="preserve"><value>النفق الرسغي وأوتار الإبهام</value></data>
+  <data name="UI_163" xml:space="preserve"><value>كلمة المرور الحالية للتعطيل</value></data>
+  <data name="UI_164" xml:space="preserve"><value>مقياس شدة الألم من 1 إلى 10</value></data>
+  <data name="UI_165" xml:space="preserve"><value>أحرف على الأقل عند التغيير</value></data>
+  <data name="UI_166" xml:space="preserve"><value>ألم حاد يعيق النشاط اليومي</value></data>
+  <data name="UI_167" xml:space="preserve"><value>الأساليب والتقنيات المنفذة</value></data>
+  <data name="UI_168" xml:space="preserve"><value>الاسم ورقم الهاتف والقرابة</value></data>
+  <data name="UI_169" xml:space="preserve"><value>البرنامج المنزلي والتوصيات</value></data>
+  <data name="UI_170" xml:space="preserve"><value>التمارين المنزلية الموصوفة</value></data>
+  <data name="UI_171" xml:space="preserve"><value>الركبة اليمنى (Right Knee)</value></data>
+  <data name="UI_172" xml:space="preserve"><value>تقييم شدة الألم بعد الجلسة</value></data>
+  <data name="UI_173" xml:space="preserve"><value>لا توجد ملفات مطابقة للبحث</value></data>
+  <data name="UI_174" xml:space="preserve"><value>لم تُدرج تمارين منزلية بعد</value></data>
+  <data name="UI_175" xml:space="preserve"><value>إرشادات الأدوية والكمادات</value></data>
+  <data name="UI_176" xml:space="preserve"><value>اعتماد الاستشارة والتشخيص</value></data>
+  <data name="UI_177" xml:space="preserve"><value>الربط بملف الأخصائي الطبي</value></data>
+  <data name="UI_178" xml:space="preserve"><value>الركبة اليسرى (Left Knee)</value></data>
+  <data name="UI_179" xml:space="preserve"><value>المصادقة الثنائية مفعّلة.</value></data>
+  <data name="UI_180" xml:space="preserve"><value>الوسائل والأجهزة العلاجية</value></data>
+  <data name="UI_181" xml:space="preserve"><value>تنميل بالذراع، تيبس صباحي</value></data>
+  <data name="UI_182" xml:space="preserve"><value>توجيهات الأدوية والكمادات</value></data>
+  <data name="UI_183" xml:space="preserve"><value>توقيع المريض أو ولي الأمر</value></data>
+  <data name="UI_184" xml:space="preserve"><value>ضعف العزم عند حمل الأشياء</value></data>
+  <data name="UI_185" xml:space="preserve"><value>كلمة مرور جديدة (اختياري)</value></data>
+  <data name="UI_186" xml:space="preserve"><value>لم يُضبط معرّف الجلسة بعد</value></data>
+  <data name="UI_187" xml:space="preserve"><value>ملاحظات إضافية حول المريض</value></data>
+  <data name="UI_188" xml:space="preserve"><value>موجات تصادمية (Shockwave)</value></data>
+  <data name="UI_189" xml:space="preserve"><value>أخصائي علاج طبيعي وتأهيل</value></data>
+  <data name="UI_190" xml:space="preserve"><value>التنفس البطني لدعم الجذع</value></data>
+  <data name="UI_191" xml:space="preserve"><value>تمارين تقوية وتوازن حركي</value></data>
+  <data name="UI_192" xml:space="preserve"><value>تمرين الجسر مرتين يومياً</value></data>
+  <data name="UI_193" xml:space="preserve"><value>تيار كهربائي مسكن (TENS)</value></data>
+  <data name="UI_194" xml:space="preserve"><value>جلسة استشارة وتقييم أولي</value></data>
+  <data name="UI_195" xml:space="preserve"><value>صعوبة في الوقوف أو المشي</value></data>
+  <data name="UI_196" xml:space="preserve"><value>لا يوجد مريض مطابق للبحث</value></data>
+  <data name="UI_197" xml:space="preserve"><value>ملاحظات إدارية أو سريرية</value></data>
+  <data name="UI_198" xml:space="preserve"><value>اعتماد الأخصائي المعالج</value></data>
+  <data name="UI_199" xml:space="preserve"><value>التشخيص السريري المعتمد</value></data>
+  <data name="UI_200" xml:space="preserve"><value>التصنيف المبدئي للإصابة</value></data>
+  <data name="UI_201" xml:space="preserve"><value>الرقبة والفقرات العنقية</value></data>
+  <data name="UI_202" xml:space="preserve"><value>تقرير توثيق جلسة سريرية</value></data>
+  <data name="UI_203" xml:space="preserve"><value>تمرين الإطالة 3 مجموعات</value></data>
+  <data name="UI_204" xml:space="preserve"><value>لا يوجد مرضى مسجلون بعد</value></data>
+  <data name="UI_205" xml:space="preserve"><value>مواعيد وجلسات هذه الخطة</value></data>
+  <data name="UI_206" xml:space="preserve"><value>أخصائي تأهيل رياضي أول</value></data>
+  <data name="UI_207" xml:space="preserve"><value>إعدادات المزود السحابي</value></data>
+  <data name="UI_208" xml:space="preserve"><value>اسم العيادة في الرسائل</value></data>
+  <data name="UI_209" xml:space="preserve"><value>الفحص السريري والتشخيص</value></data>
+  <data name="UI_210" xml:space="preserve"><value>علاج يدوي وتحريك مفاصل</value></data>
+  <data name="UI_211" xml:space="preserve"><value>عمل مكتبي، رياضي، معلم</value></data>
+  <data name="UI_212" xml:space="preserve"><value>قواعد الإرسال المفعّلة</value></data>
+  <data name="UI_213" xml:space="preserve"><value>لم يتم تحديد منطقة بعد</value></data>
+  <data name="UI_214" xml:space="preserve"><value>مستوى الألم المبلغ عنه</value></data>
+  <data name="UI_215" xml:space="preserve"><value>مسمى البرنامج التأهيلي</value></data>
+  <data name="UI_216" xml:space="preserve"><value>مقياس الألم بعد الجلسة</value></data>
+  <data name="UI_217" xml:space="preserve"><value>وجميع سجلاته المرتبطة؟</value></data>
+  <data name="UI_218" xml:space="preserve"><value>يدعم الربط المباشر عبر</value></data>
+  <data name="UI_219" xml:space="preserve"><value>إرسال مباشر من الخادم</value></data>
+  <data name="UI_220" xml:space="preserve"><value>احصل على معرّف الحساب</value></data>
+  <data name="UI_221" xml:space="preserve"><value>العمود الفقري والرقبة</value></data>
+  <data name="UI_222" xml:space="preserve"><value>العودة للوحة المتابعة</value></data>
+  <data name="UI_223" xml:space="preserve"><value>المفصل العجزي الحرقفي</value></data>
+  <data name="UI_224" xml:space="preserve"><value>المهنة والنشاط اليومي</value></data>
+  <data name="UI_225" xml:space="preserve"><value>بحاجة لإعداد المفاتيح</value></data>
+  <data name="UI_226" xml:space="preserve"><value>تعديل بيانات الأخصائي</value></data>
+  <data name="UI_227" xml:space="preserve"><value>تعديل بيانات المستخدم</value></data>
+  <data name="UI_228" xml:space="preserve"><value>لا توجد توجيهات مسجلة</value></data>
+  <data name="UI_229" xml:space="preserve"><value>لون التمييز في الجدول</value></data>
+  <data name="UI_230" xml:space="preserve"><value>ليزر علاجي عالي الشدة</value></data>
+  <data name="UI_231" xml:space="preserve"><value>نموذج التقييم السريري</value></data>
+  <data name="UI_232" xml:space="preserve"><value>أهداف الخطة العلاجية</value></data>
+  <data name="UI_233" xml:space="preserve"><value>اعتماد وإتمام الجلسة</value></data>
+  <data name="UI_234" xml:space="preserve"><value>الاسم ثلاثي أو رباعي</value></data>
+  <data name="UI_235" xml:space="preserve"><value>حفظ وتطبيق الإعدادات</value></data>
+  <data name="UI_236" xml:space="preserve"><value>شدة الألم بعد الجلسة</value></data>
+  <data name="UI_237" xml:space="preserve"><value>كمادات حرارية وثلجية</value></data>
+  <data name="UI_238" xml:space="preserve"><value>لا توجد أعراض إضافية</value></data>
+  <data name="UI_239" xml:space="preserve"><value>مقياس الألم والأعراض</value></data>
+  <data name="UI_240" xml:space="preserve"><value>إرسال رسالة تجريبية</value></data>
+  <data name="UI_241" xml:space="preserve"><value>اعتماد وتفعيل الخطة</value></data>
+  <data name="UI_242" xml:space="preserve"><value>الاستشارات السريرية</value></data>
+  <data name="UI_243" xml:space="preserve"><value>التوصيات والملاحظات</value></data>
+  <data name="UI_244" xml:space="preserve"><value>تنميل وخدر بالأطراف</value></data>
+  <data name="UI_245" xml:space="preserve"><value>توثيق ما بعد الجلسة</value></data>
+  <data name="UI_246" xml:space="preserve"><value>جلسة استشارة وتقييم</value></data>
+  <data name="UI_247" xml:space="preserve"><value>جلسة واحدة أسبوعياً</value></data>
+  <data name="UI_248" xml:space="preserve"><value>حجز موعد لهذا اليوم</value></data>
+  <data name="UI_249" xml:space="preserve"><value>حفظ وإضافة الأخصائي</value></data>
+  <data name="UI_250" xml:space="preserve"><value>خطوات الربط السحابي</value></data>
+  <data name="UI_251" xml:space="preserve"><value>رقم الإرسال المعتمد</value></data>
+  <data name="UI_252" xml:space="preserve"><value>رقم الهاتف (واتساب)</value></data>
+  <data name="UI_253" xml:space="preserve"><value>رموز استرداد متبقية</value></data>
+  <data name="UI_254" xml:space="preserve"><value>عدد الجلسات المقررة</value></data>
+  <data name="UI_255" xml:space="preserve"><value>غير مرتبط بملف محدد</value></data>
+  <data name="UI_256" xml:space="preserve"><value>كلمة المرور الأولية</value></data>
+  <data name="UI_257" xml:space="preserve"><value>إرسال تذكير واتساب</value></data>
+  <data name="UI_258" xml:space="preserve"><value>العودة للملف الطبي</value></data>
+  <data name="UI_259" xml:space="preserve"><value>الملاحظات السريرية</value></data>
+  <data name="UI_260" xml:space="preserve"><value>الملف الطبي الكامل</value></data>
+  <data name="UI_261" xml:space="preserve"><value>انقر لتوثيق الجلسة</value></data>
+  <data name="UI_262" xml:space="preserve"><value>تسجيل إتمام الجلسة</value></data>
+  <data name="UI_263" xml:space="preserve"><value>تسجيل استشارة وفحص</value></data>
+  <data name="UI_264" xml:space="preserve"><value>تعبئة استبيان جديد</value></data>
+  <data name="UI_265" xml:space="preserve"><value>تقرير توثيق الجلسة</value></data>
+  <data name="UI_266" xml:space="preserve"><value>تورم وسخونة موضعية</value></data>
+  <data name="UI_267" xml:space="preserve"><value>تيبس صباحي بالمفصل</value></data>
+  <data name="UI_268" xml:space="preserve"><value>حجز الجلسة القادمة</value></data>
+  <data name="UI_269" xml:space="preserve"><value>د. عبد الله السالم</value></data>
+  <data name="UI_270" xml:space="preserve"><value>رقم العيادة المرسل</value></data>
+  <data name="UI_271" xml:space="preserve"><value>مسار إنجاز الجلسات</value></data>
+  <data name="UI_272" xml:space="preserve"><value>ملاحظات حول المريض</value></data>
+  <data name="UI_273" xml:space="preserve"><value>مهندس، معلم، رياضي</value></data>
+  <data name="UI_274" xml:space="preserve"><value>أحمد خليل المجالي</value></data>
+  <data name="UI_275" xml:space="preserve"><value>إضافة أخصائي جديد</value></data>
+  <data name="UI_276" xml:space="preserve"><value>الأساليب المعتمدة</value></data>
+  <data name="UI_277" xml:space="preserve"><value>التمارين المنزلية</value></data>
+  <data name="UI_278" xml:space="preserve"><value>العودة للأخصائيين</value></data>
+  <data name="UI_279" xml:space="preserve"><value>المعطيات الأساسية</value></data>
+  <data name="UI_280" xml:space="preserve"><value>الوسائل المستخدمة</value></data>
+  <data name="UI_281" xml:space="preserve"><value>بانتظار مسح الرمز</value></data>
+  <data name="UI_282" xml:space="preserve"><value>تأكيد وصول المريض</value></data>
+  <data name="UI_283" xml:space="preserve"><value>تاريخ بداية الألم</value></data>
+  <data name="UI_284" xml:space="preserve"><value>تعذّر إتمام الطلب</value></data>
+  <data name="UI_285" xml:space="preserve"><value>عرض تفاصيل الجلسة</value></data>
+  <data name="UI_286" xml:space="preserve"><value>مفصل الحوض والورك</value></data>
+  <data name="UI_287" xml:space="preserve"><value>ملف المريض المسجل</value></data>
+  <data name="UI_288" xml:space="preserve"><value>إنشاء خطة علاجية</value></data>
+  <data name="UI_289" xml:space="preserve"><value>الأعراض المصاحبة</value></data>
+  <data name="UI_290" xml:space="preserve"><value>البرنامج العلاجي</value></data>
+  <data name="UI_291" xml:space="preserve"><value>التكرار الأسبوعي</value></data>
+  <data name="UI_292" xml:space="preserve"><value>بيانات الاستشارة</value></data>
+  <data name="UI_293" xml:space="preserve"><value>خريطة موضع الألم</value></data>
+  <data name="UI_294" xml:space="preserve"><value>عرض قائمة المرضى</value></data>
+  <data name="UI_295" xml:space="preserve"><value>غير مصرح بالوصول</value></data>
+  <data name="UI_296" xml:space="preserve"><value>فتح الملف الكامل</value></data>
+  <data name="UI_297" xml:space="preserve"><value>في صالة الانتظار</value></data>
+  <data name="UI_298" xml:space="preserve"><value>لا يوجد وصف مسجل</value></data>
+  <data name="UI_299" xml:space="preserve"><value>وخز كهربائي حارق</value></data>
+  <data name="UI_300" xml:space="preserve"><value>أدخل رمز التحقق</value></data>
+  <data name="UI_301" xml:space="preserve"><value>ألم خفيف ومحتمل</value></data>
+  <data name="UI_302" xml:space="preserve"><value>إضافة موظف جديد</value></data>
+  <data name="UI_303" xml:space="preserve"><value>اختر ملف المريض</value></data>
+  <data name="UI_304" xml:space="preserve"><value>الأخصائي المشرف</value></data>
+  <data name="UI_305" xml:space="preserve"><value>الأطراف السفلية</value></data>
+  <data name="UI_306" xml:space="preserve"><value>الأطراف العلوية</value></data>
+  <data name="UI_307" xml:space="preserve"><value>الدور والارتباط</value></data>
+  <data name="UI_308" xml:space="preserve"><value>الشكوى الرئيسية</value></data>
+  <data name="UI_309" xml:space="preserve"><value>الفقرات العنقية</value></data>
+  <data name="UI_310" xml:space="preserve"><value>الفقرات القطنية</value></data>
+  <data name="UI_311" xml:space="preserve"><value>تاريخ الاستشارة</value></data>
+  <data name="UI_312" xml:space="preserve"><value>تقارير إشعاعية:</value></data>
+  <data name="UI_313" xml:space="preserve"><value>تقييمات الإصابة</value></data>
+  <data name="UI_314" xml:space="preserve"><value>جاهز لمسح الرمز</value></data>
+  <data name="UI_315" xml:space="preserve"><value>جلستان أسبوعياً</value></data>
+  <data name="UI_316" xml:space="preserve"><value>د. أحمد المحمود</value></data>
+  <data name="UI_317" xml:space="preserve"><value>ربط بملف أخصائي</value></data>
+  <data name="UI_318" xml:space="preserve"><value>فتح الملف الطبي</value></data>
+  <data name="UI_319" xml:space="preserve"><value>مقياس شدة الألم</value></data>
+  <data name="UI_320" xml:space="preserve"><value>أحرف على الأقل</value></data>
+  <data name="UI_321" xml:space="preserve"><value>أنشئ حساباً في</value></data>
+  <data name="UI_322" xml:space="preserve"><value>استجابة المريض</value></data>
+  <data name="UI_323" xml:space="preserve"><value>التنقل الرئيسي</value></data>
+  <data name="UI_324" xml:space="preserve"><value>الجلسة القادمة</value></data>
+  <data name="UI_325" xml:space="preserve"><value>المرفق والساعد</value></data>
+  <data name="UI_326" xml:space="preserve"><value>المزود السحابي</value></data>
+  <data name="UI_327" xml:space="preserve"><value>المفصل الحرقفي</value></data>
+  <data name="UI_328" xml:space="preserve"><value>تسجيل أول مريض</value></data>
+  <data name="UI_329" xml:space="preserve"><value>تعديل البيانات</value></data>
+  <data name="UI_330" xml:space="preserve"><value>تعطيل الأخصائي</value></data>
+  <data name="UI_331" xml:space="preserve"><value>تفعيل الأخصائي</value></data>
+  <data name="UI_332" xml:space="preserve"><value>جلسات أسبوعياً</value></data>
+  <data name="UI_333" xml:space="preserve"><value>حجز جلسة قادمة</value></data>
+  <data name="UI_334" xml:space="preserve"><value>حذف ملف المريض</value></data>
+  <data name="UI_335" xml:space="preserve"><value>رمز ربط واتساب</value></data>
+  <data name="UI_336" xml:space="preserve"><value>موعد جلسة قادم</value></data>
+  <data name="UI_337" xml:space="preserve"><value>أو أشعة سينية</value></data>
+  <data name="UI_338" xml:space="preserve"><value>إشعار الإلغاء</value></data>
+  <data name="UI_339" xml:space="preserve"><value>إعادة التوقيع</value></data>
+  <data name="UI_340" xml:space="preserve"><value>إغلاق القائمة</value></data>
+  <data name="UI_341" xml:space="preserve"><value>إلغاء والعودة</value></data>
+  <data name="UI_342" xml:space="preserve"><value>التخصص الدقيق</value></data>
+  <data name="UI_343" xml:space="preserve"><value>الدور الوظيفي</value></data>
+  <data name="UI_344" xml:space="preserve"><value>الركبة اليسرى</value></data>
+  <data name="UI_345" xml:space="preserve"><value>الركبة اليمنى</value></data>
+  <data name="UI_346" xml:space="preserve"><value>العودة للطاقم</value></data>
+  <data name="UI_347" xml:space="preserve"><value>الكاحل والقدم</value></data>
+  <data name="UI_348" xml:space="preserve"><value>بانتظار الربط</value></data>
+  <data name="UI_349" xml:space="preserve"><value>بيانات الحساب</value></data>
+  <data name="UI_350" xml:space="preserve"><value>بيانات المريض</value></data>
+  <data name="UI_351" xml:space="preserve"><value>تأكيد البريد:</value></data>
+  <data name="UI_352" xml:space="preserve"><value>تاريخ الإصدار</value></data>
+  <data name="UI_353" xml:space="preserve"><value>تاريخ التسجيل</value></data>
+  <data name="UI_354" xml:space="preserve"><value>تفاصيل الجلسة</value></data>
+  <data name="UI_355" xml:space="preserve"><value>حفظ التغييرات</value></data>
+  <data name="UI_356" xml:space="preserve"><value>طباعة التقرير</value></data>
+  <data name="UI_357" xml:space="preserve"><value>لا يوجد تقييم</value></data>
+  <data name="UI_358" xml:space="preserve"><value>مسح رمز الربط</value></data>
+  <data name="UI_359" xml:space="preserve"><value>موثقة ومكتملة</value></data>
+  <data name="UI_360" xml:space="preserve"><value>موجات تصادمية</value></data>
+  <data name="UI_361" xml:space="preserve"><value>مُعدّ للإرسال</value></data>
+  <data name="UI_362" xml:space="preserve"><value>وجميع سجلاته؟</value></data>
+  <data name="UI_363" xml:space="preserve"><value>أهداف العلاج</value></data>
+  <data name="UI_364" xml:space="preserve"><value>إرسال تجريبي</value></data>
+  <data name="UI_365" xml:space="preserve"><value>إلغاء الموعد</value></data>
+  <data name="UI_366" xml:space="preserve"><value>إنشاء الحساب</value></data>
+  <data name="UI_367" xml:space="preserve"><value>العودة للخطط</value></data>
+  <data name="UI_368" xml:space="preserve"><value>الكتف الأيسر</value></data>
+  <data name="UI_369" xml:space="preserve"><value>الكتف الأيمن</value></data>
+  <data name="UI_370" xml:space="preserve"><value>المدى الحركي</value></data>
+  <data name="UI_371" xml:space="preserve"><value>اليوم التالي</value></data>
+  <data name="UI_372" xml:space="preserve"><value>اليوم السابق</value></data>
+  <data name="UI_373" xml:space="preserve"><value>انقر للتوثيق</value></data>
+  <data name="UI_374" xml:space="preserve"><value>بداية الألم:</value></data>
+  <data name="UI_375" xml:space="preserve"><value>برنامج مكتمل</value></data>
+  <data name="UI_376" xml:space="preserve"><value>تأكيد الوصول</value></data>
+  <data name="UI_377" xml:space="preserve"><value>تاريخ الجدول</value></data>
+  <data name="UI_378" xml:space="preserve"><value>تبديل الحساب</value></data>
+  <data name="UI_379" xml:space="preserve"><value>تحديث الحالة</value></data>
+  <data name="UI_380" xml:space="preserve"><value>تذكير الموعد</value></data>
+  <data name="UI_381" xml:space="preserve"><value>تذكير واتساب</value></data>
+  <data name="UI_382" xml:space="preserve"><value>تعديل الحساب</value></data>
+  <data name="UI_383" xml:space="preserve"><value>تعديل الموعد</value></data>
+  <data name="UI_384" xml:space="preserve"><value>تفاصيل الخطة</value></data>
+  <data name="UI_385" xml:space="preserve"><value>تقرير الجلسة</value></data>
+  <data name="UI_386" xml:space="preserve"><value>توثيق الجلسة</value></data>
+  <data name="UI_387" xml:space="preserve"><value>توقيع المريض</value></data>
+  <data name="UI_388" xml:space="preserve"><value>جارٍ التحميل</value></data>
+  <data name="UI_389" xml:space="preserve"><value>جارٍ التصدير</value></data>
+  <data name="UI_390" xml:space="preserve"><value>جارٍ التهيئة</value></data>
+  <data name="UI_391" xml:space="preserve"><value>حالة الاتصال</value></data>
+  <data name="UI_392" xml:space="preserve"><value>حذف الأخصائي</value></data>
+  <data name="UI_393" xml:space="preserve"><value>حفظ البيانات</value></data>
+  <data name="UI_394" xml:space="preserve"><value>رابط البوابة</value></data>
+  <data name="UI_395" xml:space="preserve"><value>رقم المستقبل</value></data>
+  <data name="UI_396" xml:space="preserve"><value>سجل المواعيد</value></data>
+  <data name="UI_397" xml:space="preserve"><value>فحص واستشارة</value></data>
+  <data name="UI_398" xml:space="preserve"><value>معرّف الجلسة</value></data>
+  <data name="UI_399" xml:space="preserve"><value>ملاحظات عامة</value></data>
+  <data name="UI_400" xml:space="preserve"><value>ملف الأخصائي</value></data>
+  <data name="UI_401" xml:space="preserve"><value>وتصلب الرقبة</value></data>
+  <data name="UI_402" xml:space="preserve"><value>وقت الانتهاء</value></data>
+  <data name="UI_403" xml:space="preserve"><value>ومفتاح الربط</value></data>
+  <data name="UI_404" xml:space="preserve"><value>إلغاء البحث</value></data>
+  <data name="UI_405" xml:space="preserve"><value>الرسغ واليد</value></data>
+  <data name="UI_406" xml:space="preserve"><value>الصوت مكتوم</value></data>
+  <data name="UI_407" xml:space="preserve"><value>تأكيد الحجز</value></data>
+  <data name="UI_408" xml:space="preserve"><value>تاريخ البدء</value></data>
+  <data name="UI_409" xml:space="preserve"><value>تحديث الرمز</value></data>
+  <data name="UI_410" xml:space="preserve"><value>تقييم إصابة</value></data>
+  <data name="UI_411" xml:space="preserve"><value>تورم وسخونة</value></data>
+  <data name="UI_412" xml:space="preserve"><value>توقيع محفوظ</value></data>
+  <data name="UI_413" xml:space="preserve"><value>جارٍ التحقق</value></data>
+  <data name="UI_414" xml:space="preserve"><value>حجز جلسة مع</value></data>
+  <data name="UI_415" xml:space="preserve"><value>رقم الطوارئ</value></data>
+  <data name="UI_416" xml:space="preserve"><value>رمز 6 أرقام</value></data>
+  <data name="UI_417" xml:space="preserve"><value>سبب الإصابة</value></data>
+  <data name="UI_418" xml:space="preserve"><value>فتح القائمة</value></data>
+  <data name="UI_419" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="UI_420" xml:space="preserve"><value>مسح التوقيع</value></data>
+  <data name="UI_421" xml:space="preserve"><value>مفتاح الربط</value></data>
+  <data name="UI_422" xml:space="preserve"><value>مكتمل وموثق</value></data>
+  <data name="UI_423" xml:space="preserve"><value>هوية المريض</value></data>
+  <data name="UI_424" xml:space="preserve"><value>وخز كهربائي</value></data>
+  <data name="UI_425" xml:space="preserve"><value>يبدأ قريباً</value></data>
+  <data name="UI_426" xml:space="preserve"><value>يومياً مكثف</value></data>
+  <data name="UI_427" xml:space="preserve"><value>أسفل الظهر</value></data>
+  <data name="UI_428" xml:space="preserve"><value>أعلى الظهر</value></data>
+  <data name="UI_429" xml:space="preserve"><value>اسم المريض</value></data>
+  <data name="UI_430" xml:space="preserve"><value>برنامج نشط</value></data>
+  <data name="UI_431" xml:space="preserve"><value>تنميل وخدر</value></data>
+  <data name="UI_432" xml:space="preserve"><value>تيبس صباحي</value></data>
+  <data name="UI_433" xml:space="preserve"><value>حذف الحساب</value></data>
+  <data name="UI_434" xml:space="preserve"><value>حذف الموعد</value></data>
+  <data name="UI_435" xml:space="preserve"><value>خطة علاجية</value></data>
+  <data name="UI_436" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="UI_437" xml:space="preserve"><value>رقم الهوية</value></data>
+  <data name="UI_438" xml:space="preserve"><value>صعوبة حركة</value></data>
+  <data name="UI_439" xml:space="preserve"><value>غير متوفرة</value></data>
+  <data name="UI_440" xml:space="preserve"><value>متصل وجاهز</value></data>
+  <data name="UI_441" xml:space="preserve"><value>ملف المريض</value></data>
+  <data name="UI_442" xml:space="preserve"><value>نص الرسالة</value></data>
+  <data name="UI_443" xml:space="preserve"><value>نوع المريض</value></data>
+  <data name="UI_444" xml:space="preserve"><value>وعرق النسا</value></data>
+  <data name="UI_445" xml:space="preserve"><value>ألم متوسط</value></data>
+  <data name="UI_446" xml:space="preserve"><value>الأخصائي:</value></data>
+  <data name="UI_447" xml:space="preserve"><value>تيار مسكن</value></data>
+  <data name="UI_448" xml:space="preserve"><value>حذف الملف</value></data>
+  <data name="UI_449" xml:space="preserve"><value>حفظ الملف</value></data>
+  <data name="UI_450" xml:space="preserve"><value>خفيف جداً</value></data>
+  <data name="UI_451" xml:space="preserve"><value>رقم الملف</value></data>
+  <data name="UI_452" xml:space="preserve"><value>سحب فقرات</value></data>
+  <data name="UI_453" xml:space="preserve"><value>شديد جداً</value></data>
+  <data name="UI_454" xml:space="preserve"><value>صفة الألم</value></data>
+  <data name="UI_455" xml:space="preserve"><value>مرحباً بك</value></data>
+  <data name="UI_456" xml:space="preserve"><value>مريض مسجل</value></data>
+  <data name="UI_457" xml:space="preserve"><value>وقت البدء</value></data>
+  <data name="UI_458" xml:space="preserve"><value>ألم خفيف</value></data>
+  <data name="UI_459" xml:space="preserve"><value>ألم شديد</value></data>
+  <data name="UI_460" xml:space="preserve"><value>إبر جافة</value></data>
+  <data name="UI_461" xml:space="preserve"><value>الأخصائي</value></data>
+  <data name="UI_462" xml:space="preserve"><value>الفحوصات</value></data>
+  <data name="UI_463" xml:space="preserve"><value>المعرّف:</value></data>
+  <data name="UI_464" xml:space="preserve"><value>المواعيد</value></data>
+  <data name="UI_465" xml:space="preserve"><value>امسح رمز</value></data>
+  <data name="UI_466" xml:space="preserve"><value>حجز موعد</value></data>
+  <data name="UI_467" xml:space="preserve"><value>خطة نشطة</value></data>
+  <data name="UI_468" xml:space="preserve"><value>غير متصل</value></data>
+  <data name="UI_469" xml:space="preserve"><value>غير محدد</value></data>
+  <data name="UI_470" xml:space="preserve"><value>مسجل منذ</value></data>
+  <data name="UI_471" xml:space="preserve"><value>والأعراض</value></data>
+  <data name="UI_472" xml:space="preserve"><value>وقّع هنا</value></data>
+  <data name="UI_473" xml:space="preserve"><value>استشارة</value></data>
+  <data name="UI_474" xml:space="preserve"><value>المرسل:</value></data>
+  <data name="UI_475" xml:space="preserve"><value>المريض:</value></data>
+  <data name="UI_476" xml:space="preserve"><value>المستند</value></data>
+  <data name="UI_477" xml:space="preserve"><value>حدث خطأ</value></data>
+  <data name="UI_478" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="UI_479" xml:space="preserve"><value>أُنجزت</value></data>
+  <data name="UI_480" xml:space="preserve"><value>الجلسة</value></data>
+  <data name="UI_481" xml:space="preserve"><value>الرقبة</value></data>
+  <data name="UI_482" xml:space="preserve"><value>السبب:</value></data>
+  <data name="UI_483" xml:space="preserve"><value>المزود</value></data>
+  <data name="UI_484" xml:space="preserve"><value>الموظف</value></data>
+  <data name="UI_485" xml:space="preserve"><value>تفاصيل</value></data>
+  <data name="UI_486" xml:space="preserve"><value>تلقائي</value></data>
+  <data name="UI_487" xml:space="preserve"><value>متبقية</value></data>
+  <data name="UI_488" xml:space="preserve"><value>متوفرة</value></data>
+  <data name="UI_489" xml:space="preserve"><value>مكتملة</value></data>
+  <data name="UI_490" xml:space="preserve"><value>واتساب</value></data>
+  <data name="UI_491" xml:space="preserve"><value>الخطط</value></data>
+  <data name="UI_492" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="UI_493" xml:space="preserve"><value>تحديث</value></data>
+  <data name="UI_494" xml:space="preserve"><value>تحميل</value></data>
+  <data name="UI_495" xml:space="preserve"><value>تعطيل</value></data>
+  <data name="UI_496" xml:space="preserve"><value>تفعيل</value></data>
+  <data name="UI_497" xml:space="preserve"><value>ثانية</value></data>
+  <data name="UI_498" xml:space="preserve"><value>دقيقة</value></data>
+  <data name="UI_499" xml:space="preserve"><value>طبيعي</value></data>
+  <data name="UI_500" xml:space="preserve"><value>متوسط</value></data>
+  <data name="UI_501" xml:space="preserve"><value>متوقف</value></data>
+  <data name="UI_502" xml:space="preserve"><value>محجوز</value></data>
+  <data name="UI_503" xml:space="preserve"><value>مهندس</value></data>
+  <data name="UI_504" xml:space="preserve"><value>الآن</value></data>
+  <data name="UI_505" xml:space="preserve"><value>حساب</value></data>
+  <data name="UI_506" xml:space="preserve"><value>خفيف</value></data>
+  <data name="UI_507" xml:space="preserve"><value>شديد</value></data>
+  <data name="UI_508" xml:space="preserve"><value>متاح</value></data>
+  <data name="UI_509" xml:space="preserve"><value>متصل</value></data>
+  <data name="UI_510" xml:space="preserve"><value>يبدأ</value></data>
+  <data name="UI_511" xml:space="preserve"><value>يدوي</value></data>
+  <data name="UI_512" xml:space="preserve"><value>حاد</value></data>
+  <data name="UI_513" xml:space="preserve"><value>فتح</value></data>
+  <data name="UI_514" xml:space="preserve"><value>أو</value></data>
+  <data name="UI_515" xml:space="preserve"><value>د.</value></data>
+  <data name="UI_516" xml:space="preserve"><value>مع</value></data>
+  <data name="UI_517" xml:space="preserve"><value>من</value></data>
+  <data name="UI_518" xml:space="preserve"><value>تفعيل MFA</value></data>
+</root>

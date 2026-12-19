@@ -1,183 +1,173 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using PhysioClinic.Data;
-using PhysioClinic.Models;
+using Microsoft.Extensions.Localization;
+using PhysioClinic.Resources;
+using PhysioFlow.Application.Common.Interfaces;
+using PhysioFlow.Application.Features.Clients;
+using PhysioFlow.Domain.Enums;
 
-namespace PhysioClinic.Controllers
+namespace PhysioClinic.Controllers;
+
+[Authorize(Policy = Permissions.Patients.Read)]
+public sealed class ClientsController : Controller
 {
-    [Authorize]
-    public class ClientsController : Controller
+    private readonly IClientService _clientService;
+    private readonly IDateTimeProvider _dateTime;
+    private readonly IStringLocalizer<SharedResource> _localizer;
+
+    public ClientsController(
+        IClientService clientService,
+        IDateTimeProvider dateTime,
+        IStringLocalizer<SharedResource> localizer)
     {
-        private readonly PhysioDbContext _context;
+        _clientService = clientService;
+        _dateTime = dateTime;
+        _localizer = localizer;
+    }
 
-        public ClientsController(PhysioDbContext context)
+    public async Task<IActionResult> Index(string? search, int page = 1, CancellationToken cancellationToken = default)
+    {
+        ViewBag.CurrentSearch = search?.Trim();
+        var paged = await _clientService.GetClientsAsync(search, page, 25, cancellationToken);
+        return View(paged);
+    }
+
+    public async Task<IActionResult> Details(int? id, CancellationToken cancellationToken)
+    {
+        if (id is null)
         {
-            _context = context;
+            return NotFound();
         }
 
-        // GET: Clients
-        public async Task<IActionResult> Index(string? search)
+        var client = await _clientService.GetClientDetailsAsync(id.Value, cancellationToken);
+        if (client is null)
         {
-            var query = _context.Clients
-                .Include(c => c.IntakeForms)
-                .Include(c => c.TreatmentPlans)
-                .Include(c => c.Appointments)
-                .AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(search))
-            {
-                search = search.Trim();
-                query = query.Where(c => c.FullName.Contains(search) || 
-                                         c.Phone.Contains(search) || 
-                                         (c.NationalId != null && c.NationalId.Contains(search)));
-                ViewBag.CurrentSearch = search;
-            }
-
-            var clients = await query
-                .OrderByDescending(c => c.CreatedAt)
-                .ToListAsync();
-
-            return View(clients);
+            return NotFound();
         }
 
-        // GET: Clients/Details/5 (Full 360-Degree Medical File)
-        public async Task<IActionResult> Details(int? id)
+        return View(client);
+    }
+
+    [Authorize(Policy = Permissions.Patients.Write)]
+    public IActionResult Create()
+    {
+        var defaultDob = _dateTime.TodayUtc.AddYears(-28).ToDateTime(TimeOnly.MinValue);
+        return View(new CreateClientRequest { DateOfBirth = defaultDob });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.Patients.Write)]
+    public async Task<IActionResult> Create(CreateClientRequest request, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
         {
-            if (id == null) return NotFound();
-
-            var client = await _context.Clients
-                .Include(c => c.IntakeForms.OrderByDescending(i => i.CreatedAt))
-                .Include(c => c.Consultations.OrderByDescending(con => con.ConsultationDate))
-                    .ThenInclude(con => con.Therapist)
-                .Include(c => c.TreatmentPlans.OrderByDescending(tp => tp.CreatedAt))
-                    .ThenInclude(tp => tp.Therapist)
-                .Include(c => c.Appointments.OrderByDescending(a => a.AppointmentDate).ThenByDescending(a => a.StartTime))
-                    .ThenInclude(a => a.Therapist)
-                .FirstOrDefaultAsync(m => m.Id == id);
-
-            if (client == null) return NotFound();
-
-            return View(client);
+            return View(request);
         }
 
-        // GET: Clients/Create
-        public IActionResult Create()
+        var result = await _clientService.CreateClientAsync(request, cancellationToken);
+        if (!result.Succeeded)
         {
-            return View(new Client { DateOfBirth = DateTime.Today.AddYears(-28) });
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            return View(request);
         }
 
-        // POST: Clients/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("FullName,Phone,Email,Gender,DateOfBirth,Occupation,NationalId,EmergencyContact,Notes")] Client client)
+        TempData["SuccessMessage"] = _localizer["Patients_CreatedSuccess"].Value;
+        return RedirectToAction(nameof(Details), new { id = result.Value });
+    }
+
+    [Authorize(Policy = Permissions.Patients.Write)]
+    public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken)
+    {
+        if (id is null)
         {
-            if (ModelState.IsValid)
-            {
-                client.CreatedAt = DateTime.UtcNow;
-                _context.Add(client);
-                await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = $"تم تسجيل العميل {client.FullName} بنجاح!";
-                return RedirectToAction(nameof(Details), new { id = client.Id });
-            }
-            return View(client);
+            return NotFound();
         }
 
-        // GET: Clients/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        var model = await _clientService.GetClientForEditAsync(id.Value, cancellationToken);
+        if (model is null)
         {
-            if (id == null) return NotFound();
-
-            var client = await _context.Clients.FindAsync(id);
-            if (client == null) return NotFound();
-
-            return View(client);
+            return NotFound();
         }
 
-        // POST: Clients/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,Phone,Email,Gender,DateOfBirth,Occupation,NationalId,EmergencyContact,Notes,CreatedAt")] Client client)
-        {
-            if (id != client.Id) return NotFound();
+        return View(model);
+    }
 
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(client);
-                    await _context.SaveChangesAsync();
-                    TempData["SuccessMessage"] = $"تم تحديث بيانات المريض ({client.FullName}) بنجاح!";
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!_context.Clients.Any(e => e.Id == client.Id))
-                        return NotFound();
-                    else
-                        throw;
-                }
-                return RedirectToAction(nameof(Details), new { id = client.Id });
-            }
-            return View(client);
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.Patients.Write)]
+    public async Task<IActionResult> Edit(int id, UpdateClientRequest request, CancellationToken cancellationToken)
+    {
+        if (id != request.Id)
+        {
+            return NotFound();
         }
 
-        // POST: Clients/QuickEdit (Quick AJAX/Form update from appointments table)
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> QuickEdit(int id, string fullName, string phone, string? occupation, string? nationalId, string? notes, string? returnUrl)
+        if (!ModelState.IsValid)
         {
-            var client = await _context.Clients.FindAsync(id);
-            if (client == null) return NotFound();
-
-            if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(phone))
-            {
-                TempData["ErrorMessage"] = "اسم المريض ورقم الهاتف مطلوبان.";
-            }
-            else
-            {
-                client.FullName = fullName.Trim();
-                client.Phone = phone.Trim();
-                if (occupation != null) client.Occupation = occupation.Trim();
-                if (nationalId != null) client.NationalId = nationalId.Trim();
-                if (notes != null) client.Notes = notes.Trim();
-
-                await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = $"تم تحديث بيانات المريض ({client.FullName}) بنجاح!";
-            }
-
-            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
-            {
-                return Redirect(returnUrl);
-            }
-
-            return RedirectToAction(nameof(Index));
+            return View(request);
         }
 
-        // POST: Clients/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> Delete(int id)
+        var result = await _clientService.UpdateClientAsync(request, cancellationToken);
+        if (!result.Succeeded)
         {
-            var client = await _context.Clients
-                .Include(c => c.Appointments)
-                .Include(c => c.TreatmentPlans)
-                .Include(c => c.IntakeForms)
-                .Include(c => c.Consultations)
-                .FirstOrDefaultAsync(c => c.Id == id);
-
-            if (client == null)
-            {
-                TempData["ErrorMessage"] = "لم يتم العثور على ملف المريض المطلوب.";
-                return RedirectToAction(nameof(Index));
-            }
-
-            var name = client.FullName;
-            _context.Clients.Remove(client);
-            await _context.SaveChangesAsync();
-
-            TempData["SuccessMessage"] = $"تم حذف ملف المريض ({name}) وسجلاته المرتبطة بنجاح.";
-            return RedirectToAction(nameof(Index));
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            return View(request);
         }
+
+        TempData["SuccessMessage"] = _localizer["Patients_UpdatedSuccess"].Value;
+        return RedirectToAction(nameof(Details), new { id = request.Id });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.Patients.Write)]
+    public async Task<IActionResult> QuickEdit(
+        int id,
+        string fullName,
+        string phone,
+        string? occupation,
+        string? nationalId,
+        string? notes,
+        string? returnUrl,
+        CancellationToken cancellationToken)
+    {
+        var result = await _clientService.QuickUpdateClientAsync(
+            new QuickUpdateClientRequest(id, fullName, phone, occupation, nationalId, notes),
+            cancellationToken);
+
+        if (!result.Succeeded)
+        {
+            TempData["ErrorMessage"] = result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value;
+        }
+        else
+        {
+            TempData["SuccessMessage"] = _localizer["Patients_UpdatedSuccess"].Value;
+        }
+
+        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+        {
+            return LocalRedirect(returnUrl);
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.Patients.Delete)]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        var result = await _clientService.SoftDeleteClientAsync(id, cancellationToken);
+        if (!result.Succeeded)
+        {
+            TempData["ErrorMessage"] = result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value;
+        }
+        else
+        {
+            TempData["SuccessMessage"] = _localizer["Patients_DeletedSuccess"].Value;
+        }
+
+        return RedirectToAction(nameof(Index));
     }
 }

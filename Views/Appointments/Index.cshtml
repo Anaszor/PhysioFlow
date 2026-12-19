@@ -1,28 +1,29 @@
-@using PhysioClinic.Models
-@model IEnumerable<PhysioClinic.Models.Appointment>
+@model AppointmentsScheduleDto
 @{
-    var selectedDate = (DateTime)(ViewBag.SelectedDate ?? DateTime.Today);
-    var therapistId = ViewBag.TherapistId as int?;
-    var therapists = ViewBag.Therapists as List<PhysioClinic.Models.Therapist> ?? new();
-    ViewData["Title"] = "جدول المواعيد والعيادات";
+    var selectedDate = Model.SelectedDate;
+    var therapistId = Model.SelectedTherapistId;
+    var therapists = Model.Therapists;
+    var appointments = Model.Appointments.Items;
+    ViewData["Title"] = L["Appt_ScheduleTitle"].Value;
+    var isDoctor = User.IsInRole(ClinicRoles.Doctor);
+    var isAdmin = User.IsInRole(ClinicRoles.Admin);
+    var isReception = User.IsInRole(ClinicRoles.Receptionist);
 }
 
 <!-- Page Header -->
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+<div class="page-header">
     <div>
-        <h3 class="fw-bold mb-1 text-dark">
-            @(User.IsInRole(ClinicRoles.Doctor) ? "جدول جلساتي اليومية والسريرية 🩺" : "جدول الجلسات والمواعيد 📅")
-        </h3>
-        <p class="text-muted mb-0">
-            @(User.IsInRole(ClinicRoles.Doctor) ? "متابعة المرضى وتوثيق الجلسات السريرية واعتماد تقارير التطور." : "إدارة تدفق المراجعين، تخطيط الفترات الزمنية، وتأكيد الحضور.")
+        <h1 class="page-title">@(isDoctor ? L["Appt_MyScheduleTitle"] : L["Appt_ScheduleTitle"])</h1>
+        <p class="page-subtitle">
+            @(isDoctor ? L["Appt_DoctorSub"] : L["Appt_ScheduleSub"])
         </p>
     </div>
 
-    @if (User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin))
+    @if (isReception || isAdmin)
     {
-        <a asp-action="Book" class="btn btn-modern btn-modern-primary">
-            <i class="bi bi-calendar-plus-fill me-1"></i>
-            <span>حجز موعد جديد</span>
+        <a asp-action="Book" class="btn-modern btn-modern-primary">
+            <i class="bi bi-calendar-plus"></i>
+            <span>@L["Appt_BookNew"]</span>
         </a>
     }
 </div>
@@ -30,27 +31,25 @@
 <!-- Date Navigation & Therapist Filter Bar -->
 <div class="card-modern mb-4 p-3">
     <form method="get" class="row align-items-center g-3">
-        <!-- Date Selector -->
         <div class="col-md-5 d-flex align-items-center gap-2">
-            <a asp-action="Index" asp-route-date="@selectedDate.AddDays(-1).ToString("yyyy-MM-dd")" asp-route-therapistId="@therapistId" class="btn btn-modern btn-modern-outline btn-sm">
+            <a asp-action="Index" asp-route-date="@selectedDate.AddDays(-1).ToString("yyyy-MM-dd")" asp-route-therapistId="@therapistId" class="btn-icon-only bordered" title="@L["UI_372"]" aria-label="@L["UI_372"]">
                 <i class="bi bi-chevron-right"></i>
             </a>
 
-            <input type="date" name="date" class="form-control form-control-modern fw-bold text-center" value="@selectedDate.ToString("yyyy-MM-dd")" onchange="this.form.submit()" />
+            <input type="date" name="date" class="form-control-modern mono text-center" value="@selectedDate.ToString("yyyy-MM-dd")" onchange="this.form.submit()" aria-label="@L["UI_377"]" />
 
-            <a asp-action="Index" asp-route-date="@selectedDate.AddDays(1).ToString("yyyy-MM-dd")" asp-route-therapistId="@therapistId" class="btn btn-modern btn-modern-outline btn-sm">
+            <a asp-action="Index" asp-route-date="@selectedDate.AddDays(1).ToString("yyyy-MM-dd")" asp-route-therapistId="@therapistId" class="btn-icon-only bordered" title="@L["UI_371"]" aria-label="@L["UI_371"]">
                 <i class="bi bi-chevron-left"></i>
             </a>
 
-            <a asp-action="Index" asp-route-date="@DateTime.Today.ToString("yyyy-MM-dd")" asp-route-therapistId="@therapistId" class="btn btn-modern btn-modern-soft btn-sm">
-                اليوم
+            <a asp-action="Index" asp-route-date="@DateTimeOffset.UtcNow.ToString("yyyy-MM-dd")" asp-route-therapistId="@therapistId" class="btn-modern btn-modern-soft btn-sm">
+                @L["Common_Today"]
             </a>
         </div>
 
-        <!-- Therapist Selector -->
         <div class="col-md-4">
-            <select name="therapistId" class="form-select form-select-modern" onchange="this.form.submit()">
-                <option value="">-- جميع الأخصائيين --</option>
+            <select name="therapistId" class="form-select-modern" onchange="this.form.submit()" aria-label="@L["Appt_AllTherapists"]">
+                <option value="">@L["Appt_AllTherapists"]</option>
                 @foreach (var th in therapists)
                 {
                     if (therapistId == th.Id)
@@ -65,27 +64,31 @@
             </select>
         </div>
 
-        <div class="col-md-3 text-md-start text-muted small">
-            <span>جلسات هذا اليوم: <strong class="text-dark fs-6">@Model.Count()</strong></span>
+        <div class="col-md-3 d-flex justify-content-md-end align-items-center gap-2">
+            <span class="small text-muted">@L["Dashboard_TodaySessions"]</span>
+            <span class="clinical-token">@Model.Appointments.TotalCount</span>
         </div>
     </form>
 </div>
 
-<!-- Appointments Table Card -->
+<!-- Appointments Table -->
 <div class="card-modern">
     <div class="p-0">
-        @if (!Model.Any())
+        @if (!appointments.Any())
         {
-            <div class="text-center py-5">
-                <div class="zone-avatar mx-auto mb-3" style="width: 64px; height: 64px; background-color: var(--slate-100); color: var(--slate-400); font-size: 2rem;">
+            <div class="text-center py-5 px-4">
+                <div class="zone-avatar mx-auto mb-3" style="width: 48px; height: 48px;">
                     <i class="bi bi-calendar-x"></i>
                 </div>
-                <h5 class="fw-bold text-dark mb-1">لا توجد مواعيد مجدولة في هذا التاريخ (@selectedDate.ToString("dd-MM-yyyy"))</h5>
-                <p class="text-muted small">يمكنك اختيار تاريخ آخر أو التسكين في الفترات المتاحة.</p>
-                @if (User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin))
+                <div style="font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px;">
+                    @L["Appt_NoAppointmentsDate"] <bdi dir="ltr">@selectedDate.ToString("yyyy-MM-dd")</bdi>
+                </div>
+                <p class="text-muted small mb-3">@L["UI_019"]</p>
+                @if (isReception || isAdmin)
                 {
-                    <a asp-action="Book" asp-route-date="@selectedDate.ToString("yyyy-MM-dd")" class="btn btn-modern btn-modern-primary mt-2">
-                        <i class="bi bi-plus-lg me-1"></i> حجز موعد لهذا اليوم
+                    <a asp-action="Book" asp-route-date="@selectedDate.ToString("yyyy-MM-dd")" class="btn-modern btn-modern-primary btn-sm">
+                        <i class="bi bi-plus-lg"></i>
+                        <span>@L["UI_248"]</span>
                     </a>
                 }
             </div>
@@ -96,196 +99,179 @@
                 <table class="table-modern table-appointments">
                     <thead>
                         <tr>
-                            <th style="width: 125px;">الوقت</th>
-                            <th>المريض</th>
-                            <th>الأخصائي</th>
-                            <th>البرنامج العلاجي</th>
-                            <th>الحالة والتوثيق</th>
-                            <th class="text-start" style="width: 190px;">الإجراءات</th>
+                            <th style="width: 164px;">@L["Common_Time"]</th>
+                            <th>@L["Book_Patient"]</th>
+                            <th>@L["Book_Therapist"]</th>
+                            <th>@L["Book_TreatmentPlan"]</th>
+                            <th>@L["Common_Status"]</th>
+                            <th class="text-end" style="width: 210px;">@L["Common_Actions"]</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (var appt in Model)
+                        @foreach (var appt in appointments)
                         {
                             <tr>
-                                <td class="text-nowrap" style="vertical-align: middle;">
-                                    @if (User.IsInRole(ClinicRoles.Doctor) || User.IsInRole(ClinicRoles.Admin))
+                                <td class="text-nowrap">
+                                    @if (isDoctor || isAdmin)
                                     {
-                                        <!-- Doctor Direct Time Slot Action (Opens session modal with one tap) -->
-                                        <div class="doctor-timeslot-card p-2 rounded-3 border @(appt.Status == "Completed" ? "bg-light border-success-subtle" : "border-primary bg-light")"
-                                             style="cursor: pointer; min-width: 150px; transition: all 0.2s ease;"
+                                        <div class="doctor-timeslot-card @(appt.Status == "Completed" ? "completed" : "")"
                                              data-bs-toggle="modal"
                                              data-bs-target="#sessionModal-@appt.Id"
-                                             title="انقر لتوثيق الجلسة فوراً">
-                                            <div class="fw-bold text-dark font-monospace d-flex align-items-center justify-content-center gap-1" style="font-size: 0.92rem;">
-                                                <i class="bi bi-clock-fill text-teal" style="color: var(--primary);"></i>
-                                                <span dir="ltr">@appt.StartTime - @appt.EndTime</span>
+                                             role="button"
+                                             tabindex="0"
+                                             title="@L["UI_261"]">
+                                            <div class="mono text-center" style="font-size: 13px; font-weight: 500; color: var(--text-primary);">
+                                                <bdi dir="ltr">@appt.StartTime – @appt.EndTime</bdi>
                                             </div>
-                                            @if (appt.Status != "Completed")
-                                            {
-                                                <div class="btn btn-sm btn-modern-primary w-100 py-1 px-1 mt-1 d-flex align-items-center justify-content-center gap-1 fw-bold shadow-sm" style="font-size: 0.78rem;">
-                                                    <i class="bi bi-clipboard2-pulse"></i>
-                                                    <span>توثيق الجلسة</span>
-                                                </div>
-                                            }
-                                            else
-                                            {
-                                                <div class="d-flex align-items-center justify-content-center gap-1 text-success fw-bold mt-1" style="font-size: 0.74rem;">
-                                                    <i class="bi bi-check2-circle"></i>
-                                                    <span>موثقة ومكتملة ✓</span>
-                                                </div>
-                                            }
-                                            <div class="text-center text-muted mt-1" style="font-size: 0.68rem;">جلسة 60 دقيقة (ساعة)</div>
+                                            <div class="text-center mt-1" style="font-size: 12px; color: @(appt.Status == "Completed" ? "var(--positive)" : "var(--accent)"); font-weight: 500;">
+                                                @(appt.Status == "Completed" ? L["UI_359"].Value : L["UI_373"].Value)
+                                            </div>
                                         </div>
                                     }
                                     else
                                     {
-                                        <div class="fw-bold text-dark font-monospace" style="font-size: 0.88rem;">
-                                            <i class="bi bi-clock me-1 text-teal" style="color: var(--primary);"></i>
-                                            <span dir="ltr">@appt.StartTime - @appt.EndTime</span>
-                                        </div>
-                                        <small class="text-muted" style="font-size: 0.72rem;">جلسة 60 دقيقة (ساعة)</small>
+                                        <span class="clinical-token"><bdi dir="ltr">@appt.StartTime – @appt.EndTime</bdi></span>
+                                        <div class="small text-muted mt-1">@L["Book_Minutes60"]</div>
                                     }
                                 </td>
+
                                 <td>
-                                    <div class="d-flex align-items-center gap-1 text-nowrap">
-                                        <a asp-controller="Clients" asp-action="Details" asp-route-id="@appt.ClientId" class="text-decoration-none fw-bold text-dark" style="font-size: 0.88rem;" title="فتح الملف الطبي">
-                                            @appt.Client?.FullName
+                                    <div class="d-flex align-items-center gap-2 text-nowrap">
+                                        <a asp-controller="Clients" asp-action="Details" asp-route-id="@appt.ClientId" class="text-decoration-none" style="font-weight: 500; color: var(--text-primary);" title="@L["UI_318"]">
+                                            <bdi>@appt.ClientName</bdi>
                                         </a>
-                                        @if (User.IsInRole(ClinicRoles.Admin) || User.IsInRole(ClinicRoles.Receptionist))
+                                        @if (isAdmin || isReception)
                                         {
-                                            <button type="button" class="btn btn-link btn-sm p-0 text-muted ms-1" data-bs-toggle="modal" data-bs-target="#editPatientModal-@appt.Id" title="تعديل بيانات المريض">
-                                                <i class="bi bi-pencil-square text-primary" style="font-size: 0.8rem;"></i>
+                                            <button type="button" class="btn-icon-only" style="width: 24px; height: 24px;" data-bs-toggle="modal" data-bs-target="#editPatientModal-@appt.Id" title="@L["Patients_EditTitle"]" aria-label="@L["Patients_EditTitle"]">
+                                                <i class="bi bi-pencil" style="font-size: 13px;"></i>
                                             </button>
                                         }
                                     </div>
-                                    <div class="small text-muted d-flex align-items-center gap-1 mt-0 text-nowrap" dir="ltr" style="font-size: 0.75rem;">
-                                        <i class="bi bi-telephone text-muted"></i>
-                                        <span>@appt.Client?.Phone</span>
-                                    </div>
+                                    @if (!string.IsNullOrEmpty(appt.ClientPhone))
+                                    {
+                                        <div class="mono small text-muted"><bdi dir="ltr">@appt.ClientPhone</bdi></div>
+                                    }
                                 </td>
+
                                 <td class="text-nowrap">
-                                    <span class="badge rounded-pill d-inline-flex align-items-center gap-1 py-1 px-2" style="background-color: @(appt.Therapist?.ColorTag ?? "#0d9488")15; color: @(appt.Therapist?.ColorTag ?? "#0d9488"); border: 1px solid @(appt.Therapist?.ColorTag ?? "#0d9488")35; font-weight: 600; font-size: 0.8rem;" title="@appt.Therapist?.Title (@appt.Therapist?.Specialization)">
-                                        <span class="rounded-circle d-inline-block" style="width: 7px; height: 7px; background-color: @(appt.Therapist?.ColorTag ?? "#0d9488");"></span>
-                                        @appt.Therapist?.FullName
+                                    <span class="therapist-chip" title="@appt.TherapistTitle (@appt.TherapistSpecialization)">
+                                        <span class="status-dot" style="background-color: @appt.TherapistColorTag;" aria-hidden="true"></span>
+                                        <span><bdi>@appt.TherapistName</bdi></span>
                                     </span>
                                 </td>
+
                                 <td>
-                                    @if (appt.TreatmentPlan != null)
+                                    @if (appt.TreatmentPlanId.HasValue && !string.IsNullOrWhiteSpace(appt.TreatmentPlanTitle))
                                     {
-                                        <a asp-controller="TreatmentPlan" asp-action="Details" asp-route-id="@appt.TreatmentPlanId" class="small text-decoration-none text-dark fw-bold d-block text-truncate" style="max-width: 155px; font-size: 0.82rem;" title="@appt.TreatmentPlan.Title">
-                                            @appt.TreatmentPlan.Title
+                                        <a asp-controller="TreatmentPlan" asp-action="Details" asp-route-id="@appt.TreatmentPlanId" class="text-decoration-none d-block text-truncate" style="max-width: 180px; font-weight: 500; color: var(--text-primary);" title="@appt.TreatmentPlanTitle">
+                                            <bdi>@appt.TreatmentPlanTitle</bdi>
                                         </a>
-                                        <div class="small text-muted" style="font-size: 0.72rem;">جلسة @appt.SessionNumber من @appt.TreatmentPlan.TotalSessions</div>
+                                        <span class="small text-muted tabular">@L["Common_Session"] <bdi dir="ltr">@appt.SessionNumber / @appt.PlanTotalSessions</bdi></span>
                                     }
                                     else
                                     {
-                                        <span class="badge bg-info-subtle text-info border border-info-subtle" style="font-size: 0.72rem;">استشارة وتقييم</span>
+                                        <span class="text-secondary small">@L["Common_ConsultationEval"]</span>
                                     }
                                 </td>
+
                                 <td>
-                                    <div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
                                         @if (appt.Status == "Confirmed")
                                         {
-                                            <span class="badge-status badge-status-confirmed" style="font-size: 0.74rem; padding: 0.22rem 0.55rem;">حاضر بالعيادة</span>
+                                            <span class="badge-status badge-status-confirmed">@L["Common_Confirmed"]</span>
                                         }
                                         else if (appt.Status == "Scheduled")
                                         {
-                                            <span class="badge-status badge-status-scheduled" style="font-size: 0.74rem; padding: 0.22rem 0.55rem;">مجدول</span>
+                                            <span class="badge-status badge-status-scheduled">@L["Common_Scheduled"]</span>
                                         }
                                         else if (appt.Status == "Completed")
                                         {
-                                            <span class="badge-status badge-status-completed" style="font-size: 0.74rem; padding: 0.22rem 0.55rem;">مكتمل وموثق</span>
+                                            <span class="badge-status badge-status-completed">@L["UI_422"]</span>
                                         }
                                         else
                                         {
-                                            <span class="badge-status badge-status-cancelled" style="font-size: 0.74rem; padding: 0.22rem 0.55rem;">@appt.Status</span>
+                                            <span class="badge-status badge-status-cancelled">@appt.Status</span>
+                                        }
+
+                                        @if (appt.Status == "Completed" && appt.PainLevelAfter.HasValue)
+                                        {
+                                            <span class="clinical-token clinical-token-accent" title="@L["UI_216"]">
+                                                <bdi dir="ltr">VAS @appt.PainLevelAfter/10</bdi>
+                                            </span>
                                         }
                                     </div>
-                                    @if (appt.Status == "Completed" && appt.PainLevelAfter.HasValue)
-                                    {
-                                        <div class="small fw-bold mt-1 text-nowrap" style="font-size: 0.72rem; color: var(--primary);">
-                                            <i class="bi bi-heart-pulse me-1"></i> ألم بعد الجلسة: @appt.PainLevelAfter/10
-                                        </div>
-                                    }
                                     @if (!string.IsNullOrEmpty(appt.SessionNotes))
                                     {
-                                        <small class="text-muted d-block text-truncate mt-1" style="max-width: 135px; font-size: 0.7rem;" title="@appt.SessionNotes">
-                                            <i class="bi bi-chat-left-text me-1"></i> @appt.SessionNotes
-                                        </small>
+                                        <div class="small text-muted text-truncate mt-1" style="max-width: 180px;" title="@appt.SessionNotes">
+                                            @appt.SessionNotes
+                                        </div>
                                     }
                                 </td>
-                                <td class="text-start text-nowrap" style="width: 1%;">
+
+                                <td class="text-end text-nowrap">
                                     <div class="row-actions-group justify-content-end">
-                                        <!-- 1. Doctor / Clinical Action -->
-                                        @if (User.IsInRole(ClinicRoles.Doctor) || User.IsInRole(ClinicRoles.Admin))
+                                        @if (isDoctor || isAdmin)
                                         {
                                             @if (appt.Status != "Completed")
                                             {
-                                                <button type="button" class="row-action-btn row-action-clinical" data-bs-toggle="modal" data-bs-target="#sessionModal-@appt.Id" title="توثيق الجلسة السريرية">
+                                                <button type="button" class="row-action-btn row-action-clinical" data-bs-toggle="modal" data-bs-target="#sessionModal-@appt.Id" title="@L["UI_386"]">
                                                     <i class="bi bi-file-earmark-medical"></i>
-                                                    <span>توثيق</span>
+                                                    <span>@L["Appt_Document"]</span>
                                                 </button>
                                             }
                                             else
                                             {
-                                                <button type="button" class="row-action-btn row-action-report" data-bs-toggle="modal" data-bs-target="#sessionModal-@appt.Id" title="عرض تفاصيل الجلسة والتقرير">
+                                                <button type="button" class="row-action-btn row-action-report" data-bs-toggle="modal" data-bs-target="#sessionModal-@appt.Id" title="@L["UI_285"]">
                                                     <i class="bi bi-check2-circle"></i>
-                                                    <span>تفاصيل</span>
+                                                    <span>@L["UI_485"]</span>
                                                 </button>
-                                                <a asp-action="SessionReport" asp-route-id="@appt.Id" target="_blank" class="row-action-btn row-action-pdf row-action-icon" title="طباعة أو تحميل تقرير الجلسة PDF">
+                                                <a asp-action="SessionReport" asp-route-id="@appt.Id" target="_blank" class="row-action-btn row-action-pdf row-action-icon" title="@L["UI_385"] PDF" aria-label="@L["UI_385"] PDF">
                                                     <i class="bi bi-file-earmark-pdf"></i>
                                                 </a>
                                             }
                                         }
 
-                                        <!-- 2. Arrival Action (وصل) -->
-                                        @if (User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin))
+                                        @if (isReception || isAdmin)
                                         {
                                             @if (appt.Status == "Scheduled")
                                             {
                                                 <form asp-action="ConfirmAttendance" method="post" class="d-inline m-0">
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="id" value="@appt.Id" />
-                                                    <button type="submit" class="row-action-btn row-action-arrival" title="تأكيد وصول المريض بالعيادة">
-                                                        <i class="bi bi-person-check-fill"></i>
-                                                        <span>وصل</span>
+                                                    <button type="submit" class="row-action-btn row-action-arrival" title="@L["UI_282"]">
+                                                        <i class="bi bi-person-check"></i>
+                                                        <span>@L["Appt_Arrived"]</span>
                                                     </button>
                                                 </form>
                                             }
 
-                                            <!-- 3. WhatsApp Action (Direct Icon Button) -->
-                                            <form asp-action="SendReminder" method="post" class="d-inline m-0" onsubmit="return confirm('هل تريد إرسال رسالة تذكير بالموعد للمريض عبر واتساب؟');">
+                                            <form asp-action="SendReminder" method="post" class="d-inline m-0" onsubmit="return confirm('@L["UI_025"]');">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="id" value="@appt.Id" />
-                                                <button type="submit" class="row-action-btn row-action-whatsapp row-action-icon" title="إرسال تذكير واتساب للمريض">
+                                                <button type="submit" class="row-action-btn row-action-whatsapp row-action-icon" title="@L["UI_381"]" aria-label="@L["UI_381"]">
                                                     <i class="bi bi-whatsapp"></i>
                                                 </button>
                                             </form>
 
-                                            <!-- 4. Edit Appointment Button (Direct Icon Button) -->
-                                            <button type="button" class="row-action-btn row-action-edit row-action-icon" data-bs-toggle="modal" data-bs-target="#editApptModal-@appt.Id" title="تعديل الموعد والأخصائي">
-                                                <i class="bi bi-pencil-square"></i>
+                                            <button type="button" class="row-action-btn row-action-icon" data-bs-toggle="modal" data-bs-target="#editApptModal-@appt.Id" title="@L["UI_383"]" aria-label="@L["UI_383"]">
+                                                <i class="bi bi-pencil"></i>
                                             </button>
 
-                                            <!-- 5. Cancel Button (Direct Icon Button) -->
                                             @if (appt.Status != "Cancelled")
                                             {
-                                                <button type="button" class="row-action-btn row-action-cancel row-action-icon" onclick="if(confirm('هل أنت متأكد من إلغاء هذا الموعد؟')) document.getElementById('cancelForm-@appt.Id').submit();" title="إلغاء الموعد">
+                                                <button type="button" class="row-action-btn row-action-cancel row-action-icon" onclick="if(confirm('@L["UI_103"]')) document.getElementById('cancelForm-@appt.Id').submit();" title="@L["UI_365"]" aria-label="@L["UI_365"]">
                                                     <i class="bi bi-x-circle"></i>
                                                 </button>
                                             }
                                         }
 
-                                        <!-- 6. Delete Button (Admin Only, Direct Icon Button) -->
-                                        @if (User.IsInRole(ClinicRoles.Admin))
+                                        @if (isAdmin)
                                         {
-                                            <button type="button" class="row-action-btn row-action-delete row-action-icon" onclick="if(confirm('تحذير: هل أنت متأكد من حذف هذا الموعد نهائياً من قاعدة البيانات؟')) document.getElementById('deleteForm-@appt.Id').submit();" title="حذف الموعد نهائياً">
-                                                <i class="bi bi-trash"></i>
+                                            <button type="button" class="row-action-btn row-action-delete row-action-icon" onclick="if(confirm('@L["UI_073"]')) document.getElementById('deleteForm-@appt.Id').submit();" title="@L["UI_434"]" aria-label="@L["UI_434"]">
+                                                <i class="bi bi-trash3"></i>
                                             </button>
                                         }
 
-                                        <!-- Hidden Forms for Cancel and Delete -->
                                         <form id="cancelForm-@appt.Id" asp-action="CancelAppointment" method="post" class="d-none">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="id" value="@appt.Id" />
@@ -297,7 +283,6 @@
                                     </div>
                                 </td>
                             </tr>
-
                         }
                     </tbody>
                 </table>
@@ -306,133 +291,125 @@
     </div>
 </div>
 
-<!-- All Appointment Modals Rendered Cleanly Outside Table for Robust Mobile Layout -->
-@if (Model.Any())
+<!-- Modals -->
+@if (appointments.Any())
 {
-    @foreach (var appt in Model)
+    @foreach (var appt in appointments)
     {
-        @if (User.IsInRole(ClinicRoles.Doctor) || User.IsInRole(ClinicRoles.Admin))
+        @if (isDoctor || isAdmin)
         {
-            <!-- DOCTOR & ADMIN ONLY: Post-Session Clinical Documentation Modal -->
             <div class="modal fade" id="sessionModal-@appt.Id" tabindex="-1" aria-labelledby="modalLabel-@appt.Id" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-                    <form class="modal-content border-0 shadow-lg" asp-action="CompleteSession" method="post" id="form-session-@appt.Id" style="border-radius: 1.25rem;">
+                    <form class="modal-content" asp-action="CompleteSession" method="post" id="form-session-@appt.Id">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@appt.Id" />
+                        <input type="hidden" name="concurrencyStamp" value="@appt.ConcurrencyStamp" />
 
-                        <!-- Modal Header (Always visible and anchored at top) -->
-                        <div class="modal-header border-bottom py-3 d-flex align-items-center justify-content-between" style="background-color: var(--primary-light);">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="zone-avatar" style="width: 38px; height: 38px; background: var(--primary); color: #fff; border-radius: 10px; flex-shrink: 0;">
-                                    <i class="bi bi-clipboard2-pulse fs-5"></i>
-                                </div>
-                                <div>
-                                    <h6 class="modal-title fw-bold text-dark mb-0 fs-6" id="modalLabel-@appt.Id">نموذج توثيق ما بعد الجلسة (خاص بالطبيب المعالج)</h6>
-                                    <small class="text-muted d-block" style="font-size: 0.78rem;">المريض: <strong>@appt.Client?.FullName</strong> | @(appt.TreatmentPlan != null ? appt.TreatmentPlan.Title : "جلسة استشارة وتقييم")</small>
-                                </div>
+                        <div class="modal-header d-flex align-items-center justify-content-between">
+                            <div>
+                                <h2 class="card-modern-title" id="modalLabel-@appt.Id">@L["UI_245"]</h2>
+                                <span class="card-modern-subtitle">
+                                    <bdi>@appt.ClientName</bdi> · @(!string.IsNullOrWhiteSpace(appt.TreatmentPlanTitle) ? appt.TreatmentPlanTitle : L["UI_246"].Value)
+                                </span>
                             </div>
-                            <button type="button" class="btn-close m-0 shadow-none" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                            <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="@L["Common_Close"]"></button>
                         </div>
 
-                        <!-- Modal Body (Smoothly scrollable, responsive padding) -->
-                        <div class="modal-body p-3 p-md-4" style="-webkit-overflow-scrolling: touch;">
-                            <!-- Pain level after session -->
-                            <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">
-                                    مستوى الألم بعد إتمام الجلسة (VAS Pain Scale 1-10)
-                                </label>
-                                <div class="d-flex align-items-center gap-3">
-                                    <input type="range" class="form-range flex-grow-1" min="1" max="10" name="painLevelAfter" id="painRange-@appt.Id" value="@(appt.PainLevelAfter ?? 3)" oninput="document.getElementById('painVal-@appt.Id').innerText = this.value + ' / 10'" />
-                                    <span class="badge bg-teal fs-6 px-3 py-2 rounded-pill text-white" style="background-color: var(--primary);" id="painVal-@appt.Id" dir="ltr">@(appt.PainLevelAfter ?? 3) / 10</span>
+                        <div class="modal-body" style="-webkit-overflow-scrolling: touch;">
+                            <!-- Calibrated VAS Pain Scale -->
+                            <div class="pain-meter-box mb-4">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <label class="form-label-modern mb-0" for="painRange-@appt.Id">@L["UI_236"] (<bdi dir="ltr">VAS 1–10</bdi>)</label>
+                                    <span class="clinical-token clinical-token-accent" id="painVal-@appt.Id"><bdi dir="ltr">@(appt.PainLevelAfter ?? 3) / 10</bdi></span>
                                 </div>
-                                <small class="text-muted">1-3 ألم خفيف محتمل، 4-6 ألم متوسط، 7-10 ألم شديد.</small>
+                                <input type="range" class="pain-range-track" min="1" max="10" name="painLevelAfter" id="painRange-@appt.Id" value="@(appt.PainLevelAfter ?? 3)" oninput="document.getElementById('painVal-@appt.Id').innerText = this.value + ' / 10'" />
+                                <div class="pain-ticks-row">
+                                    <span>1 @L["UI_506"]</span>
+                                    <span>5 @L["UI_500"]</span>
+                                    <span>10 @L["UI_507"]</span>
+                                </div>
                             </div>
 
-                            <!-- Modalities & Techniques -->
                             <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">الأساليب والتقنيات المنفذة في هذه الجلسة</label>
-                                <input type="text" name="techniquesUsed" class="form-control form-control-modern" value="@appt.TechniquesUsed" placeholder="مثال: علاج يدوي وتحريك فقرات قطنية، تيار TENS 15 دقيقة، إبر جافة" />
+                                <label class="form-label-modern">@L["UI_167"]</label>
+                                <input type="text" name="techniquesUsed" class="form-control-modern" value="@appt.TechniquesUsed" placeholder="@L["UI_072"]" />
                             </div>
 
-                            <!-- Patient Response -->
                             <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">استجابة المريض وتحمله للتمارين (Patient Response)</label>
-                                <input type="text" name="patientResponse" class="form-control form-control-modern" value="@(appt.PatientResponse ?? "")" placeholder="مثال: تحسن في المدى الحركي بنسبة 20%، خفة في الحركة دون تنميل" />
+                                <label class="form-label-modern">@L["UI_129"]</label>
+                                <input type="text" name="patientResponse" class="form-control-modern" value="@(appt.PatientResponse ?? "")" placeholder="@L["UI_131"]" />
                             </div>
 
-                            <!-- Clinical Progress Notes -->
                             <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">الملاحظات السريرية المفصلة وتوجيهات الطبيب</label>
-                                <textarea name="clinicalNotes" rows="3" class="form-control form-control-modern" placeholder="وثّق ملاحظاتك الطبية حول حالة المريض وتطورها...">@(appt.ClinicalNotes ?? appt.SessionNotes)</textarea>
+                                <label class="form-label-modern">@L["UI_259"]</label>
+                                <textarea name="clinicalNotes" rows="3" class="form-control-modern" placeholder="@L["UI_133"]">@(appt.ClinicalNotes ?? appt.SessionNotes)</textarea>
                             </div>
 
-                            <!-- Next Session Recommendations -->
                             <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">التوصيات والتمارين المنزلية حتى الجلسة القادمة</label>
-                                <input type="text" name="nextSessionPlan" class="form-control form-control-modern" value="@(appt.NextSessionPlan ?? "")" placeholder="مثال: الاستمرار على تمرين مكينزي 3 مرات يومياً والكمادات الباردة" />
+                                <label class="form-label-modern">@L["UI_084"]</label>
+                                <input type="text" name="nextSessionPlan" class="form-control-modern" value="@(appt.NextSessionPlan ?? "")" placeholder="@L["UI_057"]" />
                             </div>
 
-                            <!-- Patient Signature Section -->
+                            <!-- Patient Signature -->
                             <div class="mb-2">
-                                <div class="d-flex align-items-center justify-content-between mb-1">
-                                    <label class="form-label-modern fw-bold mb-0">
-                                        <i class="bi bi-pen me-1 text-primary"></i> توقيع المريض (Patient Signature)
-                                    </label>
-                                    <button type="button" class="btn btn-sm btn-link text-danger text-decoration-none p-0 fw-semibold" onclick="clearSignaturePad(@appt.Id)">
-                                        <i class="bi bi-eraser me-1"></i> مسح التوقيع
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <label class="form-label-modern mb-0">@L["UI_387"]</label>
+                                    <button type="button" class="row-action-btn row-action-delete" onclick="clearSignaturePad(@appt.Id)">
+                                        <i class="bi bi-eraser"></i>
+                                        <span>@L["UI_420"]</span>
                                     </button>
                                 </div>
-                                <small class="text-muted d-block mb-2">يرجى من المريض أو ولي أمره التوقيع في المربع أدناه (باللمس أو الفأرة) لتأكيد إتمام الجلسة واستلام التوجيهات:</small>
-                                
-                                <div class="signature-box-wrapper position-relative rounded-3 p-2 bg-light border" style="border: 2px dashed #94a3b8 !important; min-height: 140px;">
-                                    @if (!string.IsNullOrEmpty(appt.PatientSignature))
+                                <small class="text-muted d-block mb-2">@L["UI_008"]</small>
+
+                                <div class="signature-box-wrapper position-relative rounded-3 p-2" style="background-color: var(--bg-app); border: 1px dashed var(--border-strong); min-height: 140px;">
+                                    @if (!string.IsNullOrEmpty(appt.SignatureUrl))
                                     {
                                         <div id="sigPreviewContainer-@appt.Id" class="text-center py-2">
-                                            <img src="@appt.PatientSignature" alt="توقيع المريض" style="max-height: 100px; max-width: 100%; object-fit: contain;" />
-                                            <div class="text-muted small mt-2 d-flex align-items-center justify-content-center gap-2">
-                                                <span class="badge bg-success-subtle text-success border border-success-subtle">
-                                                    <i class="bi bi-check-circle-fill me-1"></i> توقيع إلكتروني محفوظ
-                                                </span>
-                                                <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="enableReSign(@appt.Id)">
-                                                    <i class="bi bi-arrow-repeat me-1"></i> إعادة التوقيع
+                                            <img src="@appt.SignatureUrl" alt="@L["UI_387"]" style="max-height: 100px; max-width: 100%; object-fit: contain;" />
+                                            <div class="d-flex align-items-center justify-content-center gap-2 mt-2">
+                                                <span class="badge-status badge-status-confirmed">@L["UI_412"]</span>
+                                                <button type="button" class="row-action-btn" onclick="enableReSign(@appt.Id)">
+                                                    <i class="bi bi-arrow-repeat"></i>
+                                                    <span>@L["UI_339"]</span>
                                                 </button>
                                             </div>
                                         </div>
                                         <div id="sigCanvasWrapper-@appt.Id" class="d-none position-relative">
-                                            <canvas id="sigCanvas-@appt.Id" class="w-100 bg-white rounded border" height="130" style="cursor: crosshair; touch-action: none;"></canvas>
-                                            <div id="sigPlaceholder-@appt.Id" class="position-absolute top-50 start-50 translate-middle text-muted" style="pointer-events: none; opacity: 0.35;">
-                                                <i class="bi bi-pen me-1"></i> وقع هنا (Sign Here)
+                                            <canvas id="sigCanvas-@appt.Id" class="w-100 bg-white rounded-2" height="130" style="border: 1px solid var(--border-hairline); cursor: crosshair; touch-action: none;"></canvas>
+                                            <div id="sigPlaceholder-@appt.Id" class="position-absolute top-50 start-50 translate-middle text-muted small" style="pointer-events: none;">
+                                                @L["UI_472"]
                                             </div>
                                         </div>
                                     }
                                     else
                                     {
                                         <div id="sigCanvasWrapper-@appt.Id" class="position-relative">
-                                            <canvas id="sigCanvas-@appt.Id" class="w-100 bg-white rounded border" height="130" style="cursor: crosshair; touch-action: none;"></canvas>
-                                            <div id="sigPlaceholder-@appt.Id" class="position-absolute top-50 start-50 translate-middle text-muted" style="pointer-events: none; opacity: 0.35;">
-                                                <i class="bi bi-pen me-1"></i> وقع هنا (Sign Here)
+                                            <canvas id="sigCanvas-@appt.Id" class="w-100 bg-white rounded-2" height="130" style="border: 1px solid var(--border-hairline); cursor: crosshair; touch-action: none;"></canvas>
+                                            <div id="sigPlaceholder-@appt.Id" class="position-absolute top-50 start-50 translate-middle text-muted small" style="pointer-events: none;">
+                                                @L["UI_472"]
                                             </div>
                                         </div>
                                     }
-                                    <input type="hidden" name="patientSignature" id="sigInput-@appt.Id" value="@appt.PatientSignature" />
+                                    <input type="hidden" name="patientSignature" id="sigInput-@appt.Id" value="" />
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Modal Footer (Sticky at bottom, wraps nicely on phone) -->
-                        <div class="modal-footer border-top bg-light p-3 d-flex flex-column-reverse flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2">
+                        <div class="modal-footer d-flex flex-column-reverse flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2">
                             <div>
                                 @if (appt.Status == "Completed")
                                 {
-                                    <a href="@Url.Action("SessionReport", "Appointments", new { id = appt.Id })" target="_blank" class="btn btn-modern btn-outline-danger w-100 w-sm-auto">
-                                        <i class="bi bi-file-earmark-pdf me-1"></i> طباعة / تحميل PDF
+                                    <a href="@Url.Action("SessionReport", "Appointments", new { id = appt.Id })" target="_blank" class="btn-modern btn-modern-outline btn-sm w-100 w-sm-auto">
+                                        <i class="bi bi-file-earmark-pdf"></i>
+                                        <span>@L["UI_356"]</span>
                                     </a>
                                 }
                             </div>
                             <div class="d-flex gap-2">
-                                <button type="button" class="btn btn-modern btn-modern-outline flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">إلغاء</button>
-                                <button type="submit" class="btn btn-modern btn-modern-primary flex-grow-1 flex-sm-grow-0 px-4">
-                                    <i class="bi bi-check2-circle me-1"></i> اعتماد التقرير وإتمام الجلسة
+                                <button type="button" class="btn-modern btn-modern-outline flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">@L["Common_Cancel"]</button>
+                                <button type="submit" class="btn-modern btn-modern-primary flex-grow-1 flex-sm-grow-0">
+                                    <i class="bi bi-check2"></i>
+                                    <span>@L["UI_233"]</span>
                                 </button>
                             </div>
                         </div>
@@ -441,44 +418,39 @@
             </div>
         }
 
-        <!-- RECEPTIONIST & ADMIN: Edit Appointment Modal -->
-        @if (User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin))
+        @if (isReception || isAdmin)
         {
             <div class="modal fade" id="editApptModal-@appt.Id" tabindex="-1" aria-labelledby="editApptLabel-@appt.Id" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                    <form class="modal-content border-0 shadow-lg" asp-action="Edit" asp-controller="Appointments" method="post" style="border-radius: 1.25rem;">
+                    <form class="modal-content" asp-action="Edit" asp-controller="Appointments" method="post">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@appt.Id" />
-                        <div class="modal-header border-bottom py-3 d-flex align-items-center justify-content-between" style="background-color: var(--primary-light);">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="zone-avatar" style="width: 36px; height: 36px; background: var(--primary); color: #fff; border-radius: 10px; flex-shrink: 0;">
-                                    <i class="bi bi-calendar2-event fs-6"></i>
-                                </div>
-                                <div>
-                                    <h6 class="modal-title fw-bold text-dark mb-0 fs-6" id="editApptLabel-@appt.Id">تعديل الموعد والأخصائي</h6>
-                                    <small class="text-muted d-block" style="font-size: 0.78rem;">المريض: <strong>@appt.Client?.FullName</strong></small>
-                                </div>
+                        <input type="hidden" name="concurrencyStamp" value="@appt.ConcurrencyStamp" />
+                        <div class="modal-header d-flex align-items-center justify-content-between">
+                            <div>
+                                <h2 class="card-modern-title" id="editApptLabel-@appt.Id">@L["UI_383"]</h2>
+                                <span class="card-modern-subtitle"><bdi>@appt.ClientName</bdi></span>
                             </div>
-                            <button type="button" class="btn-close m-0 shadow-none" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                            <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="@L["Common_Close"]"></button>
                         </div>
-                        <div class="modal-body p-3 p-md-4" style="-webkit-overflow-scrolling: touch;">
+                        <div class="modal-body">
                             <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">تاريخ الموعد</label>
-                                <input type="date" name="appointmentDate" class="form-control form-control-modern" value="@appt.AppointmentDate.ToString("yyyy-MM-dd")" required />
+                                <label class="form-label-modern">@L["Common_Date"]</label>
+                                <input type="date" name="appointmentDate" class="form-control-modern mono" value="@appt.AppointmentDate.ToString("yyyy-MM-dd")" required />
                             </div>
-                            <div class="row g-2 mb-3">
+                            <div class="row g-3 mb-3">
                                 <div class="col-6">
-                                    <label class="form-label-modern fw-bold mb-1">وقت البدء</label>
-                                    <input type="time" name="startTime" class="form-control form-control-modern" value="@appt.StartTime" required />
+                                    <label class="form-label-modern">@L["UI_457"]</label>
+                                    <input type="time" name="startTime" class="form-control-modern mono" value="@appt.StartTime" required />
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label-modern fw-bold mb-1">وقت الانتهاء</label>
-                                    <input type="time" name="endTime" class="form-control form-control-modern" value="@appt.EndTime" required />
+                                    <label class="form-label-modern">@L["UI_402"]</label>
+                                    <input type="time" name="endTime" class="form-control-modern mono" value="@appt.EndTime" required />
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">الأخصائي المعالج</label>
-                                <select name="therapistId" class="form-select form-control-modern" required>
+                                <label class="form-label-modern">@L["Book_Therapist"]</label>
+                                <select name="therapistId" class="form-select-modern" required>
                                     @foreach (var th in therapists)
                                     {
                                         <!option value="@th.Id" @(th.Id == appt.TherapistId ? "selected" : "")>
@@ -487,72 +459,66 @@
                                     }
                                 </select>
                             </div>
-                            <div class="mb-2">
-                                <label class="form-label-modern fw-bold mb-1">ملاحظات الموعد</label>
-                                <textarea name="notes" rows="2" class="form-control form-control-modern" placeholder="أية ملاحظات إدارية أو سريرية...">@appt.SessionNotes</textarea>
+                            <div>
+                                <label class="form-label-modern">@L["UI_478"]</label>
+                                <textarea name="notes" rows="2" class="form-control-modern" placeholder="@L["UI_197"]">@appt.SessionNotes</textarea>
                             </div>
                         </div>
-                        <div class="modal-footer border-top bg-light p-3 d-flex justify-content-end gap-2">
-                            <button type="button" class="btn btn-modern btn-modern-outline" data-bs-dismiss="modal">إلغاء</button>
-                            <button type="submit" class="btn btn-modern btn-modern-primary">
-                                <i class="bi bi-check-lg me-1"></i> حفظ تعديلات الموعد
+                        <div class="modal-footer d-flex justify-content-end gap-2">
+                            <button type="button" class="btn-modern btn-modern-outline" data-bs-dismiss="modal">@L["Common_Cancel"]</button>
+                            <button type="submit" class="btn-modern btn-modern-primary">
+                                <span>@L["Common_SaveChanges"]</span>
                             </button>
                         </div>
                     </form>
                 </div>
             </div>
 
-            <!-- RECEPTIONIST & ADMIN: Quick Edit Patient Modal -->
             <div class="modal fade" id="editPatientModal-@appt.Id" tabindex="-1" aria-labelledby="editPatientLabel-@appt.Id" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                    <form class="modal-content border-0 shadow-lg" asp-action="QuickEdit" asp-controller="Clients" method="post" style="border-radius: 1.25rem;">
+                    <form class="modal-content" asp-action="QuickEdit" asp-controller="Clients" method="post">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@appt.ClientId" />
                         <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
-                        <div class="modal-header border-bottom py-3 d-flex align-items-center justify-content-between" style="background-color: var(--primary-light);">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="zone-avatar" style="width: 36px; height: 36px; background: #0284c7; color: #fff; border-radius: 10px; flex-shrink: 0;">
-                                    <i class="bi bi-person-gear fs-6"></i>
-                                </div>
-                                <div>
-                                    <h6 class="modal-title fw-bold text-dark mb-0 fs-6" id="editPatientLabel-@appt.Id">تعديل بيانات المريض</h6>
-                                    <small class="text-muted d-block" style="font-size: 0.78rem;">تحديث سريع للبيانات الشخصية والاتصال</small>
-                                </div>
+                        <div class="modal-header d-flex align-items-center justify-content-between">
+                            <div>
+                                <h2 class="card-modern-title" id="editPatientLabel-@appt.Id">@L["Patients_EditTitle"]</h2>
+                                <span class="card-modern-subtitle">@L["UI_092"]</span>
                             </div>
-                            <button type="button" class="btn-close m-0 shadow-none" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                            <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="@L["Common_Close"]"></button>
                         </div>
-                        <div class="modal-body p-3 p-md-4" style="-webkit-overflow-scrolling: touch;">
+                        <div class="modal-body">
                             <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">اسم المريض الكامل</label>
-                                <input type="text" name="fullName" class="form-control form-control-modern" value="@appt.Client?.FullName" required />
+                                <label class="form-label-modern">@L["Patients_FullName"]</label>
+                                <input type="text" name="fullName" class="form-control-modern" value="@appt.ClientName" required />
                             </div>
                             <div class="mb-3">
-                                <label class="form-label-modern fw-bold mb-1">رقم الهاتف (واتساب)</label>
-                                <input type="text" name="phone" dir="ltr" class="form-control form-control-modern text-end" value="@appt.Client?.Phone" required />
+                                <label class="form-label-modern">@L["UI_252"]</label>
+                                <input type="tel" name="phone" class="form-control-modern ltr-input mono" value="@appt.ClientPhone" required />
                             </div>
-                            <div class="row g-2 mb-3">
+                            <div class="row g-3 mb-3">
                                 <div class="col-6">
-                                    <label class="form-label-modern fw-bold mb-1">المهنة</label>
-                                    <input type="text" name="occupation" class="form-control form-control-modern" value="@appt.Client?.Occupation" placeholder="مثال: مهندس" />
+                                    <label class="form-label-modern">@L["Patients_Occupation"]</label>
+                                    <input type="text" name="occupation" class="form-control-modern" value="@appt.ClientOccupation" placeholder="@L["UI_503"]" />
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label-modern fw-bold mb-1">رقم الهوية / الإقامة</label>
-                                    <input type="text" name="nationalId" class="form-control form-control-modern" value="@appt.Client?.NationalId" />
+                                    <label class="form-label-modern">@L["UI_437"]</label>
+                                    <input type="text" name="nationalId" class="form-control-modern mono" value="@appt.ClientNationalId" />
                                 </div>
                             </div>
-                            <div class="mb-2">
-                                <label class="form-label-modern fw-bold mb-1">ملاحظات عامة</label>
-                                <textarea name="notes" rows="2" class="form-control form-control-modern" placeholder="ملاحظات حول المريض...">@appt.Client?.Notes</textarea>
+                            <div>
+                                <label class="form-label-modern">@L["UI_399"]</label>
+                                <textarea name="notes" rows="2" class="form-control-modern" placeholder="@L["UI_272"]">@appt.ClientNotes</textarea>
                             </div>
                         </div>
-                        <div class="modal-footer border-top bg-light p-3 d-flex flex-column-reverse flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2">
-                            <a href="@Url.Action("Edit", "Clients", new { id = appt.ClientId })" class="btn btn-sm btn-outline-secondary">
-                                <i class="bi bi-box-arrow-up-right me-1"></i> فتح الملف الكامل
+                        <div class="modal-footer d-flex flex-column-reverse flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2">
+                            <a href="@Url.Action("Edit", "Clients", new { id = appt.ClientId })" class="btn-modern btn-modern-soft btn-sm">
+                                <span>@L["UI_296"]</span>
                             </a>
                             <div class="d-flex gap-2">
-                                <button type="button" class="btn btn-modern btn-modern-outline flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">إلغاء</button>
-                                <button type="submit" class="btn btn-modern btn-modern-primary flex-grow-1 flex-sm-grow-0">
-                                    <i class="bi bi-check-lg me-1"></i> حفظ البيانات
+                                <button type="button" class="btn-modern btn-modern-outline flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">@L["Common_Cancel"]</button>
+                                <button type="submit" class="btn-modern btn-modern-primary flex-grow-1 flex-sm-grow-0">
+                                    <span>@L["UI_393"]</span>
                                 </button>
                             </div>
                         </div>
@@ -563,17 +529,14 @@
     }
 }
 
-
 @section Scripts {
 <script>
-    // Digital Signature Pad Management
     const signaturePads = {};
 
     function initSignaturePad(apptId) {
         const canvas = document.getElementById('sigCanvas-' + apptId);
         if (!canvas) return;
 
-        // Set internal resolution based on visible width
         const rect = canvas.getBoundingClientRect();
         if (rect.width > 0) {
             canvas.width = rect.width;
@@ -581,8 +544,8 @@
         }
 
         const ctx = canvas.getContext('2d');
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#171717';
+        ctx.lineWidth = 2;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
@@ -595,10 +558,7 @@
             const r = canvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return {
-                x: clientX - r.left,
-                y: clientY - r.top
-            };
+            return { x: clientX - r.left, y: clientY - r.top };
         }
 
         function startDrawing(e) {
@@ -610,8 +570,6 @@
             lastY = pos.y;
             ctx.beginPath();
             ctx.moveTo(lastX, lastY);
-
-            // Hide placeholder text on first draw
             const ph = document.getElementById('sigPlaceholder-' + apptId);
             if (ph) ph.style.display = 'none';
         }
@@ -683,7 +641,6 @@
         clearSignaturePad(apptId);
     }
 
-    // Modal lifecycle handling
     document.addEventListener('DOMContentLoaded', function () {
         const modals = document.querySelectorAll('[id^="sessionModal-"]');
         modals.forEach(modal => {
@@ -692,7 +649,6 @@
                 initSignaturePad(apptId);
             });
 
-            // Ensure canvas data is saved on form submit
             const form = modal.querySelector('form');
             if (form) {
                 form.addEventListener('submit', function () {

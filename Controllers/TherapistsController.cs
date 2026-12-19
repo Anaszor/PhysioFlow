@@ -1,154 +1,137 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using PhysioClinic.Data;
-using PhysioClinic.Models;
+using Microsoft.Extensions.Localization;
+using PhysioClinic.Resources;
+using PhysioFlow.Application.Features.Therapists;
+using PhysioFlow.Domain.Enums;
 
-namespace PhysioClinic.Controllers
+namespace PhysioClinic.Controllers;
+
+[Authorize(Policy = Permissions.Therapists.Read)]
+public sealed class TherapistsController : Controller
 {
-    [Authorize]
-    public class TherapistsController : Controller
+    private readonly ITherapistService _therapistService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
+
+    public TherapistsController(
+        ITherapistService therapistService,
+        IStringLocalizer<SharedResource> localizer)
     {
-        private readonly PhysioDbContext _context;
+        _therapistService = therapistService;
+        _localizer = localizer;
+    }
 
-        public TherapistsController(PhysioDbContext context)
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    {
+        var therapists = await _therapistService.GetTherapistsAsync(cancellationToken);
+        return View(therapists);
+    }
+
+    [Authorize(Policy = Permissions.Therapists.Manage)]
+    public IActionResult Create()
+    {
+        return View(new UpsertTherapistRequest { ColorTag = "#0f766e", IsActive = true });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.Therapists.Manage)]
+    public async Task<IActionResult> Create(UpsertTherapistRequest request, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
         {
-            _context = context;
+            return View(request);
         }
 
-        // GET: Therapists
-        public async Task<IActionResult> Index()
+        var result = await _therapistService.CreateTherapistAsync(request, cancellationToken);
+        if (!result.Succeeded)
         {
-            var therapists = await _context.Therapists
-                .Include(t => t.Appointments)
-                .Include(t => t.Consultations)
-                .Include(t => t.TreatmentPlans)
-                .OrderByDescending(t => t.IsActive)
-                .ThenBy(t => t.FullName)
-                .ToListAsync();
-
-            return View(therapists);
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            return View(request);
         }
 
-        // GET: Therapists/Create
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public IActionResult Create()
+        TempData["SuccessMessage"] = _localizer["Therapists_CreatedSuccess"].Value;
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Policy = Permissions.Therapists.Manage)]
+    public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken)
+    {
+        if (id is null)
         {
-            return View(new Therapist
-            {
-                ColorTag = "#0d9488",
-                IsActive = true
-            });
+            return NotFound();
         }
 
-        // POST: Therapists/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> Create([Bind("FullName,Title,Specialization,Phone,Email,ColorTag,IsActive")] Therapist therapist)
+        var model = await _therapistService.GetTherapistForEditAsync(id.Value, cancellationToken);
+        if (model is null)
         {
-            if (ModelState.IsValid)
-            {
-                _context.Add(therapist);
-                await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = $"تمت إضافة الطبيب/الأخصائي ({therapist.FullName}) بنجاح!";
-                return RedirectToAction(nameof(Index));
-            }
-            return View(therapist);
+            return NotFound();
         }
 
-        // GET: Therapists/Edit/5
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> Edit(int? id)
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.Therapists.Manage)]
+    public async Task<IActionResult> Edit(int id, UpsertTherapistRequest request, CancellationToken cancellationToken)
+    {
+        if (id != request.Id)
         {
-            if (id == null) return NotFound();
-
-            var therapist = await _context.Therapists.FindAsync(id);
-            if (therapist == null) return NotFound();
-
-            return View(therapist);
+            return NotFound();
         }
 
-        // POST: Therapists/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,Title,Specialization,Phone,Email,ColorTag,IsActive")] Therapist therapist)
+        if (!ModelState.IsValid)
         {
-            if (id != therapist.Id) return NotFound();
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(therapist);
-                    await _context.SaveChangesAsync();
-                    TempData["SuccessMessage"] = $"تم تحديث بيانات الطبيب/الأخصائي ({therapist.FullName}) بنجاح!";
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!_context.Therapists.Any(e => e.Id == therapist.Id))
-                        return NotFound();
-                    else
-                        throw;
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(therapist);
+            return View(request);
         }
 
-        // POST: Therapists/ToggleStatus/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> ToggleStatus(int id)
+        var result = await _therapistService.UpdateTherapistAsync(request, cancellationToken);
+        if (!result.Succeeded)
         {
-            var therapist = await _context.Therapists.FindAsync(id);
-            if (therapist == null) return NotFound();
-
-            therapist.IsActive = !therapist.IsActive;
-            await _context.SaveChangesAsync();
-
-            var statusStr = therapist.IsActive ? "تفعيل" : "تعطيل";
-            TempData["SuccessMessage"] = $"تم {statusStr} حساب الطبيب ({therapist.FullName}) بنجاح.";
-            return RedirectToAction(nameof(Index));
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            return View(request);
         }
 
-        // POST: Therapists/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = ClinicRoles.Admin)]
-        public async Task<IActionResult> Delete(int id)
+        TempData["SuccessMessage"] = _localizer["Therapists_UpdatedSuccess"].Value;
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.Therapists.Manage)]
+    public async Task<IActionResult> ToggleStatus(int id, CancellationToken cancellationToken)
+    {
+        var result = await _therapistService.ToggleStatusAsync(id, cancellationToken);
+        if (!result.Succeeded)
         {
-            var therapist = await _context.Therapists
-                .Include(t => t.Appointments)
-                .Include(t => t.Consultations)
-                .Include(t => t.TreatmentPlans)
-                .FirstOrDefaultAsync(t => t.Id == id);
-
-            if (therapist == null)
-            {
-                TempData["ErrorMessage"] = "لم يتم العثور على الأخصائي المطلوب.";
-                return RedirectToAction(nameof(Index));
-            }
-
-            // Check if therapist has linked records
-            if (therapist.Appointments.Any() || therapist.Consultations.Any() || therapist.TreatmentPlans.Any())
-            {
-                // Can't hard delete due to database integrity constraints
-                therapist.IsActive = false;
-                await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = $"تم تعطيل وتجميد حساب الطبيب ({therapist.FullName}) بنجاح حفاظاً على سلامة السجلات الطبية للمرضى والجلسات السابقة.";
-            }
-            else
-            {
-                var name = therapist.FullName;
-                _context.Therapists.Remove(therapist);
-                await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = $"تم حذف الطبيب/الأخصائي ({name}) بنجاح.";
-            }
-
-            return RedirectToAction(nameof(Index));
+            TempData["ErrorMessage"] = result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value;
         }
+        else
+        {
+            TempData["SuccessMessage"] = _localizer["Therapists_StatusToggled"].Value;
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.Therapists.Manage)]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        var result = await _therapistService.RemoveOrDeactivateAsync(id, cancellationToken);
+        if (!result.Succeeded)
+        {
+            TempData["ErrorMessage"] = result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value;
+        }
+        else
+        {
+            TempData["SuccessMessage"] = result.Value.WasSoftDeleted
+                ? _localizer["Therapists_DeletedSuccess"].Value
+                : _localizer["Therapists_DeactivatedSuccess"].Value;
+        }
+
+        return RedirectToAction(nameof(Index));
     }
 }

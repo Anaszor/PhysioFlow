@@ -1,0 +1,209 @@
+@model ProfileDto
+@{
+    ViewData["Title"] = L["Profile_Title"].Value;
+    var mfa = ViewBag.MfaSetup as MfaSetupDto;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h4 mb-1">@L["Profile_Title"]</h1>
+        <p class="text-muted mb-0">@L["Profile_Subtitle"]</p>
+    </div>
+    <span class="clinical-token">@Model.Role</span>
+</div>
+
+@if (TempData["PendingEmailCode"] is string pendingCode)
+{
+    <div class="alert alert-info mb-4" role="status">
+        <strong>@L["UI_117"]</strong>
+        <code class="ms-2">@pendingCode</code>
+    </div>
+}
+
+@if (TempData["RecoveryCodes"] is string recoveryCodes)
+{
+    <div class="alert alert-warning mb-4" role="status">
+        <div class="fw-semibold mb-1">@L["UI_047"]</div>
+        <code>@recoveryCodes</code>
+    </div>
+}
+
+<div class="row g-4">
+    <!-- Avatar & Personal Info -->
+    <div class="col-12 col-lg-7">
+        <div class="card border shadow-none mb-4">
+            <div class="card-body p-4">
+                <h2 class="h6 mb-3">@L["Profile_Photo"]</h2>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    @if (Model.AvatarFileId.HasValue)
+                    {
+                        <img src="/Files/@Model.AvatarFileId" alt="@Model.FullName" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--border-color);" />
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center justify-content-center" style="width:72px;height:72px;border-radius:50%;background:var(--bg-subtle);font-weight:600;font-size:1.5rem;">
+                            @(string.IsNullOrWhiteSpace(Model.FullName) ? "U" : Model.FullName[..1].ToUpperInvariant())
+                        </div>
+                    }
+                    <div class="d-flex flex-wrap gap-2">
+                        <form asp-action="UploadAvatar" method="post" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="file" name="avatarFile" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm" style="max-width:240px;" required />
+                            <button type="submit" class="btn-modern btn-modern-primary btn-sm">@L["Profile_Upload"]</button>
+                        </form>
+                        @if (Model.AvatarFileId.HasValue)
+                        {
+                            <form asp-action="RemoveAvatar" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-modern btn-modern-soft btn-sm">@L["Profile_Remove"]</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border shadow-none">
+            <div class="card-body p-4">
+                <h2 class="h6 mb-3">@L["Profile_PersonalInfo"]</h2>
+                <form asp-action="Update" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ConcurrencyStamp" value="@Model.ConcurrencyStamp" />
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="FullName">@L["Patients_FullName"]</label>
+                            <input id="FullName" name="FullName" value="@Model.FullName" autocomplete="name" class="form-control" required />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="RoleTitle">@L["Profile_JobTitle"]</label>
+                            <input id="RoleTitle" name="RoleTitle" value="@Model.RoleTitle" class="form-control" />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="PhoneNumber">@L["Patients_Phone"]</label>
+                            <input id="PhoneNumber" name="PhoneNumber" type="tel" value="@Model.PhoneNumber" autocomplete="tel" class="form-control" />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="PreferredLanguage">@L["Profile_PreferredLanguage"]</label>
+                            <select id="PreferredLanguage" name="PreferredLanguage" class="form-select">
+                                <option value="ar" selected="@(Model.PreferredLanguage == "ar")">العربية (RTL)</option>
+                                <option value="en" selected="@(Model.PreferredLanguage == "en")">English (LTR)</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="TimeZoneId">@L["Profile_TimeZone"]</label>
+                            <input id="TimeZoneId" name="TimeZoneId" value="@Model.TimeZoneId" class="form-control" required />
+                        </div>
+                        <div class="col-12 col-md-6 d-flex align-items-end">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="EmailNotificationsEnabled" name="EmailNotificationsEnabled" value="true" checked="@Model.EmailNotificationsEnabled" />
+                                <label class="form-check-label" for="EmailNotificationsEnabled">@L["Profile_EmailNotifications"]</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn-modern btn-modern-primary">@L["Common_SaveChanges"]</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security: Email Change, Password, MFA, Sessions -->
+    <div class="col-12 col-lg-5">
+        <div class="card border shadow-none mb-4">
+            <div class="card-body p-4">
+                <h2 class="h6 mb-3">@L["Profile_EmailSection"]</h2>
+                <p class="small text-muted mb-3">@L["Profile_Current"] <strong>@Model.Email</strong></p>
+
+                <form asp-action="RequestEmailChange" method="post" class="mb-3">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-2">
+                        <label class="form-label" for="NewEmail">@L["Profile_NewEmail"]</label>
+                        <input id="NewEmail" name="NewEmail" type="email" autocomplete="email" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="EmailChangePassword">@L["Profile_CurrentPassword"]</label>
+                        <input id="EmailChangePassword" name="CurrentPassword" type="password" autocomplete="current-password" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn-modern btn-modern-soft btn-sm">@L["Profile_RequestVerification"]</button>
+                </form>
+
+                @if (!string.IsNullOrWhiteSpace(Model.PendingEmail))
+                {
+                    <hr />
+                    <form asp-action="ConfirmEmailChange" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-2 small text-muted">@L["UI_364"] <strong>@Model.PendingEmail</strong></div>
+                        <div class="d-flex gap-2">
+                            <input name="VerificationCode" class="form-control" placeholder="@L["UI_307"]" required />
+                            <button type="submit" class="btn-modern btn-modern-primary btn-sm">@L["UI_538"]</button>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+
+        <div class="card border shadow-none mb-4">
+            <div class="card-body p-4">
+                <h2 class="h6 mb-3">@L["Profile_ChangePassword"]</h2>
+                <form asp-action="ChangePassword" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-2">
+                        <label class="form-label" for="CurrentPassword">@L["Profile_CurrentPassword"]</label>
+                        <input id="CurrentPassword" name="CurrentPassword" type="password" autocomplete="current-password" class="form-control" required />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="NewPassword">@L["Profile_NewPassword"]</label>
+                        <input id="NewPassword" name="NewPassword" type="password" autocomplete="new-password" class="form-control" minlength="8" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="ConfirmNewPassword">@L["Profile_ConfirmNewPassword"]</label>
+                        <input id="ConfirmNewPassword" name="ConfirmNewPassword" type="password" autocomplete="new-password" class="form-control" minlength="8" required />
+                    </div>
+                    <button type="submit" class="btn-modern btn-modern-primary btn-sm">@L["Profile_UpdatePassword"]</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border shadow-none">
+            <div class="card-body p-4">
+                <h2 class="h6 mb-3">@L["Profile_MfaSessions"]</h2>
+
+                @if (Model.TwoFactorEnabled)
+                {
+                    <p class="small text-success mb-2">@L["UI_184"] (@Model.RecoveryCodesLeft @L["UI_255"])</p>
+                    <form asp-action="DisableMfa" method="post" class="mb-3">
+                        @Html.AntiForgeryToken()
+                        <div class="d-flex gap-2">
+                            <input name="currentPassword" type="password" autocomplete="current-password" class="form-control" placeholder="@L["UI_167"]" required />
+                            <button type="submit" class="btn-modern btn-modern-soft btn-sm">@L["UI_542"]</button>
+                        </div>
+                    </form>
+                }
+                else if (mfa is not null)
+                {
+                    <p class="small text-muted mb-2">@L["UI_158"]</p>
+                    <div class="p-2 rounded border mb-2"><code dir="ltr">@mfa.SharedKey</code></div>
+                    <form asp-action="EnableMfa" method="post" class="mb-3">
+                        @Html.AntiForgeryToken()
+                        <div class="d-flex gap-2">
+                            <input name="Code" class="form-control" placeholder="@L["UI_439"]" required />
+                            <button type="submit" class="btn-modern btn-modern-primary btn-sm">@L["UI_578"]</button>
+                        </div>
+                    </form>
+                }
+
+                <hr />
+                <form asp-action="RevokeOtherSessions" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-modern btn-modern-soft btn-sm w-100">
+                        <i class="bi bi-shield-exclamation"></i>
+                        <span>@L["Profile_SignOutOthers"]</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

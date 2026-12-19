@@ -1,3 +1,14 @@
 <Solution>
-  <Project Path="PhysioClinic.csproj" />
+  <Folder Name="/src/">
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="src/Core/PhysioFlow.Domain/PhysioFlow.Domain.csproj" />
+    <Project Path="src/Core/PhysioFlow.Application/PhysioFlow.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/PhysioFlow.Infrastructure/PhysioFlow.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="PhysioClinic.csproj" />
+  </Folder>
 </Solution>

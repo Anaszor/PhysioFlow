@@ -1,113 +1,53 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using PhysioClinic.Data;
-using PhysioClinic.Models;
-using PhysioClinic.Models.ViewModels;
+using Microsoft.Extensions.Localization;
+using PhysioClinic.Resources;
+using PhysioFlow.Application.Features.Intake;
+using PhysioFlow.Domain.Enums;
 
-namespace PhysioClinic.Controllers
+namespace PhysioClinic.Controllers;
+
+[Authorize(Policy = Permissions.Intake.Write)]
+public sealed class IntakeController : Controller
 {
-    [Authorize(Roles = $"{ClinicRoles.Admin},{ClinicRoles.Receptionist}")]
-    public class IntakeController : Controller
+    private readonly IIntakeService _intakeService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
+
+    public IntakeController(
+        IIntakeService intakeService,
+        IStringLocalizer<SharedResource> localizer)
     {
-        private readonly PhysioDbContext _context;
+        _intakeService = intakeService;
+        _localizer = localizer;
+    }
 
-        public IntakeController(PhysioDbContext context)
+    public async Task<IActionResult> New(int? clientId, CancellationToken cancellationToken)
+    {
+        var model = await _intakeService.GetNewIntakePageAsync(clientId, cancellationToken);
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> New(CreateIntakeRequest request, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
         {
-            _context = context;
+            var pageData = await _intakeService.GetNewIntakePageAsync(request.ExistingClientId, cancellationToken);
+            request.ClientsList = pageData.ClientsList;
+            return View(request);
         }
 
-        // GET: Intake/New
-        public async Task<IActionResult> New(int? clientId)
+        var result = await _intakeService.CreateIntakeAsync(request, cancellationToken);
+        if (!result.Succeeded)
         {
-            var vm = new NewIntakeViewModel();
-
-            if (clientId.HasValue)
-            {
-                var existingClient = await _context.Clients.FindAsync(clientId.Value);
-                if (existingClient != null)
-                {
-                    vm.Client = existingClient;
-                    vm.IsNewClient = false;
-                    vm.ExistingClientId = existingClient.Id;
-                    vm.Intake.ClientId = existingClient.Id;
-                }
-            }
-
-            ViewBag.ClientsList = await _context.Clients
-                .OrderBy(c => c.FullName)
-                .Select(c => new { c.Id, c.FullName, c.Phone })
-                .ToListAsync();
-
-            return View(vm);
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            var pageData = await _intakeService.GetNewIntakePageAsync(request.ExistingClientId, cancellationToken);
+            request.ClientsList = pageData.ClientsList;
+            return View(request);
         }
 
-        // POST: Intake/New
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> New(NewIntakeViewModel model)
-        {
-            if (model.IsNewClient)
-            {
-                if (string.IsNullOrWhiteSpace(model.Client.FullName) || string.IsNullOrWhiteSpace(model.Client.Phone))
-                {
-                    ModelState.AddModelError("Client.FullName", "الاسم الكامل ورقم الهاتف مطلوبان لتسجيل عميل جديد");
-                }
-                else
-                {
-                    model.Client.CreatedAt = DateTime.UtcNow;
-                    _context.Clients.Add(model.Client);
-                    await _context.SaveChangesAsync();
-                    model.Intake.ClientId = model.Client.Id;
-                }
-            }
-            else
-            {
-                if (model.ExistingClientId.HasValue)
-                {
-                    model.Intake.ClientId = model.ExistingClientId.Value;
-                }
-                else
-                {
-                    ModelState.AddModelError("ExistingClientId", "يرجى اختيار العميل من القائمة");
-                }
-            }
-
-            if (string.IsNullOrWhiteSpace(model.Intake.BodyPart))
-            {
-                ModelState.AddModelError("Intake.BodyPart", "يرجى تحديد موضع الألم على مجسم الجسم أو من القائمة");
-            }
-
-            if (ModelState.IsValid)
-            {
-                model.Intake.CreatedAt = DateTime.UtcNow;
-                _context.IntakeForms.Add(model.Intake);
-                await _context.SaveChangesAsync();
-
-                TempData["SuccessMessage"] = "تم حفظ نموذج تقييم الإصابة والاستبيان الطبي بنجاح!";
-                return RedirectToAction("Details", "Clients", new { id = model.Intake.ClientId });
-            }
-
-            ViewBag.ClientsList = await _context.Clients
-                .OrderBy(c => c.FullName)
-                .Select(c => new { c.Id, c.FullName, c.Phone })
-                .ToListAsync();
-
-            return View(model);
-        }
-
-        // GET: Intake/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null) return NotFound();
-
-            var intake = await _context.IntakeForms
-                .Include(i => i.Client)
-                .FirstOrDefaultAsync(m => m.Id == id);
-
-            if (intake == null) return NotFound();
-
-            return View(intake);
-        }
+        TempData["SuccessMessage"] = _localizer["Intake_CreatedSuccess"].Value;
+        return RedirectToAction("Details", "Clients", new { id = result.Value });
     }
 }

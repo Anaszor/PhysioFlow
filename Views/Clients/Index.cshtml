@@ -1,17 +1,16 @@
-@model IEnumerable<PhysioClinic.Models.Client>
+@model PagedResult<ClientListItemDto>
 @{
-    ViewData["Title"] = "سجلات وملفات المرضى";
+    ViewData["Title"] = L["Patients_Title"].Value;
 }
 
-<!-- Page Header -->
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+<div class="page-header">
     <div>
-        <h3 class="fw-bold mb-1 text-dark">سجلات وملفات المرضى 👥</h3>
-        <p class="text-muted mb-0">قاعدة بيانات المراجعين، التاريخ المرضي، والملف الطبي الشامل لكل مريض.</p>
+        <h1 class="page-title">@L["Patients_Title"]</h1>
+        <p class="page-subtitle">@L["Patients_Subtitle"]</p>
     </div>
-    <a asp-controller="Intake" asp-action="New" class="btn btn-modern btn-modern-primary">
-        <i class="bi bi-person-plus-fill"></i>
-        <span>تسجيل واستبيان مريض جديد</span>
+    <a asp-controller="Intake" asp-action="New" class="btn-modern btn-modern-primary">
+        <i class="bi bi-person-plus"></i>
+        <span>@L["Nav_Intake"]</span>
     </a>
 </div>
 
@@ -19,32 +18,47 @@
 <div class="card-modern mb-4 p-3">
     <form method="get" class="row g-2 align-items-center">
         <div class="col-md-9">
-            <div class="input-group">
-                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
-                <input type="text" name="search" value="@ViewBag.CurrentSearch" class="form-control form-control-modern border-start-0" placeholder="ابحث بالاسم، رقم الهاتف، أو رقم الهوية..." />
+            <div class="position-relative">
+                <i class="bi bi-search topbar-search-icon" aria-hidden="true"></i>
+                <input type="text" name="search" value="@ViewBag.CurrentSearch" class="form-control-modern" style="padding-inline-start: 36px;" placeholder="@L["Patients_SearchPlaceholder"]" aria-label="@L["Topbar_SearchPatient"]" />
             </div>
         </div>
         <div class="col-md-3 d-flex gap-2">
-            <button type="submit" class="btn btn-modern btn-modern-primary w-100">بحث</button>
+            <button type="submit" class="btn-modern btn-modern-primary flex-grow-1">@L["Common_Search"]</button>
             @if (!string.IsNullOrEmpty(ViewBag.CurrentSearch))
             {
-                <a asp-action="Index" class="btn btn-modern btn-modern-outline">إلغاء</a>
+                <a asp-action="Index" class="btn-modern btn-modern-outline">@L["Common_Cancel"]</a>
             }
         </div>
     </form>
 </div>
 
-<!-- Clients Table Card -->
+<!-- Clients Table -->
 <div class="card-modern">
     <div class="p-0">
-        @if (!Model.Any())
+        @if (!Model.Items.Any())
         {
-            <div class="text-center py-5">
-                <div class="zone-avatar mx-auto mb-3" style="width: 64px; height: 64px; background-color: var(--slate-100); color: var(--slate-400); font-size: 2rem;">
-                    <i class="bi bi-people"></i>
+            var hasSearch = !string.IsNullOrWhiteSpace(ViewBag.CurrentSearch as string);
+            <div class="text-center py-5 px-4">
+                <div class="zone-avatar mx-auto mb-3" style="width: 48px; height: 48px;">
+                    <i class="bi @(hasSearch ? "bi-search" : "bi-people")"></i>
                 </div>
-                <h5 class="fw-bold text-dark mt-2">لم يتم العثور على أي ملفات تطابق البحث</h5>
-                <a asp-controller="Intake" asp-action="New" class="btn btn-modern btn-modern-primary mt-2">تسجيل مريض جديد</a>
+                <div style="font-size: 16px; font-weight: 500; margin-bottom: 4px;">
+                    @(hasSearch ? L["UI_173"].Value : L["UI_152"].Value)
+                </div>
+                <p class="text-muted small mb-3">
+                    @(hasSearch ? L["UI_017"].Value : L["UI_014"].Value)
+                </p>
+                <div class="d-flex justify-content-center gap-2">
+                    @if (hasSearch)
+                    {
+                        <a asp-action="Index" class="btn-modern btn-modern-outline btn-sm">@L["UI_404"]</a>
+                    }
+                    <a asp-controller="Intake" asp-action="New" class="btn-modern btn-modern-primary btn-sm">
+                        <i class="bi bi-person-plus"></i>
+                        <span>@L["Nav_Intake"]</span>
+                    </a>
+                </div>
             </div>
         }
         else
@@ -53,82 +67,84 @@
                 <table class="table-modern">
                     <thead>
                         <tr>
-                            <th>المريض</th>
-                            <th>العمر / الجنس</th>
-                            <th>المهنة</th>
-                            <th>آخر إصابة مسجلة</th>
-                            <th>الخطط النشطة</th>
-                            <th>إجمالي الزيارات</th>
-                            <th class="text-start">الملف الطبي</th>
+                            <th>@L["Book_Patient"]</th>
+                            <th>@L["Patients_AgeGender"]</th>
+                            <th>@L["Patients_Occupation"]</th>
+                            <th>@L["Patients_LatestInjury"]</th>
+                            <th>@L["Patients_ActivePlans"]</th>
+                            <th class="col-num">@L["Patients_Visits"]</th>
+                            <th class="text-end">@L["Common_Actions"]</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (var client in Model)
+                        @foreach (var client in Model.Items)
                         {
-                            var latestIntake = client.IntakeForms.OrderByDescending(i => i.CreatedAt).FirstOrDefault();
-                            var activePlans = client.TreatmentPlans.Count(p => p.Status == "Active");
-
                             <tr>
                                 <td>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="therapist-avatar" style="background: var(--primary-gradient);">
-                                            @client.FullName.Substring(0, 1)
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="therapist-avatar" aria-hidden="true">
+                                            @(string.IsNullOrEmpty(client.FullName) ? "م" : client.FullName.Substring(0, 1))
                                         </div>
                                         <div>
-                                            <a asp-action="Details" asp-route-id="@client.Id" class="text-decoration-none fw-bold text-dark fs-6">
-                                                @client.FullName
+                                            <a asp-action="Details" asp-route-id="@client.Id" class="text-decoration-none d-block" style="font-weight: 500; color: var(--text-primary);">
+                                                <bdi>@client.FullName</bdi>
                                             </a>
-                                            <div class="small text-muted" dir="ltr" style="text-align: right;"><span class="me-1">@client.Phone</span><i class="bi bi-telephone text-muted"></i></div>
+                                            @if (!string.IsNullOrEmpty(client.Phone))
+                                            {
+                                                <span class="mono small text-muted"><bdi dir="ltr">@client.Phone</bdi></span>
+                                            }
                                         </div>
                                     </div>
                                 </td>
-                                <td>
-                                    <span class="fw-bold">@client.Age سنة</span>
-                                    <small class="text-muted d-block">@(client.Gender == "Male" ? "ذكر" : "أنثى")</small>
+                                <td class="tabular">
+                                    <div>@client.Age @L["Common_Years"]</div>
+                                    <span class="small text-muted">@(client.Gender == "Male" ? L["Common_Male"].Value : L["Common_Female"].Value)</span>
                                 </td>
-                                <td class="small text-secondary">
-                                    @(client.Occupation ?? "غير محدد")
+                                <td class="text-secondary small">
+                                    @(string.IsNullOrWhiteSpace(client.Occupation) ? "—" : client.Occupation)
                                 </td>
                                 <td>
-                                    @if (latestIntake != null)
+                                    @if (!string.IsNullOrWhiteSpace(client.LatestBodyPart))
                                     {
-                                        <span class="badge bg-light text-dark border">
-                                            <i class="bi bi-geo-alt text-danger me-1"></i> @latestIntake.BodyPart
-                                        </span>
-                                        <div class="small text-muted text-truncate" style="max-width: 180px;">@latestIntake.InjuryType</div>
+                                        <span class="clinical-token clinical-token-ar">@client.LatestBodyPart</span>
+                                        @if (!string.IsNullOrWhiteSpace(client.LatestInjuryType))
+                                        {
+                                            <div class="small text-muted text-truncate mt-1" style="max-width: 180px;">@client.LatestInjuryType</div>
+                                        }
                                     }
                                     else
                                     {
-                                        <span class="text-muted small">لا يوجد استبيان</span>
+                                        <span class="text-muted small">@L["UI_357"]</span>
                                     }
                                 </td>
                                 <td>
-                                    @if (activePlans > 0)
+                                    @if (client.ActivePlansCount > 0)
                                     {
-                                        <span class="badge-status badge-status-confirmed">@activePlans خطة نشطة</span>
+                                        <span class="badge-status badge-status-confirmed">@client.ActivePlansCount @L["UI_467"]</span>
                                     }
                                     else
                                     {
-                                        <span class="badge bg-light text-muted border">لا يوجد</span>
+                                        <span class="text-muted small">@L["Common_None"]</span>
                                     }
                                 </td>
-                                <td class="fw-bold font-monospace">
-                                    @client.Appointments.Count() جلسة
+                                <td class="col-num text-secondary">
+                                    @client.AppointmentsCount
                                 </td>
-                                <td class="text-start">
-                                    <div class="d-flex align-items-center gap-1 justify-content-end">
-                                        <a asp-action="Details" asp-route-id="@client.Id" class="btn btn-sm btn-modern btn-modern-soft" title="عرض الملف الطبي الشامل">
-                                            <i class="bi bi-folder2-open me-1"></i> الملف
+                                <td class="text-end">
+                                    <div class="row-actions-group justify-content-end">
+                                        <a asp-action="Details" asp-route-id="@client.Id" class="row-action-btn" title="@L["UI_318"]">
+                                            <i class="bi bi-folder2-open"></i>
+                                            <span>@L["Patients_File"]</span>
                                         </a>
-                                        <a asp-action="Edit" asp-route-id="@client.Id" class="btn btn-sm btn-outline-secondary" title="تعديل بيانات المريض">
-                                            <i class="bi bi-pencil-square"></i>
+                                        <a asp-action="Edit" asp-route-id="@client.Id" class="row-action-btn row-action-icon" title="@L["UI_329"]" aria-label="@L["UI_329"]">
+                                            <i class="bi bi-pencil"></i>
                                         </a>
                                         @if (User.IsInRole(ClinicRoles.Admin))
                                         {
-                                            <form asp-action="Delete" asp-route-id="@client.Id" method="post" class="d-inline m-0" onsubmit="return confirm('تحذير: هل أنت متأكد من حذف ملف المريض (@client.FullName)؟ سيتم حذف جميع مواعيده وسجلاته المرتبطة!');">
+                                            <form asp-action="Delete" asp-route-id="@client.Id" method="post" class="d-inline m-0" onsubmit="return confirm('@L["UI_135"] (@client.FullName) @L["UI_217"]');">
                                                 @Html.AntiForgeryToken()
-                                                <button type="submit" class="btn btn-sm btn-outline-danger border-0" title="حذف ملف المريض">
-                                                    <i class="bi bi-trash"></i>
+                                                <button type="submit" class="row-action-btn row-action-delete row-action-icon" title="@L["UI_448"]" aria-label="@L["UI_448"]">
+                                                    <i class="bi bi-trash3"></i>
                                                 </button>
                                             </form>
                                         }

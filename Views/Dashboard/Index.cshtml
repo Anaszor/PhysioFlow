@@ -1,256 +1,223 @@
-@using PhysioClinic.Models
-@model PhysioClinic.Models.ViewModels.DashboardViewModel
+@model DashboardDto
 @{
-    ViewData["Title"] = "لوحة التحكم السريرية";
+    ViewData["Title"] = L["Nav_Dashboard"].Value;
+    var isRtl = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+    var displayCulture = isRtl ? new System.Globalization.CultureInfo("ar-JO") : new System.Globalization.CultureInfo("en-US");
+    var todayFormatted = DateTimeOffset.UtcNow.ToString("dd MMMM yyyy", displayCulture);
+
+    var confirmedToday = Model.TodayAppointments.Count(a => a.Status == "Confirmed");
+    var completedToday = Model.TodayAppointments.Count(a => a.Status == "Completed");
+    var avgPlanProgress = Model.ActivePlans.Any()
+        ? (int)Math.Round(Model.ActivePlans.Average(p => p.ProgressPercentage))
+        : 0;
 }
 
-<!-- Dashboard Executive Header -->
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+<!-- Page Header -->
+<div class="page-header">
     <div>
-        <div class="d-flex align-items-center gap-2 mb-1">
-            <h3 class="fw-bold mb-0 text-dark">لوحة متابعة العيادة والتأهيل 👋</h3>
-            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-1 fw-bold small">
-                <span class="d-inline-block rounded-circle bg-success me-1" style="width: 6px; height: 6px;"></span>
-                العيادة نشطة ومتاحة
-            </span>
-        </div>
-        <p class="text-muted mb-0">نظرة عامة وفورية على تدفق المرضى، جلسات اليوم، ومعدلات إنجاز الخطط العلاجية.</p>
+        <h1 class="page-title">@L["Nav_Dashboard"]</h1>
+        <p class="page-subtitle">@L["Dashboard_Subtitle"] — @todayFormatted</p>
     </div>
 
-    <!-- Quick Action Launchers (Segregated by Role) -->
     <div class="d-flex flex-wrap gap-2">
         @if (User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin))
         {
-            <a asp-controller="Intake" asp-action="New" class="btn btn-modern btn-modern-primary">
-                <i class="bi bi-person-plus-fill me-1"></i>
-                <span>تسجيل واستبيان مريض</span>
+            <a asp-controller="Intake" asp-action="New" class="btn-modern btn-modern-primary">
+                <i class="bi bi-person-plus"></i>
+                <span>@L["Nav_Intake"]</span>
             </a>
-            <a asp-controller="Appointments" asp-action="Book" class="btn btn-modern btn-modern-outline">
-                <i class="bi bi-calendar2-plus me-1"></i>
-                <span>حجز موعد جلسة</span>
+            <a asp-controller="Appointments" asp-action="Book" class="btn-modern btn-modern-outline">
+                <i class="bi bi-calendar-plus"></i>
+                <span>@L["Topbar_BookSession"]</span>
             </a>
         }
         else if (User.IsInRole(ClinicRoles.Doctor))
         {
-            <a asp-controller="Consultation" asp-action="Create" class="btn btn-modern btn-modern-primary">
-                <i class="bi bi-stethoscope me-1"></i>
-                <span>جلسة فحص وتشخيص</span>
+            <a asp-controller="Consultation" asp-action="Create" class="btn-modern btn-modern-primary">
+                <i class="bi bi-journal-medical"></i>
+                <span>@L["Nav_Consultation"]</span>
             </a>
-            <a asp-controller="Appointments" asp-action="Index" class="btn btn-modern btn-modern-outline">
-                <i class="bi bi-calendar2-check me-1"></i>
-                <span>جدول جلساتي اليوم</span>
+            <a asp-controller="Appointments" asp-action="Index" class="btn-modern btn-modern-outline">
+                <i class="bi bi-calendar2-check"></i>
+                <span>@L["Nav_MySchedule"]</span>
             </a>
         }
     </div>
 </div>
 
-<!-- 4 Key Performance Metric Cards -->
+<!-- 4 Compact Clinical Metric Cards -->
 <div class="row g-3 mb-4">
-    <!-- Today's Appointments -->
     <div class="col-sm-6 col-xl-3">
-        <div class="metric-card" style="--metric-gradient: linear-gradient(90deg, #0d9488, #2dd4bf);">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="text-muted fw-bold small">جلسات ومواعيد اليوم</span>
-                <div class="metric-icon-wrap" style="background-color: #ccfbf1; color: #0f766e;">
-                    <i class="bi bi-calendar-check"></i>
-                </div>
+        <div class="metric-card">
+            <div class="metric-label">@L["Dashboard_TodaySessions"]</div>
+            <div class="metric-value metric-value-accent">@Model.TodayAppointmentsCount</div>
+            <div class="metric-meta">
+                @if (Model.TodayAppointmentsCount > 0)
+                {
+                    <span>@confirmedToday @L["Common_Confirmed"] · @completedToday @L["Common_Completed"]</span>
+                }
+                else
+                {
+                    <span>@L["Dashboard_NoSessionsToday"]</span>
+                }
             </div>
-            <div class="d-flex align-items-baseline justify-content-between">
-                <div class="metric-value">@Model.TodayAppointmentsCount</div>
-                <span class="metric-trend bg-success-subtle text-success">
-                    <i class="bi bi-arrow-up-short"></i> 100% مجدولة
-                </span>
-            </div>
-            <div class="text-muted small mt-2">جلسات موزعة على 3 أخصائيين</div>
         </div>
     </div>
 
-    <!-- Active Treatment Plans -->
     <div class="col-sm-6 col-xl-3">
-        <div class="metric-card" style="--metric-gradient: linear-gradient(90deg, #6366f1, #a855f7);">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="text-muted fw-bold small">البرامج العلاجية النشطة</span>
-                <div class="metric-icon-wrap" style="background-color: #ede9fe; color: #4338ca;">
-                    <i class="bi bi-heart-pulse"></i>
-                </div>
+        <div class="metric-card">
+            <div class="metric-label">@L["Dashboard_ActivePlans"]</div>
+            <div class="metric-value">@Model.ActivePlansCount</div>
+            <div class="metric-meta">
+                @if (Model.ActivePlans.Any())
+                {
+                    <span><bdi dir="ltr">@avgPlanProgress%</bdi></span>
+                }
+                else
+                {
+                    <span>@L["Dashboard_NoActivePlans"]</span>
+                }
             </div>
-            <div class="d-flex align-items-baseline justify-content-between">
-                <div class="metric-value">@Model.ActivePlansCount</div>
-                <span class="metric-trend bg-primary-subtle text-primary">
-                    <i class="bi bi-activity"></i> برامج جارية
-                </span>
-            </div>
-            <div class="text-muted small mt-2">متوسط مدة الخطة: 12 جلسة</div>
         </div>
     </div>
 
-    <!-- Completed Sessions -->
     <div class="col-sm-6 col-xl-3">
-        <div class="metric-card" style="--metric-gradient: linear-gradient(90deg, #10b981, #34d399);">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="text-muted fw-bold small">الجلسات المنجزة هذا الأسبوع</span>
-                <div class="metric-icon-wrap" style="background-color: #dcfce7; color: #15803d;">
-                    <i class="bi bi-check-circle"></i>
-                </div>
-            </div>
-            <div class="d-flex align-items-baseline justify-content-between">
-                <div class="metric-value">@Model.CompletedSessionsThisWeek</div>
-                <span class="metric-trend bg-success-subtle text-success">
-                    <i class="bi bi-check2-all"></i> نجاح مكتمل
-                </span>
-            </div>
-            <div class="text-muted small mt-2">تخفيف آلام المراجعين بنسبة 85%</div>
+        <div class="metric-card">
+            <div class="metric-label">@L["Dashboard_CompletedWeek"]</div>
+            <div class="metric-value">@Model.CompletedSessionsThisWeek</div>
+            <div class="metric-meta">@L["Dashboard_Last7Days"]</div>
         </div>
     </div>
 
-    <!-- Total Clients -->
     <div class="col-sm-6 col-xl-3">
-        <div class="metric-card" style="--metric-gradient: linear-gradient(90deg, #f59e0b, #fbbf24);">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="text-muted fw-bold small">إجمالي قاعدة المرضى</span>
-                <div class="metric-icon-wrap" style="background-color: #fef3c7; color: #b45309;">
-                    <i class="bi bi-people"></i>
-                </div>
-            </div>
-            <div class="d-flex align-items-baseline justify-content-between">
-                <div class="metric-value">@Model.TotalClientsCount</div>
-                <span class="metric-trend bg-warning-subtle text-warning">
-                    <i class="bi bi-person-check"></i> ملفات مفعلة
-                </span>
-            </div>
-            <div class="text-muted small mt-2">سجلات إلكترونية كاملة (EHR)</div>
+        <div class="metric-card">
+            <div class="metric-label">@L["Dashboard_PatientRecords"]</div>
+            <div class="metric-value">@Model.TotalClientsCount</div>
+            <div class="metric-meta">@Model.Therapists.Count @L["Dashboard_ActiveTherapists"]</div>
         </div>
     </div>
 </div>
 
-<!-- Main Row: Today's Appointments & Active Plans Progress -->
+<!-- Main Asymmetric Split -->
 <div class="row g-4 mb-4">
-    <!-- Today's Schedule Table -->
     <div class="col-xl-8">
         <div class="card-modern h-100">
             <div class="card-modern-header">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="zone-avatar" style="width: 36px; height: 36px; background-color: var(--primary-light); color: var(--primary-dark); font-size: 1.1rem;">
-                        <i class="bi bi-clock-history"></i>
-                    </div>
-                    <div>
-                        <h6 class="fw-bold mb-0 text-dark">جدول جلسات اليوم (@DateTime.Today.ToString("dd MMMM yyyy"))</h6>
-                        <small class="text-muted">متابعة حضور المرضى وتحديث حالة الجلسة</small>
-                    </div>
+                <div>
+                    <h2 class="card-modern-title">@L["Dashboard_TodaySchedule"]</h2>
+                    <span class="card-modern-subtitle">@L["Dashboard_TodayScheduleSub"]</span>
                 </div>
 
-                <a asp-controller="Appointments" asp-action="Index" class="btn btn-sm btn-modern-soft">
-                    عرض التقويم &larr;
+                <a asp-controller="Appointments" asp-action="Index" class="btn-modern btn-modern-soft btn-sm">
+                    <span>@L["Dashboard_ViewSchedule"]</span>
+                    <i class="bi @(isRtl ? "bi-arrow-left" : "bi-arrow-right")"></i>
                 </a>
             </div>
 
             <div class="p-0">
                 @if (!Model.TodayAppointments.Any())
                 {
-                    <div class="text-center py-5">
-                        <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
-                        <h6 class="text-muted mt-2 fw-bold">لا توجد جلسات مجدولة لهذا اليوم حتى الآن</h6>
-                        <a asp-controller="Appointments" asp-action="Book" class="btn btn-sm btn-modern-primary mt-2">حجز أول جلسة</a>
+                    <div class="text-center py-5 px-4">
+                        <div class="zone-avatar mx-auto mb-3" style="width: 44px; height: 44px;">
+                            <i class="bi bi-calendar-x"></i>
+                        </div>
+                        <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 4px;">@L["Dashboard_NoSessionsToday"]</div>
+                        <p class="text-muted small mb-3">@L["Dashboard_NoSessionsHint"]</p>
+                        @if (User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin))
+                        {
+                            <a asp-controller="Appointments" asp-action="Book" class="btn-modern btn-modern-primary btn-sm">
+                                <i class="bi bi-plus-lg"></i>
+                                <span>@L["Topbar_BookSession"]</span>
+                            </a>
+                        }
                     </div>
                 }
                 else
                 {
                     <div class="table-responsive">
-                        <table class="table-modern">
+                        <table class="table-modern table-modern-compact">
                             <thead>
                                 <tr>
-                                    <th>التوقيت</th>
-                                    <th>المريض</th>
-                                    <th>الأخصائي</th>
-                                    <th>نوع الجلسة</th>
-                                    <th>الحالة</th>
-                                    <th class="text-start">الإجراء</th>
+                                    <th>@L["Common_Time"]</th>
+                                    <th>@L["Book_Patient"]</th>
+                                    <th>@L["Book_Therapist"]</th>
+                                    <th>@L["Common_Status"]</th>
+                                    <th class="text-end">@L["Common_Actions"]</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach (var appt in Model.TodayAppointments)
                                 {
                                     <tr>
-                                        <td>
-                                            <div class="fw-bold text-dark font-monospace" dir="ltr">@appt.StartTime - @appt.EndTime</div>
-                                            <span class="text-muted small">60 دقيقة (ساعة)</span>
-                                            @if ((User.IsInRole(ClinicRoles.Doctor) || User.IsInRole(ClinicRoles.Admin)) && appt.Status != "Completed")
-                                            {
-                                                <a asp-controller="Appointments" asp-action="Index" asp-route-date="@appt.AppointmentDate.ToString("yyyy-MM-dd")" class="d-block btn btn-sm btn-modern-primary py-0 px-2 mt-1 shadow-sm" style="font-size: 0.72rem;">
-                                                    <i class="bi bi-clipboard2-pulse me-1"></i> توثيق الجلسة
-                                                </a>
-                                            }
+                                        <td class="text-nowrap">
+                                            <span class="clinical-token"><bdi dir="ltr">@appt.StartTime – @appt.EndTime</bdi></span>
+                                            <div class="small text-muted mt-1">
+                                                @if (appt.SessionNumber.HasValue)
+                                                {
+                                                    <span>@L["Common_Session"] @appt.SessionNumber</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>@L["Common_ConsultationEval"]</span>
+                                                }
+                                            </div>
                                         </td>
-                                        <td>
-                                            <a asp-controller="Clients" asp-action="Details" asp-route-id="@appt.ClientId" class="text-decoration-none fw-bold text-dark">
-                                                @appt.Client?.FullName
+                                        <td style="min-width: 152px;">
+                                            <a asp-controller="Clients" asp-action="Details" asp-route-id="@appt.ClientId" class="text-decoration-none d-block text-nowrap" style="font-weight: 500; color: var(--text-primary);">
+                                                <bdi>@appt.ClientName</bdi>
                                             </a>
-                                            <div class="small text-muted" dir="ltr" style="text-align: right;"><span class="me-1">@appt.Client?.Phone</span><i class="bi bi-telephone text-muted"></i></div>
+                                            @if (!string.IsNullOrEmpty(appt.ClientPhone))
+                                            {
+                                                <span class="mono small text-muted text-nowrap"><bdi dir="ltr">@appt.ClientPhone</bdi></span>
+                                            }
                                         </td>
                                         <td>
-                                            <span class="badge rounded-pill" style="background-color: @(appt.Therapist?.ColorTag ?? "#0d9488")15; color: @(appt.Therapist?.ColorTag ?? "#0d9488"); border: 1px solid @(appt.Therapist?.ColorTag ?? "#0d9488")30; font-weight: 600;">
-                                                <i class="bi bi-person-fill me-1"></i> @appt.Therapist?.FullName
+                                            <span class="therapist-chip">
+                                                <span class="status-dot" style="background-color: @appt.TherapistColorTag;" aria-hidden="true"></span>
+                                                <span><bdi>@appt.TherapistName</bdi></span>
                                             </span>
-                                        </td>
-                                        <td>
-                                            @if (appt.SessionNumber.HasValue)
-                                            {
-                                                <span class="badge bg-light text-secondary border fw-bold">الجلسة #@appt.SessionNumber</span>
-                                            }
-                                            else
-                                            {
-                                                <span class="badge bg-info-subtle text-info border border-info-subtle fw-bold">استشارة وفحص أول</span>
-                                            }
                                         </td>
                                         <td>
                                             @if (appt.Status == "Confirmed")
                                             {
-                                                <span class="badge-status badge-status-confirmed">مؤكد الحضور</span>
+                                                <span class="badge-status badge-status-confirmed">@L["Common_Confirmed"]</span>
                                             }
                                             else if (appt.Status == "Scheduled")
                                             {
-                                                <span class="badge-status badge-status-scheduled">مجدول</span>
+                                                <span class="badge-status badge-status-scheduled">@L["Common_Scheduled"]</span>
                                             }
                                             else if (appt.Status == "Completed")
                                             {
-                                                <span class="badge-status badge-status-completed">اكتملت الجلسة</span>
+                                                <span class="badge-status badge-status-completed">@L["UI_489"]</span>
                                             }
                                             else
                                             {
                                                 <span class="badge-status badge-status-cancelled">@appt.Status</span>
                                             }
                                         </td>
-                                        <td class="text-start">
-                                            <div class="d-flex align-items-center justify-content-end gap-1">
-                                                @if (User.IsInRole(ClinicRoles.Doctor) || User.IsInRole(ClinicRoles.Admin))
+                                        <td class="text-end">
+                                            <div class="row-actions-group justify-content-end">
+                                                @if ((User.IsInRole(ClinicRoles.Doctor) || User.IsInRole(ClinicRoles.Admin)) && appt.Status != "Completed")
                                                 {
-                                                    @if (appt.Status != "Completed")
-                                                    {
-                                                        <a asp-controller="Appointments" asp-action="Index" asp-route-date="@DateTime.Today.ToString("yyyy-MM-dd")" class="btn btn-sm btn-outline-success py-1 px-2" title="توثيق الجلسة">
-                                                            <i class="bi bi-clipboard2-pulse me-1"></i> توثيق
-                                                        </a>
-                                                    }
-                                                    else
-                                                    {
-                                                        <span class="badge bg-success-subtle text-success py-1 px-2 small">موثقة</span>
-                                                    }
+                                                    <a asp-controller="Appointments" asp-action="Index" asp-route-date="@appt.AppointmentDate.ToString("yyyy-MM-dd")" class="row-action-btn row-action-clinical" title="@L["UI_386"]">
+                                                        <i class="bi bi-clipboard2-pulse"></i>
+                                                        <span>@L["Appt_Document"]</span>
+                                                    </a>
                                                 }
 
-                                                @if (User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin))
+                                                @if ((User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin)) && appt.Status == "Scheduled")
                                                 {
-                                                    @if (appt.Status == "Scheduled")
-                                                    {
-                                                        <form asp-controller="Appointments" asp-action="ConfirmAttendance" method="post" class="d-inline m-0">
-                                                            @Html.AntiForgeryToken()
-                                                            <input type="hidden" name="id" value="@appt.Id" />
-                                                            <button type="submit" class="btn btn-sm btn-outline-primary py-1 px-2" title="تأكيد الحضور">
-                                                                <i class="bi bi-person-check me-1"></i> وصل
-                                                            </button>
-                                                        </form>
-                                                    }
+                                                    <form asp-controller="Appointments" asp-action="ConfirmAttendance" method="post" class="d-inline m-0">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@appt.Id" />
+                                                        <button type="submit" class="row-action-btn row-action-arrival" title="@L["UI_376"]">
+                                                            <i class="bi bi-person-check"></i>
+                                                            <span>@L["Appt_Arrived"]</span>
+                                                        </button>
+                                                    </form>
                                                 }
 
-                                                <a asp-controller="Clients" asp-action="Details" asp-route-id="@appt.ClientId" class="btn btn-sm btn-light border py-1 px-2" title="الملف الطبي">
+                                                <a asp-controller="Clients" asp-action="Details" asp-route-id="@appt.ClientId" class="row-action-btn row-action-icon" title="@L["Appt_MedicalFile"]" aria-label="@L["Appt_MedicalFile"]">
                                                     <i class="bi bi-folder2-open"></i>
                                                 </a>
                                             </div>
@@ -265,95 +232,113 @@
         </div>
     </div>
 
-    <!-- Active Treatment Plans Progress -->
+    <!-- Active Rehabilitation Plans Progress -->
     <div class="col-xl-4">
         <div class="card-modern h-100">
             <div class="card-modern-header">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="zone-avatar" style="width: 36px; height: 36px; background-color: #ede9fe; color: #4338ca; font-size: 1.1rem;">
-                        <i class="bi bi-trophy"></i>
-                    </div>
-                    <div>
-                        <h6 class="fw-bold mb-0 text-dark">متابعة برامج التأهيل</h6>
-                        <small class="text-muted">نسبة إنجاز الخطط الحالية</small>
-                    </div>
+                <div>
+                    <h2 class="card-modern-title">@L["Dashboard_OngoingPlans"]</h2>
+                    <span class="card-modern-subtitle">@L["Dashboard_OngoingPlansSub"]</span>
                 </div>
 
-                <a asp-controller="TreatmentPlan" asp-action="Index" class="btn btn-sm btn-link text-decoration-none fw-bold" style="color: var(--primary);">
-                    الكل &larr;
+                <a asp-controller="TreatmentPlan" asp-action="Index" class="btn-modern btn-modern-soft btn-sm">
+                    <span>@L["Common_All"]</span>
+                    <i class="bi @(isRtl ? "bi-arrow-left" : "bi-arrow-right")"></i>
                 </a>
             </div>
 
             <div class="card-modern-body">
                 @if (!Model.ActivePlans.Any())
                 {
-                    <p class="text-muted text-center py-4">لا توجد برامج علاجية نشطة حالياً.</p>
+                    <div class="text-center py-5 px-3">
+                        <div class="zone-avatar mx-auto mb-3" style="width: 44px; height: 44px;">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 4px;">@L["Dashboard_NoActivePlans"]</div>
+                        <p class="text-muted small mb-3">@L["UI_052"]</p>
+                        @if (User.IsInRole(ClinicRoles.Doctor) || User.IsInRole(ClinicRoles.Admin))
+                        {
+                            <a asp-controller="TreatmentPlan" asp-action="Create" class="btn-modern btn-modern-outline btn-sm">
+                                <i class="bi bi-plus-lg"></i>
+                                <span>@L["UI_288"]</span>
+                            </a>
+                        }
+                    </div>
                 }
                 else
                 {
-                    @foreach (var plan in Model.ActivePlans)
-                    {
-                        <div class="p-3 mb-3 border rounded-3 bg-light-subtle">
-                            <div class="d-flex justify-content-between align-items-start mb-1">
-                                <h6 class="fw-bold mb-0 text-dark">
-                                    <a asp-controller="TreatmentPlan" asp-action="Details" asp-route-id="@plan.Id" class="text-decoration-none text-dark">
-                                        @plan.Title
+                    <div class="d-flex flex-column gap-3">
+                        @foreach (var plan in Model.ActivePlans)
+                        {
+                            <div class="p-3 rounded-3" style="background-color: var(--bg-app); border: 1px solid var(--border-hairline);">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                    <a asp-controller="TreatmentPlan" asp-action="Details" asp-route-id="@plan.Id" class="text-decoration-none" style="font-size: 14px; font-weight: 500; color: var(--text-primary);">
+                                        <bdi>@plan.Title</bdi>
                                     </a>
-                                </h6>
-                                <span class="badge bg-teal-subtle text-teal fw-bold" style="background-color: var(--primary-light); color: var(--primary-darker);">
-                                    @plan.ProgressPercentage%
-                                </span>
-                            </div>
-                            <div class="small text-muted mb-2">المريض: <strong>@plan.Client?.FullName</strong></div>
-                            
-                            <!-- Sleek Modern Progress Bar -->
-                            <div class="progress" style="height: 8px; border-radius: 9999px; background-color: var(--slate-200);">
-                                <div class="progress-bar" role="progressbar" style="width: @plan.ProgressPercentage%; background: var(--primary-gradient);" aria-valuenow="@plan.ProgressPercentage" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
+                                    <span class="clinical-token clinical-token-accent">
+                                        <bdi dir="ltr">@plan.ProgressPercentage%</bdi>
+                                    </span>
+                                </div>
 
-                            <div class="d-flex justify-content-between align-items-center small text-muted mt-2">
-                                <span><i class="bi bi-check2 text-teal" style="color: var(--primary);"></i> إنجاز @plan.CompletedSessions من أصل @plan.TotalSessions جلسة</span>
-                                <span>@plan.Frequency</span>
+                                <div class="small text-secondary mb-2">
+                                    <bdi>@plan.ClientName</bdi>
+                                </div>
+
+                                <div class="progress-track" role="progressbar" aria-valuenow="@plan.ProgressPercentage" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-track-fill" style="width: @plan.ProgressPercentage%;"></div>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center small text-muted mt-2 tabular">
+                                    <span>@plan.CompletedSessions @L["UI_517"] @plan.TotalSessions @L["Common_Session"]</span>
+                                    <span>@plan.Frequency</span>
+                                </div>
                             </div>
-                        </div>
-                    }
+                        }
+                    </div>
                 }
             </div>
         </div>
     </div>
 </div>
 
-<!-- Specialists Team Grid -->
+<!-- Specialists Availability Roster -->
 <div class="card-modern">
     <div class="card-modern-header">
-        <div class="d-flex align-items-center gap-2">
-            <div class="zone-avatar" style="width: 36px; height: 36px; background-color: #ecfdf5; color: #059669; font-size: 1.1rem;">
-                <i class="bi bi-person-badge"></i>
-            </div>
-            <div>
-                <h6 class="fw-bold mb-0 text-dark">فريق الأخصائيين المعالجين وجاهزية المواعيد</h6>
-                <small class="text-muted">طاقم التأهيل الطبي المعتمد بالمركز</small>
-            </div>
+        <div>
+            <h2 class="card-modern-title">@L["Therapists_Title"]</h2>
+            <span class="card-modern-subtitle">@L["Dashboard_TherapistsRosterSub"]</span>
         </div>
+        <a asp-controller="Therapists" asp-action="Index" class="btn-modern btn-modern-soft btn-sm">
+            <span>@L["Dashboard_ManageStaff"]</span>
+            <i class="bi @(isRtl ? "bi-arrow-left" : "bi-arrow-right")"></i>
+        </a>
     </div>
 
     <div class="card-modern-body">
         <div class="row g-3">
             @foreach (var th in Model.Therapists)
             {
-                <div class="col-md-4">
-                    <div class="border rounded-3 p-3 d-flex align-items-center gap-3 bg-white" style="border-right: 4px solid @th.ColorTag !important;">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 48px; height: 48px; background-color: @th.ColorTag; font-size: 1.25rem;">
-                            @th.FullName.Substring(0, 1)
+                <div class="col-md-6 col-lg-4">
+                    <div class="p-3 rounded-3 d-flex align-items-center justify-content-between gap-3 h-100" style="background-color: var(--bg-app); border: 1px solid var(--border-hairline);">
+                        <div class="d-flex align-items-center gap-3 overflow-hidden">
+                            <div class="therapist-avatar" style="width: 40px; height: 40px;">
+                                @(string.IsNullOrEmpty(th.FullName) ? "د" : th.FullName.Substring(0, 1))
+                            </div>
+                            <div class="overflow-hidden">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="status-dot" style="background-color: @th.ColorTag;" aria-hidden="true"></span>
+                                    <span class="text-truncate" style="font-size: 14px; font-weight: 500; color: var(--text-primary);"><bdi>@th.FullName</bdi></span>
+                                </div>
+                                <div class="small text-muted text-truncate">@th.Title · @th.Specialization</div>
+                            </div>
                         </div>
-                        <div class="flex-grow-1 overflow-hidden">
-                            <h6 class="fw-bold mb-0 text-truncate">@th.FullName</h6>
-                            <small class="text-muted d-block text-truncate">@th.Title</small>
-                            <span class="badge bg-light text-secondary border mt-1">@th.Specialization</span>
-                        </div>
-                        <a asp-controller="Appointments" asp-action="Book" asp-route-therapistId="@th.Id" class="btn btn-sm btn-modern-soft" title="حجز جلسة">
-                            <i class="bi bi-calendar-plus"></i>
-                        </a>
+
+                        @if (User.IsInRole(ClinicRoles.Receptionist) || User.IsInRole(ClinicRoles.Admin))
+                        {
+                            <a asp-controller="Appointments" asp-action="Book" asp-route-therapistId="@th.Id" class="row-action-btn row-action-icon" title="@L["UI_414"] @th.FullName" aria-label="@L["Topbar_BookSession"]">
+                                <i class="bi bi-calendar-plus"></i>
+                            </a>
+                        }
                     </div>
                 </div>
             }

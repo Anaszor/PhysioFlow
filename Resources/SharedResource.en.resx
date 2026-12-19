@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Subtitle" xml:space="preserve"><value>Physiotherapy &amp; Rehabilitation</value></data>
+  <data name="Nav_ClinicWorkflow" xml:space="preserve"><value>Clinic &amp; Workflow</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav_Intake" xml:space="preserve"><value>Patient Intake</value></data>
+  <data name="Nav_MySchedule" xml:space="preserve"><value>My Sessions</value></data>
+  <data name="Nav_Appointments" xml:space="preserve"><value>Appointments</value></data>
+  <data name="Nav_BookSession" xml:space="preserve"><value>Book Session</value></data>
+  <data name="Nav_MedicalRecords" xml:space="preserve"><value>Medical Records</value></data>
+  <data name="Nav_Patients" xml:space="preserve"><value>Patients</value></data>
+  <data name="Nav_Therapists" xml:space="preserve"><value>Therapists</value></data>
+  <data name="Nav_Consultation" xml:space="preserve"><value>Clinical Exam</value></data>
+  <data name="Nav_TreatmentPlans" xml:space="preserve"><value>Treatment Plans</value></data>
+  <data name="Nav_AdminSystem" xml:space="preserve"><value>Administration</value></data>
+  <data name="Nav_WhatsApp" xml:space="preserve"><value>WhatsApp Gateway</value></data>
+  <data name="Nav_StaffUsers" xml:space="preserve"><value>Staff &amp; Permissions</value></data>
+  <data name="Nav_AuditLogs" xml:space="preserve"><value>Audit Logs</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>My Profile</value></data>
+  <data name="Nav_SignOut" xml:space="preserve"><value>Sign Out</value></data>
+  <data name="Nav_SignIn" xml:space="preserve"><value>Sign In</value></data>
+  <data name="Topbar_SearchPatient" xml:space="preserve"><value>Search patient</value></data>
+  <data name="Topbar_NewPatient" xml:space="preserve"><value>New Patient</value></data>
+  <data name="Topbar_BookSession" xml:space="preserve"><value>Book Session</value></data>
+  <data name="Topbar_ClinicalExam" xml:space="preserve"><value>Clinical Exam</value></data>
+  <data name="Topbar_TodaySessions" xml:space="preserve"><value>Today's Sessions</value></data>
+  <data name="Notif_Title" xml:space="preserve"><value>Session Alerts</value></data>
+  <data name="Notif_Live" xml:space="preserve"><value>Live</value></data>
+  <data name="Notif_SoundOn" xml:space="preserve"><value>Sound On</value></data>
+  <data name="Notif_Imminent" xml:space="preserve"><value>Upcoming</value></data>
+  <data name="Notif_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Notif_LaterToday" xml:space="preserve"><value>Later Today</value></data>
+  <data name="Notif_NoImminent" xml:space="preserve"><value>No sessions in the next 45 minutes</value></data>
+  <data name="Notif_NoWaiting" xml:space="preserve"><value>No patients waiting right now</value></data>
+  <data name="Notif_NoLater" xml:space="preserve"><value>No other appointments scheduled today</value></data>
+  <data name="Notif_OpenSchedule" xml:space="preserve"><value>Open Schedule</value></data>
+  <data name="Role_Admin" xml:space="preserve"><value>System Administrator</value></data>
+  <data name="Role_Doctor" xml:space="preserve"><value>Physiotherapist</value></data>
+  <data name="Role_Receptionist" xml:space="preserve"><value>Receptionist</value></data>
+  <data name="Role_Staff" xml:space="preserve"><value>Clinic Staff</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_SaveChanges" xml:space="preserve"><value>Save Changes</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Common_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Common_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Common_All" xml:space="preserve"><value>All</value></data>
+  <data name="Common_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Common_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="Common_DayAfter" xml:space="preserve"><value>In 2 Days</value></data>
+  <data name="Common_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Common_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Common_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Common_Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Common_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Common_Male" xml:space="preserve"><value>Male</value></data>
+  <data name="Common_Female" xml:space="preserve"><value>Female</value></data>
+  <data name="Common_Years" xml:space="preserve"><value>yrs</value></data>
+  <data name="Common_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Common_Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Common_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Common_Confirmed" xml:space="preserve"><value>Arrived</value></data>
+  <data name="Common_Scheduled" xml:space="preserve"><value>Scheduled</value></data>
+  <data name="Common_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Common_None" xml:space="preserve"><value>None</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common_Print" xml:space="preserve"><value>Print</value></data>
+  <data name="Common_Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Common_ConsultationEval" xml:space="preserve"><value>Consultation &amp; Evaluation</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>Staff Sign In</value></data>
+  <data name="Auth_LoginSubtitle" xml:space="preserve"><value>Enter your work email and password to access clinic records</value></data>
+  <data name="Auth_Email" xml:space="preserve"><value>Email Address</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Auth_RememberMe" xml:space="preserve"><value>Remember me on this device</value></data>
+  <data name="Auth_SignInButton" xml:space="preserve"><value>Sign In</value></data>
+  <data name="Auth_DemoAccounts" xml:space="preserve"><value>Demo Accounts</value></data>
+  <data name="Auth_ClickToFill" xml:space="preserve"><value>Click to fill</value></data>
+  <data name="Auth_StaffOnlyNotice" xml:space="preserve"><value>Accounts are for clinic staff only. Patient files and sessions are managed by reception and clinical staff.</value></data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve"><value>Invalid email address or password.</value></data>
+  <data name="Auth_LockedOut" xml:space="preserve"><value>Account temporarily locked due to repeated failed sign-in attempts.</value></data>
+  <data name="Auth_LogoutSuccess" xml:space="preserve"><value>Signed out successfully.</value></data>
+  <data name="Auth_AccessDeniedTitle" xml:space="preserve"><value>Access Denied</value></data>
+  <data name="Auth_AccessDeniedDesc" xml:space="preserve"><value>You do not have permission to view this page.</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>Today's sessions summary and rehabilitation plan progress</value></data>
+  <data name="Dashboard_TodaySessions" xml:space="preserve"><value>Today's Sessions</value></data>
+  <data name="Dashboard_ActivePlans" xml:space="preserve"><value>Active Rehab Plans</value></data>
+  <data name="Dashboard_CompletedWeek" xml:space="preserve"><value>Completed Sessions</value></data>
+  <data name="Dashboard_Last7Days" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Dashboard_PatientRecords" xml:space="preserve"><value>Patient Records</value></data>
+  <data name="Dashboard_ActiveTherapists" xml:space="preserve"><value>active therapists</value></data>
+  <data name="Dashboard_TodaySchedule" xml:space="preserve"><value>Today's Clinic Schedule</value></data>
+  <data name="Dashboard_TodayScheduleSub" xml:space="preserve"><value>Track patient arrivals and document clinical sessions</value></data>
+  <data name="Dashboard_ViewSchedule" xml:space="preserve"><value>View Schedule</value></data>
+  <data name="Dashboard_NoSessionsToday" xml:space="preserve"><value>No sessions scheduled today</value></data>
+  <data name="Dashboard_NoSessionsHint" xml:space="preserve"><value>Book the first session in an available time slot</value></data>
+  <data name="Dashboard_OngoingPlans" xml:space="preserve"><value>Ongoing Rehab Plans</value></data>
+  <data name="Dashboard_OngoingPlansSub" xml:space="preserve"><value>Completed session progress per plan</value></data>
+  <data name="Dashboard_NoActivePlans" xml:space="preserve"><value>No active treatment plans</value></data>
+  <data name="Dashboard_ManageStaff" xml:space="preserve"><value>Manage Staff</value></data>
+  <data name="Dashboard_TherapistsRosterSub" xml:space="preserve"><value>Certified clinical staff available for booking</value></data>
+  <data name="Appt_ScheduleTitle" xml:space="preserve"><value>Appointments Schedule</value></data>
+  <data name="Appt_MyScheduleTitle" xml:space="preserve"><value>My Daily Sessions</value></data>
+  <data name="Appt_ScheduleSub" xml:space="preserve"><value>Manage clinic appointments and confirm patient arrivals</value></data>
+  <data name="Appt_DoctorSub" xml:space="preserve"><value>Follow up patients, document sessions, and issue clinical reports</value></data>
+  <data name="Appt_BookNew" xml:space="preserve"><value>Book New Appointment</value></data>
+  <data name="Appt_AllTherapists" xml:space="preserve"><value>All Therapists</value></data>
+  <data name="Appt_NoAppointmentsDate" xml:space="preserve"><value>No appointments scheduled for</value></data>
+  <data name="Appt_Document" xml:space="preserve"><value>Document</value></data>
+  <data name="Appt_Arrived" xml:space="preserve"><value>Arrived</value></data>
+  <data name="Appt_MedicalFile" xml:space="preserve"><value>Medical File</value></data>
+  <data name="Appt_Report" xml:space="preserve"><value>Report</value></data>
+  <data name="Book_Title" xml:space="preserve"><value>Book Session Appointment</value></data>
+  <data name="Book_Subtitle" xml:space="preserve"><value>Select patient, therapist, and an available conflict-free slot</value></data>
+  <data name="Book_BackToSchedule" xml:space="preserve"><value>Back to Appointments</value></data>
+  <data name="Book_PatientAndPlan" xml:space="preserve"><value>Patient &amp; Treatment Plan</value></data>
+  <data name="Book_RegisterNewPatient" xml:space="preserve"><value>Register New Patient</value></data>
+  <data name="Book_Patient" xml:space="preserve"><value>Patient</value></data>
+  <data name="Book_SearchPlaceholder" xml:space="preserve"><value>Search by name or phone number</value></data>
+  <data name="Book_TreatmentPlan" xml:space="preserve"><value>Treatment Plan</value></data>
+  <data name="Book_PreSessionNotes" xml:space="preserve"><value>Pre-session Notes (Optional)</value></data>
+  <data name="Book_PreSessionPlaceholder" xml:space="preserve"><value>Administrative notes or instructions</value></data>
+  <data name="Book_TherapistAndDate" xml:space="preserve"><value>Therapist &amp; Date</value></data>
+  <data name="Book_Therapist" xml:space="preserve"><value>Physiotherapist</value></data>
+  <data name="Book_SessionDate" xml:space="preserve"><value>Session Date</value></data>
+  <data name="Book_AvailableSlots" xml:space="preserve"><value>Available Time Slots</value></data>
+  <data name="Book_Duration60" xml:space="preserve"><value>Session duration: 60 minutes</value></data>
+  <data name="Book_MorningPeriod" xml:space="preserve"><value>Morning Period</value></data>
+  <data name="Book_AfternoonPeriod" xml:space="preserve"><value>Afternoon Period</value></data>
+  <data name="Book_EveningPeriod" xml:space="preserve"><value>Evening Period</value></data>
+  <data name="Book_Summary" xml:space="preserve"><value>Booking Summary</value></data>
+  <data name="Book_NotSelected" xml:space="preserve"><value>Not selected</value></data>
+  <data name="Book_ChooseSlot" xml:space="preserve"><value>Select a time slot</value></data>
+  <data name="Book_ConfirmButton" xml:space="preserve"><value>Confirm Appointment</value></data>
+  <data name="Book_Minutes60" xml:space="preserve"><value>60 min</value></data>
+  <data name="Patients_Title" xml:space="preserve"><value>Patient Records</value></data>
+  <data name="Patients_Subtitle" xml:space="preserve"><value>Patient files, injury history, and active treatment plans</value></data>
+  <data name="Patients_SearchPlaceholder" xml:space="preserve"><value>Search by name, phone, or national ID</value></data>
+  <data name="Patients_AgeGender" xml:space="preserve"><value>Age &amp; Gender</value></data>
+  <data name="Patients_Occupation" xml:space="preserve"><value>Occupation</value></data>
+  <data name="Patients_LatestInjury" xml:space="preserve"><value>Latest Injury</value></data>
+  <data name="Patients_ActivePlans" xml:space="preserve"><value>Active Plans</value></data>
+  <data name="Patients_Visits" xml:space="preserve"><value>Visits</value></data>
+  <data name="Patients_File" xml:space="preserve"><value>File</value></data>
+  <data name="Patients_CreateTitle" xml:space="preserve"><value>Register New Patient</value></data>
+  <data name="Patients_EditTitle" xml:space="preserve"><value>Edit Patient Details</value></data>
+  <data name="Patients_FullName" xml:space="preserve"><value>Full Name</value></data>
+  <data name="Patients_Phone" xml:space="preserve"><value>Phone Number</value></data>
+  <data name="Patients_Gender" xml:space="preserve"><value>Gender</value></data>
+  <data name="Patients_DateOfBirth" xml:space="preserve"><value>Date of Birth</value></data>
+  <data name="Patients_NationalId" xml:space="preserve"><value>National ID</value></data>
+  <data name="Patients_EmergencyContact" xml:space="preserve"><value>Emergency Contact</value></data>
+  <data name="Patients_CreatedSuccess" xml:space="preserve"><value>Patient registered successfully.</value></data>
+  <data name="Patients_UpdatedSuccess" xml:space="preserve"><value>Patient details updated successfully.</value></data>
+  <data name="Patients_DeletedSuccess" xml:space="preserve"><value>Patient record archived successfully.</value></data>
+  <data name="Intake_Title" xml:space="preserve"><value>Patient Injury Intake</value></data>
+  <data name="Intake_Subtitle" xml:space="preserve"><value>Register patient details, anatomical pain map, and initial VAS severity</value></data>
+  <data name="Intake_CreatedSuccess" xml:space="preserve"><value>Patient intake assessment saved successfully.</value></data>
+  <data name="Consult_Title" xml:space="preserve"><value>Clinical Examination &amp; Diagnosis</value></data>
+  <data name="Consult_Subtitle" xml:space="preserve"><value>Document range of motion, muscle strength, and clinical diagnosis</value></data>
+  <data name="Consultations_CreatedSuccess" xml:space="preserve"><value>Clinical examination saved. Continue to create a treatment plan.</value></data>
+  <data name="Plans_Title" xml:space="preserve"><value>Treatment Plans</value></data>
+  <data name="Plans_Subtitle" xml:space="preserve"><value>Track rehabilitation programs, modalities, and session completion</value></data>
+  <data name="Plans_New" xml:space="preserve"><value>New Treatment Plan</value></data>
+  <data name="Plans_CreatedSuccess" xml:space="preserve"><value>Treatment plan created successfully.</value></data>
+  <data name="Plans_SessionIncremented" xml:space="preserve"><value>Completed session count updated.</value></data>
+  <data name="Therapists_Title" xml:space="preserve"><value>Physiotherapists</value></data>
+  <data name="Therapists_Subtitle" xml:space="preserve"><value>Manage clinical staff, specializations, and schedule color tags</value></data>
+  <data name="Therapists_Add" xml:space="preserve"><value>Add Therapist</value></data>
+  <data name="Therapists_Specialization" xml:space="preserve"><value>Specialization</value></data>
+  <data name="Therapists_CreatedSuccess" xml:space="preserve"><value>Therapist profile created successfully.</value></data>
+  <data name="Therapists_UpdatedSuccess" xml:space="preserve"><value>Therapist profile updated successfully.</value></data>
+  <data name="Therapists_StatusToggled" xml:space="preserve"><value>Therapist status updated.</value></data>
+  <data name="Therapists_DeletedSuccess" xml:space="preserve"><value>Therapist archived successfully.</value></data>
+  <data name="Therapists_DeactivatedSuccess" xml:space="preserve"><value>Therapist deactivated to preserve historical clinical records.</value></data>
+  <data name="Users_Title" xml:space="preserve"><value>Staff &amp; Permissions</value></data>
+  <data name="Users_Subtitle" xml:space="preserve"><value>Manage doctor, receptionist, and administrator accounts</value></data>
+  <data name="Users_Add" xml:space="preserve"><value>Add Staff Member</value></data>
+  <data name="Users_CreatedSuccess" xml:space="preserve"><value>Staff account created successfully.</value></data>
+  <data name="Users_UpdatedSuccess" xml:space="preserve"><value>Staff account updated successfully.</value></data>
+  <data name="Users_DeletedSuccess" xml:space="preserve"><value>Staff account deactivated and archived.</value></data>
+  <data name="WhatsApp_Title" xml:space="preserve"><value>WhatsApp Automation Gateway</value></data>
+  <data name="WhatsApp_Subtitle" xml:space="preserve"><value>Configure cloud gateway and automated appointment confirmations</value></data>
+  <data name="WhatsApp_SessionStarted" xml:space="preserve"><value>WhatsApp session initialization requested.</value></data>
+  <data name="WhatsApp_SettingsSaved" xml:space="preserve"><value>WhatsApp gateway settings saved.</value></data>
+  <data name="WhatsApp_PairingGenerated" xml:space="preserve"><value>Pairing code generated successfully.</value></data>
+  <data name="WhatsApp_TestSent" xml:space="preserve"><value>Test message sent successfully.</value></data>
+  <data name="WhatsApp_OutboxRetried" xml:space="preserve"><value>Dead-lettered outbox messages re-queued.</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>My Profile &amp; Account Security</value></data>
+  <data name="Profile_Subtitle" xml:space="preserve"><value>Manage your personal details, language preferences, avatar, and account security.</value></data>
+  <data name="Profile_Photo" xml:space="preserve"><value>Profile Photo</value></data>
+  <data name="Profile_Upload" xml:space="preserve"><value>Upload</value></data>
+  <data name="Profile_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Profile_PersonalInfo" xml:space="preserve"><value>Personal Info &amp; Preferences</value></data>
+  <data name="Profile_JobTitle" xml:space="preserve"><value>Job Title</value></data>
+  <data name="Profile_PreferredLanguage" xml:space="preserve"><value>Preferred Language</value></data>
+  <data name="Profile_TimeZone" xml:space="preserve"><value>Time Zone</value></data>
+  <data name="Profile_EmailNotifications" xml:space="preserve"><value>Enable email notifications</value></data>
+  <data name="Profile_EmailSection" xml:space="preserve"><value>Email Address</value></data>
+  <data name="Profile_Current" xml:space="preserve"><value>Current:</value></data>
+  <data name="Profile_NewEmail" xml:space="preserve"><value>New Email</value></data>
+  <data name="Profile_CurrentPassword" xml:space="preserve"><value>Current Password</value></data>
+  <data name="Profile_RequestVerification" xml:space="preserve"><value>Request Verification</value></data>
+  <data name="Profile_ChangePassword" xml:space="preserve"><value>Change Password</value></data>
+  <data name="Profile_NewPassword" xml:space="preserve"><value>New Password</value></data>
+  <data name="Profile_ConfirmNewPassword" xml:space="preserve"><value>Confirm New Password</value></data>
+  <data name="Profile_UpdatePassword" xml:space="preserve"><value>Update Password</value></data>
+  <data name="Profile_MfaSessions" xml:space="preserve"><value>Two-Factor Auth &amp; Sessions</value></data>
+  <data name="Profile_SignOutOthers" xml:space="preserve"><value>Sign out all other devices</value></data>
+  <data name="Profile_UpdatedSuccess" xml:space="preserve"><value>Profile settings saved successfully.</value></data>
+  <data name="Profile_PasswordChangedSuccess" xml:space="preserve"><value>Password updated and other sessions revoked.</value></data>
+  <data name="Profile_EmailChangeRequested" xml:space="preserve"><value>Verification code generated for your new email address.</value></data>
+  <data name="Profile_EmailConfirmedSuccess" xml:space="preserve"><value>Email address verified and updated.</value></data>
+  <data name="Profile_AvatarRequired" xml:space="preserve"><value>Please select an image file (JPEG, PNG, or WebP).</value></data>
+  <data name="Profile_AvatarUpdatedSuccess" xml:space="preserve"><value>Profile photo updated.</value></data>
+  <data name="Profile_AvatarRemovedSuccess" xml:space="preserve"><value>Profile photo removed.</value></data>
+  <data name="Profile_MfaEnabledSuccess" xml:space="preserve"><value>Two-factor authentication enabled. Save your recovery codes securely.</value></data>
+  <data name="Profile_MfaDisabledSuccess" xml:space="preserve"><value>Two-factor authentication disabled.</value></data>
+  <data name="Profile_SessionsRevokedSuccess" xml:space="preserve"><value>All other active sessions have been signed out.</value></data>
+  <data name="AuditLogs_Title" xml:space="preserve"><value>Security &amp; Clinical Audit Logs</value></data>
+  <data name="AuditLogs_Subtitle" xml:space="preserve"><value>Append-only security and clinical data audit trail.</value></data>
+  <data name="AuditLogs_Timestamp" xml:space="preserve"><value>Timestamp (UTC)</value></data>
+  <data name="AuditLogs_User" xml:space="preserve"><value>User</value></data>
+  <data name="AuditLogs_Action" xml:space="preserve"><value>Action</value></data>
+  <data name="AuditLogs_Entity" xml:space="preserve"><value>Entity</value></data>
+  <data name="AuditLogs_IpAddress" xml:space="preserve"><value>IP Address</value></data>
+  <data name="AuditLogs_CorrelationId" xml:space="preserve"><value>Correlation ID</value></data>
+  <data name="AuditLogs_Empty" xml:space="preserve"><value>No matching audit logs found.</value></data>
+  <data name="Appointments_BookedSuccess" xml:space="preserve"><value>Appointment booked successfully.</value></data>
+  <data name="Appointments_CompletedSuccess" xml:space="preserve"><value>Session documented and completed successfully.</value></data>
+  <data name="Appointments_ConfirmedSuccess" xml:space="preserve"><value>Patient attendance confirmed.</value></data>
+  <data name="Appointments_CancelledSuccess" xml:space="preserve"><value>Appointment cancelled.</value></data>
+  <data name="Appointments_ReminderQueued" xml:space="preserve"><value>WhatsApp reminder queued for delivery.</value></data>
+  <data name="Appointments_UpdatedSuccess" xml:space="preserve"><value>Appointment updated successfully.</value></data>
+  <data name="Appointments_DeletedSuccess" xml:space="preserve"><value>Appointment archived successfully.</value></data>
+  <data name="Error_ConcurrencyConflict" xml:space="preserve"><value>This record was modified by another user. Please refresh and try again.</value></data>
+  <data name="Error_NotFound" xml:space="preserve"><value>The requested resource was not found.</value></data>
+  <data name="Error_Forbidden" xml:space="preserve"><value>You do not have permission to perform this action.</value></data>
+  <data name="Error_DomainValidation" xml:space="preserve"><value>Invalid request data.</value></data>
+  <data name="Error_RequestCancelled" xml:space="preserve"><value>The request was cancelled.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>An unexpected error occurred. Please try again.</value></data>
+  <data name="Error_OperationFailed" xml:space="preserve"><value>The operation could not be completed.</value></data>
+  <data name="Error_ValidationFailed" xml:space="preserve"><value>Please review the highlighted fields and try again.</value></data>
+  <data name="UI_001" xml:space="preserve"><value>Sign-in accounts are for clinic staff only (Admin, Therapist, Receptionist). Patients do not have login accounts; their records are managed directly by clinical staff.</value></data>
+  <data name="UI_002" xml:space="preserve"><value>An unexpected error occurred while processing your request. Please try again or return to the dashboard.</value></data>
+  <data name="UI_003" xml:space="preserve"><value>This action is restricted to specific clinic roles such as physiotherapists or system administrators.</value></data>
+  <data name="UI_004" xml:space="preserve"><value>Open WhatsApp on your phone, go to Linked Devices &gt; Link a Device, and point your camera at the QR code.</value></data>
+  <data name="UI_005" xml:space="preserve"><value>Hello, this is a test message from PhysioFlow Clinic to verify your WhatsApp gateway connection.</value></data>
+  <data name="UI_006" xml:space="preserve"><value>Verify the gateway URL and API keys in the adjacent form, then click Refresh QR.</value></data>
+  <data name="UI_007" xml:space="preserve"><value>Apply cold packs for 15 minutes after the session and avoid sitting for more than 45 minutes continuously.</value></data>
+  <data name="UI_008" xml:space="preserve"><value>Patient or guardian signs by touch or mouse to confirm session completion.</value></data>
+  <data name="UI_009" xml:space="preserve"><value>Official clinical report issued by PhysioFlow Clinic · Verification code</value></data>
+  <data name="UI_010" xml:space="preserve"><value>Click on the anatomical diagram or choose the affected area from the list.</value></data>
+  <data name="UI_011" xml:space="preserve"><value>Treatment plans are created by the attending physiotherapist after the clinical exam.</value></data>
+  <data name="UI_012" xml:space="preserve"><value>Define session count, treatment modalities, and home exercise program.</value></data>
+  <data name="UI_013" xml:space="preserve"><value>Send appointment details and therapist name to the patient upon booking.</value></data>
+  <data name="UI_014" xml:space="preserve"><value>Register your first patient to record an intake assessment and book sessions.</value></data>
+  <data name="UI_015" xml:space="preserve"><value>Lumbar disc herniation L5-S1 or partial rotator cuff tear</value></data>
+  <data name="UI_016" xml:space="preserve"><value>Reduce pain, restore range of motion, and return to daily activities</value></data>
+  <data name="UI_017" xml:space="preserve"><value>Try a different search term or clear filters to view all records.</value></data>
+  <data name="UI_018" xml:space="preserve"><value>Create a treatment plan after clinical evaluation to track sessions.</value></data>
+  <data name="UI_019" xml:space="preserve"><value>Choose another date or book a new session in an available slot.</value></data>
+  <data name="UI_020" xml:space="preserve"><value>Displayed as a color dot next to the therapist's name in the schedule.</value></data>
+  <data name="UI_021" xml:space="preserve"><value>Continue prescribed home exercises and thermal/cold packs.</value></data>
+  <data name="UI_022" xml:space="preserve"><value>Auto-filled when selecting a body zone, or enter manually.</value></data>
+  <data name="UI_023" xml:space="preserve"><value>Update account details, permissions, and linked therapist profile.</value></data>
+  <data name="UI_024" xml:space="preserve"><value>Add a therapist to clinic staff with specialization and schedule color.</value></data>
+  <data name="UI_025" xml:space="preserve"><value>Send a WhatsApp appointment reminder to this patient?</value></data>
+  <data name="UI_026" xml:space="preserve"><value>Ligament tear (ACL/MCL), meniscus injury, or patellofemoral osteoarthritis</value></data>
+  <data name="UI_027" xml:space="preserve"><value>Joint flexion/extension degrees compared with the unaffected side</value></data>
+  <data name="UI_028" xml:space="preserve"><value>Therapeutic Strengthening &amp; Stability Exercises</value></data>
+  <data name="UI_029" xml:space="preserve"><value>Enter your API keys in the form above and save settings.</value></data>
+  <data name="UI_030" xml:space="preserve"><value>Create a staff account and assign role and permissions.</value></data>
+  <data name="UI_031" xml:space="preserve"><value>Visual Analog Scale (VAS) pain intensity and symptom details</value></data>
+  <data name="UI_032" xml:space="preserve"><value>Update personal and contact details for</value></data>
+  <data name="UI_033" xml:space="preserve"><value>Update professional and contact details for</value></data>
+  <data name="UI_034" xml:space="preserve"><value>Case managed according to the approved clinical protocol.</value></data>
+  <data name="UI_035" xml:space="preserve"><value>Links this account to the therapist's session schedule and clinical records.</value></data>
+  <data name="UI_036" xml:space="preserve"><value>Rotator cuff tendinitis or adhesive capsulitis (frozen shoulder)</value></data>
+  <data name="UI_037" xml:space="preserve"><value>Manual muscle testing grade (e.g., 4/5) and stability tests</value></data>
+  <data name="UI_038" xml:space="preserve"><value>Standard physiotherapy and motor rehabilitation per approved plan.</value></data>
+  <data name="UI_039" xml:space="preserve"><value>Create a rehab plan to track sessions and home exercises.</value></data>
+  <data name="UI_040" xml:space="preserve"><value>Knee ligament tear rehab and balance recovery program</value></data>
+  <data name="UI_041" xml:space="preserve"><value>Hypertension, diabetes, spine surgery, plates/screws</value></data>
+  <data name="UI_042" xml:space="preserve"><value>Notify patient automatically when a session is cancelled.</value></data>
+  <data name="UI_043" xml:space="preserve"><value>PhysioFlow Physiotherapy &amp; Clinical Rehabilitation Center</value></data>
+  <data name="UI_044" xml:space="preserve"><value>Acknowledgement of session completion and home care instructions</value></data>
+  <data name="UI_045" xml:space="preserve"><value>Two-factor recovery codes (save these now):</value></data>
+  <data name="UI_046" xml:space="preserve"><value>QR code refreshes automatically when server connection is available.</value></data>
+  <data name="UI_047" xml:space="preserve"><value>Leave blank to keep the current password</value></data>
+  <data name="UI_048" xml:space="preserve"><value>Lumbar disc herniation (L4-S1) or sciatica</value></data>
+  <data name="UI_049" xml:space="preserve"><value>High-Intensity Laser Therapy</value></data>
+  <data name="UI_050" xml:space="preserve"><value>Click a point on the body diagram to select the injury zone</value></data>
+  <data name="UI_051" xml:space="preserve"><value>Clinical examinations and diagnoses are restricted to attending therapists.</value></data>
+  <data name="UI_052" xml:space="preserve"><value>Rehabilitation plan progress percentages appear here once active.</value></data>
+  <data name="UI_053" xml:space="preserve"><value>Hip osteoarthritis or piriformis syndrome</value></data>
+  <data name="UI_054" xml:space="preserve"><value>Ankle ligaments, plantar fascia, and Achilles tendon</value></data>
+  <data name="UI_055" xml:space="preserve"><value>Lower Back &amp; Lumbar Spine</value></data>
+  <data name="UI_056" xml:space="preserve"><value>Acute ankle sprain or plantar fasciitis</value></data>
+  <data name="UI_057" xml:space="preserve"><value>McKenzie extension 3x daily with cold packs</value></data>
+  <data name="UI_058" xml:space="preserve"><value>Carpal tunnel syndrome or thumb tendinitis</value></data>
+  <data name="UI_059" xml:space="preserve"><value>, reminder for your therapy session today at</value></data>
+  <data name="UI_060" xml:space="preserve"><value>Confirmation of session delivery and clinical documentation</value></data>
+  <data name="UI_061" xml:space="preserve"><value>Register a new patient file or select an existing patient</value></data>
+  <data name="UI_062" xml:space="preserve"><value>Ligament tear or patellofemoral pain syndrome</value></data>
+  <data name="UI_063" xml:space="preserve"><value>Links this account to the therapist's appointment schedule</value></data>
+  <data name="UI_064" xml:space="preserve"><value>Lower pelvis and upper thigh pain when standing</value></data>
+  <data name="UI_065" xml:space="preserve"><value>Send direct reminder from the appointment row</value></data>
+  <data name="UI_066" xml:space="preserve"><value>Stable response with no complications during the session.</value></data>
+  <data name="UI_067" xml:space="preserve"><value>Lateral or medial epicondylitis of the elbow</value></data>
+  <data name="UI_068" xml:space="preserve"><value>Cervical Spine &amp; Neck</value></data>
+  <data name="UI_069" xml:space="preserve"><value>Physiotherapist — exams, treatment plans &amp; session notes</value></data>
+  <data name="UI_070" xml:space="preserve"><value>Interactive anatomical map to pinpoint pain location</value></data>
+  <data name="UI_071" xml:space="preserve"><value>Manual Therapy &amp; Joint Mobilization</value></data>
+  <data name="UI_072" xml:space="preserve"><value>Manual therapy, TENS 15 min, dry needling</value></data>
+  <data name="UI_073" xml:space="preserve"><value>Are you sure you want to archive this appointment?</value></data>
+  <data name="UI_074" xml:space="preserve"><value>Upper Back &amp; Thoracic Spine</value></data>
+  <data name="UI_075" xml:space="preserve"><value>Ankle &amp; Foot (Plantar Fascia)</value></data>
+  <data name="UI_076" xml:space="preserve"><value>Sports training, heavy lifting, prolonged sitting</value></data>
+  <data name="UI_077" xml:space="preserve"><value>Are you sure you want to deactivate this user account?</value></data>
+  <data name="UI_078" xml:space="preserve"><value>Pain radiating to leg, worsened by sitting</value></data>
+  <data name="UI_079" xml:space="preserve"><value>Automatically send appointment confirmation on booking</value></data>
+  <data name="UI_080" xml:space="preserve"><value>Cervical disc herniation or neck muscle strain</value></data>
+  <data name="UI_081" xml:space="preserve"><value>Pain when gripping objects or lifting a cup</value></data>
+  <data name="UI_082" xml:space="preserve"><value>Dry Needling for Trigger Points</value></data>
+  <data name="UI_083" xml:space="preserve"><value>Choose from the tags below or type symptoms</value></data>
+  <data name="UI_084" xml:space="preserve"><value>Home Exercises Until Next Session</value></data>
+  <data name="UI_085" xml:space="preserve"><value>Sacroiliac joint inflammation or instability</value></data>
+  <data name="UI_086" xml:space="preserve"><value>with no extra desktop software required.</value></data>
+  <data name="UI_087" xml:space="preserve"><value>from the WhatsApp app on your phone once.</value></data>
+  <data name="UI_088" xml:space="preserve"><value>Automatically notify on session cancellation</value></data>
+  <data name="UI_089" xml:space="preserve"><value>Cruciate ligaments, meniscus, and patella</value></data>
+  <data name="UI_090" xml:space="preserve"><value>Pain between shoulder blades, discomfort on deep breath</value></data>
+  <data name="UI_091" xml:space="preserve"><value>Muscle Strength &amp; Clinical Tests</value></data>
+  <data name="UI_092" xml:space="preserve"><value>Quick update of contact and file info</value></data>
+  <data name="UI_093" xml:space="preserve"><value>Unable to reach the WhatsApp gateway right now</value></data>
+  <data name="UI_094" xml:space="preserve"><value>2 sessions/week (Rehab &amp; Strengthening)</value></data>
+  <data name="UI_095" xml:space="preserve"><value>You do not have permission to access this page</value></data>
+  <data name="UI_096" xml:space="preserve"><value>Tennis/Golfer's elbow and tendinitis</value></data>
+  <data name="UI_097" xml:space="preserve"><value>Throbbing, worsens with bending, intermittent, sharp</value></data>
+  <data name="UI_098" xml:space="preserve"><value>Color indicator next to name in the schedule</value></data>
+  <data name="UI_099" xml:space="preserve"><value>Shoulder tendinitis or impingement syndrome</value></data>
+  <data name="UI_100" xml:space="preserve"><value>Cruciate ligament and articular cartilage</value></data>
+  <data name="UI_101" xml:space="preserve"><value>Right Shoulder (Rotator Cuff)</value></data>
+  <data name="UI_102" xml:space="preserve"><value>Recording sessions is restricted to the attending therapist</value></data>
+  <data name="UI_103" xml:space="preserve"><value>Are you sure you want to cancel this appointment?</value></data>
+  <data name="UI_104" xml:space="preserve"><value>, reminder for your session today at</value></data>
+  <data name="UI_105" xml:space="preserve"><value>Rotator cuff tendons and AC joint</value></data>
+  <data name="UI_106" xml:space="preserve"><value>Select patient by name or phone</value></data>
+  <data name="UI_107" xml:space="preserve"><value>Left Shoulder (Rotator Cuff)</value></data>
+  <data name="UI_108" xml:space="preserve"><value>Sacroiliac Joint (SI Joint)</value></data>
+  <data name="UI_109" xml:space="preserve"><value>Activate therapist to accept bookings</value></data>
+  <data name="UI_110" xml:space="preserve"><value>Swelling, clicking, instability when descending</value></data>
+  <data name="UI_111" xml:space="preserve"><value>sessions/week (Acute injuries)</value></data>
+  <data name="UI_112" xml:space="preserve"><value>Pending email verification code:</value></data>
+  <data name="UI_113" xml:space="preserve"><value>Exercise precautions or brace requirement</value></data>
+  <data name="UI_114" xml:space="preserve"><value>Sharp pain when descending stairs or kneeling</value></data>
+  <data name="UI_115" xml:space="preserve"><value>Consultant Physiotherapist &amp; Sports Rehab</value></data>
+  <data name="UI_116" xml:space="preserve"><value>Medical History &amp; Prior Surgeries</value></data>
+  <data name="UI_117" xml:space="preserve"><value>Gateway API credentials need to be configured first</value></data>
+  <data name="UI_118" xml:space="preserve"><value>Between shoulder blades &amp; thoracic spine</value></data>
+  <data name="UI_119" xml:space="preserve"><value>Save Intake &amp; Proceed to Exam</value></data>
+  <data name="UI_120" xml:space="preserve"><value>Spinal Traction &amp; Decompression</value></data>
+  <data name="UI_121" xml:space="preserve"><value>Hot/Cold Packs &amp; Lymphatic Drainage</value></data>
+  <data name="UI_122" xml:space="preserve"><value>No treatment plans registered yet</value></data>
+  <data name="UI_123" xml:space="preserve"><value>No appointments scheduled for this plan yet</value></data>
+  <data name="UI_124" xml:space="preserve"><value>No appointments booked for this patient yet</value></data>
+  <data name="UI_125" xml:space="preserve"><value>Very severe pain requiring immediate rest</value></data>
+  <data name="UI_126" xml:space="preserve"><value>Moderate pain affecting some movements</value></data>
+  <data name="UI_127" xml:space="preserve"><value>Pain when walking or internally rotating hip</value></data>
+  <data name="UI_128" xml:space="preserve"><value>Sports injuries &amp; spine rehabilitation</value></data>
+  <data name="UI_129" xml:space="preserve"><value>Patient Response &amp; Exercise Tolerance</value></data>
+  <data name="UI_130" xml:space="preserve"><value>Elbow (Tennis / Golfer's Elbow)</value></data>
+  <data name="UI_131" xml:space="preserve"><value>Improved range of motion without numbness</value></data>
+  <data name="UI_132" xml:space="preserve"><value>Hip muscles, piriformis, and capsule</value></data>
+  <data name="UI_133" xml:space="preserve"><value>Therapist notes on case progression</value></data>
+  <data name="UI_134" xml:space="preserve"><value>Receptionist — booking &amp; patient intake</value></data>
+  <data name="UI_135" xml:space="preserve"><value>Are you sure you want to archive patient file</value></data>
+  <data name="UI_136" xml:space="preserve"><value>Patient has MRI scans</value></data>
+  <data name="UI_137" xml:space="preserve"><value>Custom WhatsApp Gateway</value></data>
+  <data name="UI_138" xml:space="preserve"><value>Finger numbness and weak grip strength</value></data>
+  <data name="UI_139" xml:space="preserve"><value>No injury intake forms recorded</value></data>
+  <data name="UI_140" xml:space="preserve"><value>No clinical consultations recorded</value></data>
+  <data name="UI_141" xml:space="preserve"><value>Pelvis &amp; Hip Joint</value></data>
+  <data name="UI_142" xml:space="preserve"><value>Supports local and international numbers</value></data>
+  <data name="UI_143" xml:space="preserve"><value>Pain raising arm, night pain</value></data>
+  <data name="UI_144" xml:space="preserve"><value>Pain with first steps in the morning</value></data>
+  <data name="UI_145" xml:space="preserve"><value>Modalities &amp; Care Guidelines</value></data>
+  <data name="UI_146" xml:space="preserve"><value>Home Care &amp; Exercises</value></data>
+  <data name="UI_147" xml:space="preserve"><value>Sacral region and pelvic sides</value></data>
+  <data name="UI_148" xml:space="preserve"><value>Muscle stiffness and limited thoracic extension</value></data>
+  <data name="UI_149" xml:space="preserve"><value>Fetching pairing QR code from server</value></data>
+  <data name="UI_150" xml:space="preserve"><value>1 session/week (Follow-up)</value></data>
+  <data name="UI_151" xml:space="preserve"><value>No treatment plan recorded yet</value></data>
+  <data name="UI_152" xml:space="preserve"><value>No patient files registered yet</value></data>
+  <data name="UI_153" xml:space="preserve"><value>System Admin — Full permissions</value></data>
+  <data name="UI_154" xml:space="preserve"><value>Authenticator Secret Key (TOTP):</value></data>
+  <data name="UI_155" xml:space="preserve"><value>Are you sure you want to remove therapist</value></data>
+  <data name="UI_156" xml:space="preserve"><value>Describe patient's chief complaint and current pain</value></data>
+  <data name="UI_157" xml:space="preserve"><value>Lower Back &amp; Lumbar Spine</value></data>
+  <data name="UI_158" xml:space="preserve"><value>Upper Back &amp; Thoracic Spine</value></data>
+  <data name="UI_159" xml:space="preserve"><value>Select modalities to add to the plan</value></data>
+  <data name="UI_160" xml:space="preserve"><value>Wrist &amp; Hand (Carpal Tunnel)</value></data>
+  <data name="UI_161" xml:space="preserve"><value>Rotator cuff &amp; biceps tendon</value></data>
+  <data name="UI_162" xml:space="preserve"><value>Carpal tunnel &amp; thumb tendons</value></data>
+  <data name="UI_163" xml:space="preserve"><value>Current password to disable</value></data>
+  <data name="UI_164" xml:space="preserve"><value>Pain intensity scale (1 to 10)</value></data>
+  <data name="UI_165" xml:space="preserve"><value>characters minimum when changing</value></data>
+  <data name="UI_166" xml:space="preserve"><value>Severe pain limiting daily activity</value></data>
+  <data name="UI_167" xml:space="preserve"><value>Techniques &amp; Modalities Applied</value></data>
+  <data name="UI_168" xml:space="preserve"><value>Name, phone number, and relation</value></data>
+  <data name="UI_169" xml:space="preserve"><value>Home Program &amp; Recommendations</value></data>
+  <data name="UI_170" xml:space="preserve"><value>Prescribed Home Exercises</value></data>
+  <data name="UI_171" xml:space="preserve"><value>Right Knee</value></data>
+  <data name="UI_172" xml:space="preserve"><value>Post-Session Pain Assessment</value></data>
+  <data name="UI_173" xml:space="preserve"><value>No patient records match your search</value></data>
+  <data name="UI_174" xml:space="preserve"><value>No home exercises added yet</value></data>
+  <data name="UI_175" xml:space="preserve"><value>Medication &amp; Thermal Care</value></data>
+  <data name="UI_176" xml:space="preserve"><value>Save Consultation &amp; Diagnosis</value></data>
+  <data name="UI_177" xml:space="preserve"><value>Link to Clinical Therapist Profile</value></data>
+  <data name="UI_178" xml:space="preserve"><value>Left Knee</value></data>
+  <data name="UI_179" xml:space="preserve"><value>Two-factor authentication is enabled.</value></data>
+  <data name="UI_180" xml:space="preserve"><value>Therapeutic Modalities &amp; Devices</value></data>
+  <data name="UI_181" xml:space="preserve"><value>Arm numbness, morning stiffness</value></data>
+  <data name="UI_182" xml:space="preserve"><value>Medication &amp; Pack Instructions</value></data>
+  <data name="UI_183" xml:space="preserve"><value>Patient or guardian signature</value></data>
+  <data name="UI_184" xml:space="preserve"><value>Weakness when carrying objects</value></data>
+  <data name="UI_185" xml:space="preserve"><value>New Password (Optional)</value></data>
+  <data name="UI_186" xml:space="preserve"><value>Instance ID not configured yet</value></data>
+  <data name="UI_187" xml:space="preserve"><value>Additional notes about the patient</value></data>
+  <data name="UI_188" xml:space="preserve"><value>Shockwave Therapy</value></data>
+  <data name="UI_189" xml:space="preserve"><value>Physiotherapy &amp; Rehab Specialist</value></data>
+  <data name="UI_190" xml:space="preserve"><value>Diaphragmatic breathing for core support</value></data>
+  <data name="UI_191" xml:space="preserve"><value>Strength &amp; Balance Exercises</value></data>
+  <data name="UI_192" xml:space="preserve"><value>Glute bridge exercise twice daily</value></data>
+  <data name="UI_193" xml:space="preserve"><value>TENS Electrotherapy</value></data>
+  <data name="UI_194" xml:space="preserve"><value>Initial Consultation &amp; Evaluation</value></data>
+  <data name="UI_195" xml:space="preserve"><value>Difficulty standing or walking</value></data>
+  <data name="UI_196" xml:space="preserve"><value>No matching patient found</value></data>
+  <data name="UI_197" xml:space="preserve"><value>Administrative or clinical notes</value></data>
+  <data name="UI_198" xml:space="preserve"><value>Therapist Sign-Off</value></data>
+  <data name="UI_199" xml:space="preserve"><value>Confirmed Clinical Diagnosis</value></data>
+  <data name="UI_200" xml:space="preserve"><value>Preliminary Injury Classification</value></data>
+  <data name="UI_201" xml:space="preserve"><value>Neck &amp; Cervical Spine</value></data>
+  <data name="UI_202" xml:space="preserve"><value>Clinical Session Documentation Report</value></data>
+  <data name="UI_203" xml:space="preserve"><value>Stretching exercise 3 sets</value></data>
+  <data name="UI_204" xml:space="preserve"><value>No patients registered yet</value></data>
+  <data name="UI_205" xml:space="preserve"><value>Appointments for This Plan</value></data>
+  <data name="UI_206" xml:space="preserve"><value>Senior Sports Rehab Specialist</value></data>
+  <data name="UI_207" xml:space="preserve"><value>Cloud Gateway Settings</value></data>
+  <data name="UI_208" xml:space="preserve"><value>Clinic Name in Messages</value></data>
+  <data name="UI_209" xml:space="preserve"><value>Clinical Examination &amp; Diagnosis</value></data>
+  <data name="UI_210" xml:space="preserve"><value>Manual Therapy &amp; Mobilization</value></data>
+  <data name="UI_211" xml:space="preserve"><value>Office worker, athlete, teacher</value></data>
+  <data name="UI_212" xml:space="preserve"><value>Active Automation Rules</value></data>
+  <data name="UI_213" xml:space="preserve"><value>No body zone selected yet</value></data>
+  <data name="UI_214" xml:space="preserve"><value>Reported Pain Level</value></data>
+  <data name="UI_215" xml:space="preserve"><value>Rehab Program Title</value></data>
+  <data name="UI_216" xml:space="preserve"><value>Post-Session Pain Scale</value></data>
+  <data name="UI_217" xml:space="preserve"><value>and all linked records?</value></data>
+  <data name="UI_218" xml:space="preserve"><value>Supports direct integration via</value></data>
+  <data name="UI_219" xml:space="preserve"><value>Direct server-side delivery</value></data>
+  <data name="UI_220" xml:space="preserve"><value>Obtain your account ID</value></data>
+  <data name="UI_221" xml:space="preserve"><value>Spine &amp; Neck</value></data>
+  <data name="UI_222" xml:space="preserve"><value>Back to Dashboard</value></data>
+  <data name="UI_223" xml:space="preserve"><value>Sacroiliac Joint</value></data>
+  <data name="UI_224" xml:space="preserve"><value>Occupation &amp; Daily Activity</value></data>
+  <data name="UI_225" xml:space="preserve"><value>API keys required</value></data>
+  <data name="UI_226" xml:space="preserve"><value>Edit Therapist Profile</value></data>
+  <data name="UI_227" xml:space="preserve"><value>Edit Staff Account</value></data>
+  <data name="UI_228" xml:space="preserve"><value>No instructions recorded</value></data>
+  <data name="UI_229" xml:space="preserve"><value>Schedule Color Tag</value></data>
+  <data name="UI_230" xml:space="preserve"><value>High-Intensity Laser</value></data>
+  <data name="UI_231" xml:space="preserve"><value>Clinical Intake Form</value></data>
+  <data name="UI_232" xml:space="preserve"><value>Treatment Plan Goals</value></data>
+  <data name="UI_233" xml:space="preserve"><value>Complete &amp; Sign Session</value></data>
+  <data name="UI_234" xml:space="preserve"><value>Full legal name</value></data>
+  <data name="UI_235" xml:space="preserve"><value>Save &amp; Apply Settings</value></data>
+  <data name="UI_236" xml:space="preserve"><value>Post-Session Pain Intensity</value></data>
+  <data name="UI_237" xml:space="preserve"><value>Hot &amp; Cold Packs</value></data>
+  <data name="UI_238" xml:space="preserve"><value>No additional symptoms</value></data>
+  <data name="UI_239" xml:space="preserve"><value>Pain Scale &amp; Symptoms</value></data>
+  <data name="UI_240" xml:space="preserve"><value>Send Test Message</value></data>
+  <data name="UI_241" xml:space="preserve"><value>Activate Treatment Plan</value></data>
+  <data name="UI_242" xml:space="preserve"><value>Clinical Consultations</value></data>
+  <data name="UI_243" xml:space="preserve"><value>Recommendations &amp; Notes</value></data>
+  <data name="UI_244" xml:space="preserve"><value>Limb tingling &amp; numbness</value></data>
+  <data name="UI_245" xml:space="preserve"><value>Post-Session Documentation</value></data>
+  <data name="UI_246" xml:space="preserve"><value>Consultation &amp; Evaluation</value></data>
+  <data name="UI_247" xml:space="preserve"><value>1 session/week</value></data>
+  <data name="UI_248" xml:space="preserve"><value>Book Appointment for This Day</value></data>
+  <data name="UI_249" xml:space="preserve"><value>Save Therapist</value></data>
+  <data name="UI_250" xml:space="preserve"><value>Cloud Integration Steps</value></data>
+  <data name="UI_251" xml:space="preserve"><value>Verified Sender Number</value></data>
+  <data name="UI_252" xml:space="preserve"><value>Phone Number (WhatsApp)</value></data>
+  <data name="UI_253" xml:space="preserve"><value>recovery codes left</value></data>
+  <data name="UI_254" xml:space="preserve"><value>Planned Sessions</value></data>
+  <data name="UI_255" xml:space="preserve"><value>Not linked to a therapist profile</value></data>
+  <data name="UI_256" xml:space="preserve"><value>Initial Password</value></data>
+  <data name="UI_257" xml:space="preserve"><value>Send WhatsApp Reminder</value></data>
+  <data name="UI_258" xml:space="preserve"><value>Back to Medical File</value></data>
+  <data name="UI_259" xml:space="preserve"><value>Clinical Notes</value></data>
+  <data name="UI_260" xml:space="preserve"><value>Full Medical File</value></data>
+  <data name="UI_261" xml:space="preserve"><value>Click to document session</value></data>
+  <data name="UI_262" xml:space="preserve"><value>Record Completed Session</value></data>
+  <data name="UI_263" xml:space="preserve"><value>Record Clinical Exam</value></data>
+  <data name="UI_264" xml:space="preserve"><value>New Intake Assessment</value></data>
+  <data name="UI_265" xml:space="preserve"><value>Session Documentation Report</value></data>
+  <data name="UI_266" xml:space="preserve"><value>Local swelling &amp; warmth</value></data>
+  <data name="UI_267" xml:space="preserve"><value>Morning joint stiffness</value></data>
+  <data name="UI_268" xml:space="preserve"><value>Book Next Session</value></data>
+  <data name="UI_269" xml:space="preserve"><value>Dr. Abdullah Al-Salem</value></data>
+  <data name="UI_270" xml:space="preserve"><value>Clinic Sender Number</value></data>
+  <data name="UI_271" xml:space="preserve"><value>Session Completion Tracker</value></data>
+  <data name="UI_272" xml:space="preserve"><value>Notes about the patient</value></data>
+  <data name="UI_273" xml:space="preserve"><value>Engineer, teacher, athlete</value></data>
+  <data name="UI_274" xml:space="preserve"><value>Ahmad Khalil Al-Majali</value></data>
+  <data name="UI_275" xml:space="preserve"><value>Add New Therapist</value></data>
+  <data name="UI_276" xml:space="preserve"><value>Selected Modalities</value></data>
+  <data name="UI_277" xml:space="preserve"><value>Home Exercises</value></data>
+  <data name="UI_278" xml:space="preserve"><value>Back to Therapists</value></data>
+  <data name="UI_279" xml:space="preserve"><value>Core Plan Details</value></data>
+  <data name="UI_280" xml:space="preserve"><value>Modalities Used</value></data>
+  <data name="UI_281" xml:space="preserve"><value>Awaiting QR scan</value></data>
+  <data name="UI_282" xml:space="preserve"><value>Confirm patient arrival</value></data>
+  <data name="UI_283" xml:space="preserve"><value>Pain Onset Date</value></data>
+  <data name="UI_284" xml:space="preserve"><value>Request Failed</value></data>
+  <data name="UI_285" xml:space="preserve"><value>View session details</value></data>
+  <data name="UI_286" xml:space="preserve"><value>Pelvis &amp; Hip Joint</value></data>
+  <data name="UI_287" xml:space="preserve"><value>Existing Patient File</value></data>
+  <data name="UI_288" xml:space="preserve"><value>Create Treatment Plan</value></data>
+  <data name="UI_289" xml:space="preserve"><value>Associated Symptoms</value></data>
+  <data name="UI_290" xml:space="preserve"><value>Treatment Plan</value></data>
+  <data name="UI_291" xml:space="preserve"><value>Weekly Frequency</value></data>
+  <data name="UI_292" xml:space="preserve"><value>Consultation Details</value></data>
+  <data name="UI_293" xml:space="preserve"><value>Pain Location Map</value></data>
+  <data name="UI_294" xml:space="preserve"><value>Show patient list</value></data>
+  <data name="UI_295" xml:space="preserve"><value>Access Denied</value></data>
+  <data name="UI_296" xml:space="preserve"><value>Open Full File</value></data>
+  <data name="UI_297" xml:space="preserve"><value>In Waiting Room</value></data>
+  <data name="UI_298" xml:space="preserve"><value>No description recorded</value></data>
+  <data name="UI_299" xml:space="preserve"><value>Burning electric tingling</value></data>
+  <data name="UI_300" xml:space="preserve"><value>Enter verification code</value></data>
+  <data name="UI_301" xml:space="preserve"><value>Mild, manageable pain</value></data>
+  <data name="UI_302" xml:space="preserve"><value>Add New Staff Member</value></data>
+  <data name="UI_303" xml:space="preserve"><value>Select patient file</value></data>
+  <data name="UI_304" xml:space="preserve"><value>Supervising Therapist</value></data>
+  <data name="UI_305" xml:space="preserve"><value>Lower Limbs</value></data>
+  <data name="UI_306" xml:space="preserve"><value>Upper Limbs</value></data>
+  <data name="UI_307" xml:space="preserve"><value>Role &amp; Link</value></data>
+  <data name="UI_308" xml:space="preserve"><value>Chief Complaint</value></data>
+  <data name="UI_309" xml:space="preserve"><value>Cervical Spine</value></data>
+  <data name="UI_310" xml:space="preserve"><value>Lumbar Spine</value></data>
+  <data name="UI_311" xml:space="preserve"><value>Consultation Date</value></data>
+  <data name="UI_312" xml:space="preserve"><value>Radiology Reports:</value></data>
+  <data name="UI_313" xml:space="preserve"><value>Injury Assessments</value></data>
+  <data name="UI_314" xml:space="preserve"><value>Ready for QR scan</value></data>
+  <data name="UI_315" xml:space="preserve"><value>2 sessions/week</value></data>
+  <data name="UI_316" xml:space="preserve"><value>Dr. Ahmad Al-Mahmoud</value></data>
+  <data name="UI_317" xml:space="preserve"><value>Link to Therapist Profile</value></data>
+  <data name="UI_318" xml:space="preserve"><value>Open Medical File</value></data>
+  <data name="UI_319" xml:space="preserve"><value>Pain Intensity Scale</value></data>
+  <data name="UI_320" xml:space="preserve"><value>characters minimum</value></data>
+  <data name="UI_321" xml:space="preserve"><value>Create an account on</value></data>
+  <data name="UI_322" xml:space="preserve"><value>Patient Response</value></data>
+  <data name="UI_323" xml:space="preserve"><value>Main Navigation</value></data>
+  <data name="UI_324" xml:space="preserve"><value>Next Session</value></data>
+  <data name="UI_325" xml:space="preserve"><value>Elbow &amp; Forearm</value></data>
+  <data name="UI_326" xml:space="preserve"><value>Cloud Provider</value></data>
+  <data name="UI_327" xml:space="preserve"><value>SI Joint</value></data>
+  <data name="UI_328" xml:space="preserve"><value>Register First Patient</value></data>
+  <data name="UI_329" xml:space="preserve"><value>Edit Details</value></data>
+  <data name="UI_330" xml:space="preserve"><value>Deactivate Therapist</value></data>
+  <data name="UI_331" xml:space="preserve"><value>Activate Therapist</value></data>
+  <data name="UI_332" xml:space="preserve"><value>sessions/week</value></data>
+  <data name="UI_333" xml:space="preserve"><value>Book Next Session</value></data>
+  <data name="UI_334" xml:space="preserve"><value>Archive Patient File</value></data>
+  <data name="UI_335" xml:space="preserve"><value>WhatsApp Pairing QR</value></data>
+  <data name="UI_336" xml:space="preserve"><value>Upcoming Session</value></data>
+  <data name="UI_337" xml:space="preserve"><value>or X-ray scans</value></data>
+  <data name="UI_338" xml:space="preserve"><value>Cancellation Notice</value></data>
+  <data name="UI_339" xml:space="preserve"><value>Re-sign</value></data>
+  <data name="UI_340" xml:space="preserve"><value>Close menu</value></data>
+  <data name="UI_341" xml:space="preserve"><value>Cancel &amp; Back</value></data>
+  <data name="UI_342" xml:space="preserve"><value>Specialization</value></data>
+  <data name="UI_343" xml:space="preserve"><value>Staff Role</value></data>
+  <data name="UI_344" xml:space="preserve"><value>Left Knee</value></data>
+  <data name="UI_345" xml:space="preserve"><value>Right Knee</value></data>
+  <data name="UI_346" xml:space="preserve"><value>Back to Staff</value></data>
+  <data name="UI_347" xml:space="preserve"><value>Ankle &amp; Foot</value></data>
+  <data name="UI_348" xml:space="preserve"><value>Awaiting pairing</value></data>
+  <data name="UI_349" xml:space="preserve"><value>Account Details</value></data>
+  <data name="UI_350" xml:space="preserve"><value>Patient Details</value></data>
+  <data name="UI_351" xml:space="preserve"><value>Confirm Email:</value></data>
+  <data name="UI_352" xml:space="preserve"><value>Issue Date</value></data>
+  <data name="UI_353" xml:space="preserve"><value>Registered</value></data>
+  <data name="UI_354" xml:space="preserve"><value>Session Details</value></data>
+  <data name="UI_355" xml:space="preserve"><value>Save Changes</value></data>
+  <data name="UI_356" xml:space="preserve"><value>Print Report</value></data>
+  <data name="UI_357" xml:space="preserve"><value>No assessment</value></data>
+  <data name="UI_358" xml:space="preserve"><value>Scan QR Code</value></data>
+  <data name="UI_359" xml:space="preserve"><value>Documented &amp; Completed</value></data>
+  <data name="UI_360" xml:space="preserve"><value>Shockwave</value></data>
+  <data name="UI_361" xml:space="preserve"><value>Configured</value></data>
+  <data name="UI_362" xml:space="preserve"><value>and all records?</value></data>
+  <data name="UI_363" xml:space="preserve"><value>Treatment Goals</value></data>
+  <data name="UI_364" xml:space="preserve"><value>Test Send</value></data>
+  <data name="UI_365" xml:space="preserve"><value>Cancel Appointment</value></data>
+  <data name="UI_366" xml:space="preserve"><value>Create Account</value></data>
+  <data name="UI_367" xml:space="preserve"><value>Back to Plans</value></data>
+  <data name="UI_368" xml:space="preserve"><value>Left Shoulder</value></data>
+  <data name="UI_369" xml:space="preserve"><value>Right Shoulder</value></data>
+  <data name="UI_370" xml:space="preserve"><value>Range of Motion</value></data>
+  <data name="UI_371" xml:space="preserve"><value>Next Day</value></data>
+  <data name="UI_372" xml:space="preserve"><value>Previous Day</value></data>
+  <data name="UI_373" xml:space="preserve"><value>Click to document</value></data>
+  <data name="UI_374" xml:space="preserve"><value>Onset Date:</value></data>
+  <data name="UI_375" xml:space="preserve"><value>Completed Plan</value></data>
+  <data name="UI_376" xml:space="preserve"><value>Confirm Arrival</value></data>
+  <data name="UI_377" xml:space="preserve"><value>Schedule Date</value></data>
+  <data name="UI_378" xml:space="preserve"><value>Switch Account</value></data>
+  <data name="UI_379" xml:space="preserve"><value>Refresh Status</value></data>
+  <data name="UI_380" xml:space="preserve"><value>Appointment Reminder</value></data>
+  <data name="UI_381" xml:space="preserve"><value>WhatsApp Reminder</value></data>
+  <data name="UI_382" xml:space="preserve"><value>Edit Account</value></data>
+  <data name="UI_383" xml:space="preserve"><value>Edit Appointment</value></data>
+  <data name="UI_384" xml:space="preserve"><value>Plan Details</value></data>
+  <data name="UI_385" xml:space="preserve"><value>Session Report</value></data>
+  <data name="UI_386" xml:space="preserve"><value>Document Session</value></data>
+  <data name="UI_387" xml:space="preserve"><value>Patient Signature</value></data>
+  <data name="UI_388" xml:space="preserve"><value>Loading</value></data>
+  <data name="UI_389" xml:space="preserve"><value>Exporting</value></data>
+  <data name="UI_390" xml:space="preserve"><value>Initializing</value></data>
+  <data name="UI_391" xml:space="preserve"><value>Connection Status</value></data>
+  <data name="UI_392" xml:space="preserve"><value>Remove Therapist</value></data>
+  <data name="UI_393" xml:space="preserve"><value>Save Data</value></data>
+  <data name="UI_394" xml:space="preserve"><value>Gateway URL</value></data>
+  <data name="UI_395" xml:space="preserve"><value>Recipient Number</value></data>
+  <data name="UI_396" xml:space="preserve"><value>Appointments History</value></data>
+  <data name="UI_397" xml:space="preserve"><value>Clinical Exam</value></data>
+  <data name="UI_398" xml:space="preserve"><value>Instance ID</value></data>
+  <data name="UI_399" xml:space="preserve"><value>General Notes</value></data>
+  <data name="UI_400" xml:space="preserve"><value>Therapist Profile</value></data>
+  <data name="UI_401" xml:space="preserve"><value>and neck stiffness</value></data>
+  <data name="UI_402" xml:space="preserve"><value>End Time</value></data>
+  <data name="UI_403" xml:space="preserve"><value>and API token</value></data>
+  <data name="UI_404" xml:space="preserve"><value>Clear Search</value></data>
+  <data name="UI_405" xml:space="preserve"><value>Wrist &amp; Hand</value></data>
+  <data name="UI_406" xml:space="preserve"><value>Sound Muted</value></data>
+  <data name="UI_407" xml:space="preserve"><value>Booking Confirmation</value></data>
+  <data name="UI_408" xml:space="preserve"><value>Start Date</value></data>
+  <data name="UI_409" xml:space="preserve"><value>Refresh QR</value></data>
+  <data name="UI_410" xml:space="preserve"><value>Injury Intake</value></data>
+  <data name="UI_411" xml:space="preserve"><value>Swelling &amp; warmth</value></data>
+  <data name="UI_412" xml:space="preserve"><value>Saved Signature</value></data>
+  <data name="UI_413" xml:space="preserve"><value>Signing in</value></data>
+  <data name="UI_414" xml:space="preserve"><value>Book session with</value></data>
+  <data name="UI_415" xml:space="preserve"><value>Emergency Phone</value></data>
+  <data name="UI_416" xml:space="preserve"><value>6-digit code</value></data>
+  <data name="UI_417" xml:space="preserve"><value>Injury Cause</value></data>
+  <data name="UI_418" xml:space="preserve"><value>Open menu</value></data>
+  <data name="UI_419" xml:space="preserve"><value>In Progress</value></data>
+  <data name="UI_420" xml:space="preserve"><value>Clear Signature</value></data>
+  <data name="UI_421" xml:space="preserve"><value>API Token</value></data>
+  <data name="UI_422" xml:space="preserve"><value>Completed &amp; Signed</value></data>
+  <data name="UI_423" xml:space="preserve"><value>Patient Identity</value></data>
+  <data name="UI_424" xml:space="preserve"><value>Electric tingling</value></data>
+  <data name="UI_425" xml:space="preserve"><value>Starting soon</value></data>
+  <data name="UI_426" xml:space="preserve"><value>Daily Intensive</value></data>
+  <data name="UI_427" xml:space="preserve"><value>Lower Back</value></data>
+  <data name="UI_428" xml:space="preserve"><value>Upper Back</value></data>
+  <data name="UI_429" xml:space="preserve"><value>Patient Name</value></data>
+  <data name="UI_430" xml:space="preserve"><value>Active Plan</value></data>
+  <data name="UI_431" xml:space="preserve"><value>Numbness &amp; tingling</value></data>
+  <data name="UI_432" xml:space="preserve"><value>Morning stiffness</value></data>
+  <data name="UI_433" xml:space="preserve"><value>Delete Account</value></data>
+  <data name="UI_434" xml:space="preserve"><value>Archive Appointment</value></data>
+  <data name="UI_435" xml:space="preserve"><value>Treatment Plan</value></data>
+  <data name="UI_436" xml:space="preserve"><value>Phone Number</value></data>
+  <data name="UI_437" xml:space="preserve"><value>National ID</value></data>
+  <data name="UI_438" xml:space="preserve"><value>Limited mobility</value></data>
+  <data name="UI_439" xml:space="preserve"><value>Not available</value></data>
+  <data name="UI_440" xml:space="preserve"><value>Connected &amp; Ready</value></data>
+  <data name="UI_441" xml:space="preserve"><value>Patient File</value></data>
+  <data name="UI_442" xml:space="preserve"><value>Message Text</value></data>
+  <data name="UI_443" xml:space="preserve"><value>Patient Mode</value></data>
+  <data name="UI_444" xml:space="preserve"><value>and sciatica</value></data>
+  <data name="UI_445" xml:space="preserve"><value>Moderate Pain</value></data>
+  <data name="UI_446" xml:space="preserve"><value>Therapist:</value></data>
+  <data name="UI_447" xml:space="preserve"><value>TENS Therapy</value></data>
+  <data name="UI_448" xml:space="preserve"><value>Archive File</value></data>
+  <data name="UI_449" xml:space="preserve"><value>Save File</value></data>
+  <data name="UI_450" xml:space="preserve"><value>Very Mild</value></data>
+  <data name="UI_451" xml:space="preserve"><value>File No.</value></data>
+  <data name="UI_452" xml:space="preserve"><value>Spinal Traction</value></data>
+  <data name="UI_453" xml:space="preserve"><value>Very Severe</value></data>
+  <data name="UI_454" xml:space="preserve"><value>Pain Character</value></data>
+  <data name="UI_455" xml:space="preserve"><value>Welcome</value></data>
+  <data name="UI_456" xml:space="preserve"><value>Existing Patient</value></data>
+  <data name="UI_457" xml:space="preserve"><value>Start Time</value></data>
+  <data name="UI_458" xml:space="preserve"><value>Mild Pain</value></data>
+  <data name="UI_459" xml:space="preserve"><value>Severe Pain</value></data>
+  <data name="UI_460" xml:space="preserve"><value>Dry Needling</value></data>
+  <data name="UI_461" xml:space="preserve"><value>Therapist</value></data>
+  <data name="UI_462" xml:space="preserve"><value>Exams</value></data>
+  <data name="UI_463" xml:space="preserve"><value>ID:</value></data>
+  <data name="UI_464" xml:space="preserve"><value>Appointments</value></data>
+  <data name="UI_465" xml:space="preserve"><value>Scan code</value></data>
+  <data name="UI_466" xml:space="preserve"><value>Book Appointment</value></data>
+  <data name="UI_467" xml:space="preserve"><value>active plan(s)</value></data>
+  <data name="UI_468" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="UI_469" xml:space="preserve"><value>Not specified</value></data>
+  <data name="UI_470" xml:space="preserve"><value>Registered</value></data>
+  <data name="UI_471" xml:space="preserve"><value>and symptoms</value></data>
+  <data name="UI_472" xml:space="preserve"><value>Sign here</value></data>
+  <data name="UI_473" xml:space="preserve"><value>Consultation</value></data>
+  <data name="UI_474" xml:space="preserve"><value>Sender:</value></data>
+  <data name="UI_475" xml:space="preserve"><value>Patient:</value></data>
+  <data name="UI_476" xml:space="preserve"><value>Document</value></data>
+  <data name="UI_477" xml:space="preserve"><value>An Error Occurred</value></data>
+  <data name="UI_478" xml:space="preserve"><value>Notes</value></data>
+  <data name="UI_479" xml:space="preserve"><value>Completed</value></data>
+  <data name="UI_480" xml:space="preserve"><value>Session</value></data>
+  <data name="UI_481" xml:space="preserve"><value>Neck</value></data>
+  <data name="UI_482" xml:space="preserve"><value>Cause:</value></data>
+  <data name="UI_483" xml:space="preserve"><value>Provider</value></data>
+  <data name="UI_484" xml:space="preserve"><value>Staff Member</value></data>
+  <data name="UI_485" xml:space="preserve"><value>Details</value></data>
+  <data name="UI_486" xml:space="preserve"><value>Auto</value></data>
+  <data name="UI_487" xml:space="preserve"><value>remaining</value></data>
+  <data name="UI_488" xml:space="preserve"><value>Available</value></data>
+  <data name="UI_489" xml:space="preserve"><value>Completed</value></data>
+  <data name="UI_490" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="UI_491" xml:space="preserve"><value>Plans</value></data>
+  <data name="UI_492" xml:space="preserve"><value>Verify</value></data>
+  <data name="UI_493" xml:space="preserve"><value>Refresh</value></data>
+  <data name="UI_494" xml:space="preserve"><value>Download</value></data>
+  <data name="UI_495" xml:space="preserve"><value>Disable</value></data>
+  <data name="UI_496" xml:space="preserve"><value>Enable</value></data>
+  <data name="UI_497" xml:space="preserve"><value>sec</value></data>
+  <data name="UI_498" xml:space="preserve"><value>min</value></data>
+  <data name="UI_499" xml:space="preserve"><value>Normal</value></data>
+  <data name="UI_500" xml:space="preserve"><value>Moderate</value></data>
+  <data name="UI_501" xml:space="preserve"><value>Stopped</value></data>
+  <data name="UI_502" xml:space="preserve"><value>Booked</value></data>
+  <data name="UI_503" xml:space="preserve"><value>Engineer</value></data>
+  <data name="UI_504" xml:space="preserve"><value>Now</value></data>
+  <data name="UI_505" xml:space="preserve"><value>Account</value></data>
+  <data name="UI_506" xml:space="preserve"><value>Mild</value></data>
+  <data name="UI_507" xml:space="preserve"><value>Severe</value></data>
+  <data name="UI_508" xml:space="preserve"><value>Available</value></data>
+  <data name="UI_509" xml:space="preserve"><value>Connected</value></data>
+  <data name="UI_510" xml:space="preserve"><value>Starts</value></data>
+  <data name="UI_511" xml:space="preserve"><value>Manual</value></data>
+  <data name="UI_512" xml:space="preserve"><value>Severe</value></data>
+  <data name="UI_513" xml:space="preserve"><value>Open</value></data>
+  <data name="UI_514" xml:space="preserve"><value>or</value></data>
+  <data name="UI_515" xml:space="preserve"><value>Dr.</value></data>
+  <data name="UI_516" xml:space="preserve"><value>with</value></data>
+  <data name="UI_517" xml:space="preserve"><value>of</value></data>
+  <data name="UI_518" xml:space="preserve"><value>Enable MFA</value></data>
+</root>

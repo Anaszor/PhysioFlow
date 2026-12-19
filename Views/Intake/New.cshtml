@@ -1,64 +1,58 @@
-@model PhysioClinic.Models.ViewModels.NewIntakeViewModel
+@model CreateIntakeRequest
 @{
-    ViewData["Title"] = "استبيان تقييم الإصابة وتسجيل المريض";
+    ViewData["Title"] = L["Intake_Title"].Value;
 }
 
 <div class="row justify-content-center">
     <div class="col-xl-11">
-        <!-- Page Title & Header -->
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <!-- Page Header -->
+        <div class="page-header">
             <div>
-                <h3 class="fw-bold mb-1 text-dark">استبيان تقييم الإصابة والحالة السريرية 📋</h3>
-                <p class="text-muted mb-0">تعبئة نموذج الحالة، تحديد موضع الألم تشريحياً، ومقياس الشدة قبل بدء الاستشارة.</p>
+                <h1 class="page-title">@L["Intake_Title"]</h1>
+                <p class="page-subtitle">@L["Intake_Subtitle"]</p>
             </div>
-            <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-2 rounded-pill" style="background-color: var(--primary-light); color: var(--primary-darker);">
-                    <i class="bi bi-shield-check me-1"></i> نموذج معتمد لتقييم العلاج الطبيعي
-                </span>
-            </div>
+            <span class="clinical-token clinical-token-ar">@L["UI_231"]</span>
         </div>
 
-        <!-- Wizard Steps Indicator -->
+        <!-- Wizard Progress Steps (RTL: 1 → 2 → 3 right to left) -->
         <div class="card-modern p-3 mb-4">
             <div class="wizard-steps-bar">
                 <div class="wizard-step-item active" id="stepIndicator1">
                     <div class="step-circle">1</div>
-                    <span class="step-label">بيانات المريض</span>
+                    <span class="step-label">@L["UI_350"]</span>
                 </div>
                 <div class="wizard-step-item" id="stepIndicator2">
                     <div class="step-circle">2</div>
-                    <span class="step-label">خريطة موضع الألم</span>
+                    <span class="step-label">@L["UI_293"]</span>
                 </div>
                 <div class="wizard-step-item" id="stepIndicator3">
                     <div class="step-circle">3</div>
-                    <span class="step-label">مقياس الشدة والأعراض</span>
+                    <span class="step-label">@L["UI_239"]</span>
                 </div>
             </div>
         </div>
 
         <form asp-action="New" method="post" id="intakeForm">
             @Html.AntiForgeryToken()
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm mb-4"></div>
+            <div asp-validation-summary="ModelOnly" class="clinic-alert clinic-alert-danger mb-4"></div>
 
-            <!-- STEP 1: Patient Information -->
+            <!-- STEP 1: Patient Identity -->
             <div class="card-modern mb-4">
                 <div class="card-modern-header">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="zone-avatar" style="background-color: var(--primary-light); color: var(--primary-dark);">
-                            <i class="bi bi-person-bounding-box"></i>
-                        </div>
+                        <span class="clinical-token">1</span>
                         <div>
-                            <h6 class="fw-bold mb-0 text-dark">الخطوة الأولى: تحديد هوية المراجع</h6>
-                            <small class="text-muted">تسجيل ملف جديد أو اختيار مريض مسجل مسبقاً</small>
+                            <h2 class="card-modern-title">@L["UI_423"]</h2>
+                            <span class="card-modern-subtitle">@L["UI_061"]</span>
                         </div>
                     </div>
 
-                    <div class="btn-group btn-group-sm p-1 bg-light rounded-pill border" role="group">
-                        <input type="radio" class="btn-check" name="clientMode" id="modeNew" autocomplete="off" checked onclick="toggleClientMode(true)">
-                        <label class="btn btn-sm rounded-pill px-3 fw-bold" for="modeNew">مريض جديد</label>
+                    <div class="d-flex gap-1 p-1 rounded-3" style="background-color: var(--bg-raised); border: 1px solid var(--border-hairline);" role="group" aria-label="@L["UI_443"]">
+                        <input type="radio" class="btn-check" name="clientMode" id="modeNew" autocomplete="off" checked onclick="toggleClientMode(true)" />
+                        <label class="row-action-btn" id="labelModeNew" for="modeNew" style="background-color: var(--bg-card); border-color: var(--border-hairline); color: var(--text-primary) !important;">@L["Topbar_NewPatient"]</label>
 
-                        <input type="radio" class="btn-check" name="clientMode" id="modeExisting" autocomplete="off" onclick="toggleClientMode(false)">
-                        <label class="btn btn-sm rounded-pill px-3 fw-bold" for="modeExisting">مريض مسجل مسبقاً</label>
+                        <input type="radio" class="btn-check" name="clientMode" id="modeExisting" autocomplete="off" onclick="toggleClientMode(false)" />
+                        <label class="row-action-btn" id="labelModeExisting" for="modeExisting" style="background-color: transparent; border-color: transparent;">@L["UI_456"]</label>
                     </div>
                 </div>
 
@@ -67,211 +61,230 @@
 
                     <!-- Existing Client Picker -->
                     <div id="existingClientSection" style="display: none;" class="mb-3">
-                        <label class="form-label-modern">اختر ملف المريض من قاعدة البيانات</label>
-                        <select asp-for="ExistingClientId" class="form-select form-select-modern form-select-lg">
-                            <option value="">-- ابحث بالاسم أو رقم الهاتف --</option>
-                            @if (ViewBag.ClientsList != null)
+                        <label class="form-label-modern" asp-for="ExistingClientId">@L["UI_287"]</label>
+                        <select asp-for="ExistingClientId" class="form-select-modern">
+                            <option value="">@L["UI_106"]</option>
+                            @foreach (var c in Model.ClientsList)
                             {
-                                foreach (var c in ViewBag.ClientsList)
-                                {
-                                    <option value="@c.Id">@c.FullName (@c.Phone)</option>
-                                }
+                                <option value="@c.Id">@c.FullName (@c.Phone)</option>
                             }
                         </select>
-                        <span asp-validation-for="ExistingClientId" class="text-danger small"></span>
+                        <span asp-validation-for="ExistingClientId" class="text-danger small d-block mt-1"></span>
                     </div>
 
                     <!-- New Client Form Fields -->
                     <div id="newClientSection">
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label asp-for="Client.FullName" class="form-label-modern">الاسم الكامل <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-person text-muted"></i></span>
-                                    <input asp-for="Client.FullName" class="form-control form-control-modern border-start-0" placeholder="مثال: أحمد خليل المجالي" />
-                                </div>
-                                <span asp-validation-for="Client.FullName" class="text-danger small"></span>
+                                <label asp-for="FullName" class="form-label-modern">@L["Patients_FullName"] <span class="text-danger">*</span></label>
+                                <input asp-for="FullName" class="form-control-modern" placeholder="@L["UI_274"]" />
+                                <span asp-validation-for="FullName" class="text-danger small d-block mt-1"></span>
                             </div>
 
                             <div class="col-md-6">
-                                <label asp-for="Client.Phone" class="form-label-modern">رقم الجوال <span class="text-danger">*</span></label>
-                                <div class="input-group" dir="ltr">
-                                    <input asp-for="Client.Phone" class="form-control form-control-modern text-end border-end-0" placeholder="07XXXXXXXX أو +962 7 8xxx xxxx" />
-                                    <span class="input-group-text bg-white border-start-0"><i class="bi bi-telephone text-muted"></i></span>
-                                </div>
-                                <span asp-validation-for="Client.Phone" class="text-danger small"></span>
+                                <label asp-for="Phone" class="form-label-modern">@L["Patients_Phone"] <span class="text-danger">*</span></label>
+                                <input asp-for="Phone" type="tel" class="form-control-modern ltr-input mono" placeholder="+962 7 8000 0000" />
+                                <span asp-validation-for="Phone" class="text-danger small d-block mt-1"></span>
                             </div>
 
                             <div class="col-md-4">
-                                <label asp-for="Client.Gender" class="form-label-modern">الجنس</label>
-                                <select asp-for="Client.Gender" class="form-select form-select-modern">
-                                    <option value="Male">ذكر</option>
-                                    <option value="Female">أنثى</option>
+                                <label asp-for="Gender" class="form-label-modern">@L["Patients_Gender"]</label>
+                                <select asp-for="Gender" class="form-select-modern">
+                                    <option value="Male">@L["Common_Male"]</option>
+                                    <option value="Female">@L["Common_Female"]</option>
                                 </select>
                             </div>
 
                             <div class="col-md-4">
-                                <label asp-for="Client.DateOfBirth" class="form-label-modern">تاريخ الميلاد</label>
-                                <input asp-for="Client.DateOfBirth" type="date" class="form-control form-control-modern" />
+                                <label asp-for="DateOfBirth" class="form-label-modern">@L["Patients_DateOfBirth"]</label>
+                                <input asp-for="DateOfBirth" type="date" class="form-control-modern mono" />
                             </div>
 
                             <div class="col-md-4">
-                                <label asp-for="Client.Occupation" class="form-label-modern">المهنة / طبيعة النشاط اليومي</label>
-                                <input asp-for="Client.Occupation" class="form-control form-control-modern" placeholder="مثال: عمل مكتبي، رياضي، معلم" />
+                                <label asp-for="Occupation" class="form-label-modern">@L["UI_224"]</label>
+                                <input asp-for="Occupation" class="form-control-modern" placeholder="@L["UI_211"]" />
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- STEP 2: Interactive Anatomical Body Map -->
+            <!-- STEP 2 (MOMENT 1): Interactive Anatomical Body Map -->
             <div class="card-modern mb-4">
                 <div class="card-modern-header">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="zone-avatar" style="background-color: #fee2e2; color: #dc2626;">
-                            <i class="bi bi-crosshair2"></i>
-                        </div>
+                        <span class="clinical-token">2</span>
                         <div>
-                            <h6 class="fw-bold mb-0 text-dark">الخطوة الثانية: خريطة موضع الألم والإصابة</h6>
-                            <small class="text-muted">انقر على المنطقة التشريحية المصابة في الجسم</small>
+                            <h2 class="card-modern-title">@L["UI_293"]</h2>
+                            <span class="card-modern-subtitle">@L["UI_010"]</span>
                         </div>
                     </div>
 
-                    <div id="selectedPartBadge" class="badge px-3 py-2 fs-6 rounded-pill" style="background-color: var(--primary-light); color: var(--primary-darker); border: 1px solid rgba(13, 148, 136, 0.2);">
-                        <i class="bi bi-hand-index-thumb me-1"></i> لم يتم تحديد منطقة بعد
-                    </div>
+                    <span id="selectedPartBadge" class="clinical-token clinical-token-ar">
+                        @L["UI_213"]
+                    </span>
                 </div>
 
                 <div class="card-modern-body">
-                    <input type="hidden" asp-for="Intake.BodyPart" id="bodyPartInput" />
-                    <span asp-validation-for="Intake.BodyPart" class="text-danger d-block mb-3 small"></span>
+                    <input type="hidden" asp-for="BodyPart" id="bodyPartInput" />
+                    <span asp-validation-for="BodyPart" class="text-danger d-block mb-3 small"></span>
 
-                    <!-- Anatomical Category Tabs -->
-                    <ul class="segmented-tabs mb-4" id="anatomicalTabs" role="tablist">
-                        <li class="nav-item">
-                            <button class="nav-link active" id="spine-tab" type="button" onclick="switchAnatomicalTab('spine-zones', this)">
-                                🦴 العمود الفقري والرقبة
-                            </button>
-                        </li>
-                        <li class="nav-item">
-                            <button class="nav-link" id="upper-tab" type="button" onclick="switchAnatomicalTab('upper-zones', this)">
-                                💪 الأطراف العلوية (الكتف واليد)
-                            </button>
-                        </li>
-                        <li class="nav-item">
-                            <button class="nav-link" id="lower-tab" type="button" onclick="switchAnatomicalTab('lower-zones', this)">
-                                🦵 الأطراف السفلية (الركبة والكاحل)
-                            </button>
-                        </li>
-                    </ul>
+                    <div class="anatomical-layout">
+                        <!-- Interactive Clinical Anatomical Figure -->
+                        <div class="body-figure-panel">
+                            <svg class="body-figure-svg" viewBox="0 0 180 340" role="img" aria-label="@L["UI_070"]">
+                                <!-- Calm clinical anatomical line silhouette -->
+                                <g class="body-outline">
+                                    <!-- Head & Neck -->
+                                    <circle cx="90" cy="28" r="18" />
+                                    <path d="M82 46 L82 60 L98 60 L98 46" />
+                                    <!-- Torso -->
+                                    <path d="M52 68 Q90 56 128 68 L120 154 Q90 164 60 154 Z" />
+                                    <!-- Arms -->
+                                    <path d="M52 68 L32 132 L22 184 L34 188 L46 138 L58 88" />
+                                    <path d="M128 68 L148 132 L158 184 L146 188 L134 138 L122 88" />
+                                    <!-- Pelvis & Legs -->
+                                    <path d="M60 154 L62 240 L60 318 L76 318 L82 242 L88 176 L92 176 L98 242 L104 318 L120 318 L118 240 L120 154" />
+                                    <!-- Spine centerline -->
+                                    <line x1="90" y1="54" x2="90" y2="156" stroke-dasharray="3 3" stroke="rgba(23,23,23,0.16)" stroke-width="1.5" />
+                                </g>
 
-                    <div class="tab-content">
-                        <!-- 1. Spine & Neck Zones -->
-                        <div class="tab-pane fade show active" id="spine-zones">
-                            <div class="anatomical-zone-grid">
-                                <div class="anatomical-card" onclick="selectZoneCard('الفقرات العنقية والرقبة (Cervical Spine)', 'انزلاق غضروفي عنقي أو شد عضلات الرقبة', 'تنميل بالذراع، تيبس صباحي', this)">
-                                    <div class="zone-avatar"><i class="bi bi-shield"></i></div>
-                                    <div>
-                                        <div class="zone-title">الرقبة (Cervical)</div>
-                                        <div class="zone-desc">C1 - C7 فقرات عنقية وتصلب رقبة</div>
-                                    </div>
-                                </div>
+                                <!-- Clickable Anatomical Hotspots synced with zone cards -->
+                                <circle class="body-hotspot" data-zone-key="cervical" cx="90" cy="54" r="7" onclick="pickHotspot('cervical', 'spine-zones', 'spine-tab')"><title>@L["UI_201"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="thoracic" cx="90" cy="86" r="7" onclick="pickHotspot('thoracic', 'spine-zones', 'spine-tab')"><title>@L["UI_158"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="lumbar" cx="90" cy="126" r="8" onclick="pickHotspot('lumbar', 'spine-zones', 'spine-tab')"><title>@L["UI_157"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="si-joint" cx="90" cy="156" r="7" onclick="pickHotspot('si-joint', 'spine-zones', 'spine-tab')"><title>@L["UI_223"]</title></circle>
 
-                                <div class="anatomical-card" onclick="selectZoneCard('أعلى الظهر والفقرات الصدرية (Thoracic)', 'تيبس عضلي وضعف التمدد الصدري', 'ألم بين لوحي الكتف، صعوبة نفس عميق', this)">
-                                    <div class="zone-avatar"><i class="bi bi-layers"></i></div>
-                                    <div>
-                                        <div class="zone-title">أعلى الظهر (Thoracic)</div>
-                                        <div class="zone-desc">بين لوحي الكتف والفقرات الصدرية</div>
-                                    </div>
-                                </div>
+                                <circle class="body-hotspot" data-zone-key="right-shoulder" cx="56" cy="76" r="7" onclick="pickHotspot('right-shoulder', 'upper-zones', 'upper-tab')"><title>@L["UI_369"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="left-shoulder" cx="124" cy="76" r="7" onclick="pickHotspot('left-shoulder', 'upper-zones', 'upper-tab')"><title>@L["UI_368"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="elbow" cx="38" cy="132" r="7" onclick="pickHotspot('elbow', 'upper-zones', 'upper-tab')"><title>@L["UI_325"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="wrist" cx="28" cy="184" r="7" onclick="pickHotspot('wrist', 'upper-zones', 'upper-tab')"><title>@L["UI_405"]</title></circle>
 
-                                <div class="anatomical-card" onclick="selectZoneCard('أسفل الظهر والفقرات القطنية (Lumbar Spine)', 'انزلاق غضروفي قطني (ديسك L4-S1) أو عرق النسا', 'ألم يمتد للساق، زيادة الألم مع الجلوس', this)">
-                                    <div class="zone-avatar"><i class="bi bi-fire text-danger"></i></div>
-                                    <div>
-                                        <div class="zone-title">أسفل الظهر (Lumbar / ديسك)</div>
-                                        <div class="zone-desc">الفقرات القطنية L1 - S1 وعرق النسا</div>
-                                    </div>
-                                </div>
-
-                                <div class="anatomical-card" onclick="selectZoneCard('المفصل العجزي الحرقفي (SI Joint)', 'التهاب أو عدم استقرار المفصل الحرقفي', 'ألم في المؤخرة وأعلى الفخذ عند الوقوف', this)">
-                                    <div class="zone-avatar"><i class="bi bi-diagram-3"></i></div>
-                                    <div>
-                                        <div class="zone-title">المفصل الحرقفي (SI Joint)</div>
-                                        <div class="zone-desc">المنطقة العجزية وجوانب الحوض</div>
-                                    </div>
-                                </div>
-                            </div>
+                                <circle class="body-hotspot" data-zone-key="hip" cx="68" cy="166" r="7" onclick="pickHotspot('hip', 'lower-zones', 'lower-tab')"><title>@L["UI_286"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="right-knee" cx="72" cy="242" r="8" onclick="pickHotspot('right-knee', 'lower-zones', 'lower-tab')"><title>@L["UI_345"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="left-knee" cx="108" cy="242" r="8" onclick="pickHotspot('left-knee', 'lower-zones', 'lower-tab')"><title>@L["UI_344"]</title></circle>
+                                <circle class="body-hotspot" data-zone-key="ankle" cx="112" cy="312" r="7" onclick="pickHotspot('ankle', 'lower-zones', 'lower-tab')"><title>@L["UI_347"]</title></circle>
+                            </svg>
+                            <div class="body-figure-caption" id="figureCaption">@L["UI_050"]</div>
                         </div>
 
-                        <!-- 2. Upper Extremities Zones -->
-                        <div class="tab-pane fade" id="upper-zones">
-                            <div class="anatomical-zone-grid">
-                                <div class="anatomical-card" onclick="selectZoneCard('الكتف الأيمن (Right Rotator Cuff)', 'التهاب أوتار الكفة المدورة أو تيبس الكتف المتجمد', 'ألم عند رفع الذراع، ألم ليلي يمنع النوم', this)">
-                                    <div class="zone-avatar"><i class="bi bi-bandaid"></i></div>
-                                    <div>
-                                        <div class="zone-title">الكتف الأيمن</div>
-                                        <div class="zone-desc">أوتار الكفة المدورة ومفصل الأخرم</div>
+                        <!-- Anatomical Region Tabs & Zone Cards -->
+                        <div>
+                            <ul class="segmented-tabs" id="anatomicalTabs" role="tablist">
+                                <li class="nav-item">
+                                    <button class="nav-link active" id="spine-tab" type="button" onclick="switchAnatomicalTab('spine-zones', this)">
+                                        @L["UI_221"]
+                                    </button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" id="upper-tab" type="button" onclick="switchAnatomicalTab('upper-zones', this)">
+                                        @L["UI_306"]
+                                    </button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" id="lower-tab" type="button" onclick="switchAnatomicalTab('lower-zones', this)">
+                                        @L["UI_305"]
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <!-- 1. Spine & Neck Zones -->
+                                <div class="tab-pane fade show active" id="spine-zones">
+                                    <div class="anatomical-zone-grid">
+                                        <div class="anatomical-card" data-zone-key="cervical" onclick="selectZoneCard('cervical', '@L["UI_068"]', '@L["UI_080"]', '@L["UI_181"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_481"] (<bdi dir="ltr">Cervical</bdi>)</div>
+                                                <div class="zone-desc">@L["UI_309"] <bdi dir="ltr">C1–C7</bdi> @L["UI_401"]</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="anatomical-card" data-zone-key="thoracic" onclick="selectZoneCard('thoracic', '@L["UI_074"]', '@L["UI_148"]', '@L["UI_090"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_428"] (<bdi dir="ltr">Thoracic</bdi>)</div>
+                                                <div class="zone-desc">@L["UI_118"]</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="anatomical-card" data-zone-key="lumbar" onclick="selectZoneCard('lumbar', '@L["UI_055"]', '@L["UI_048"]', '@L["UI_078"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_427"] (<bdi dir="ltr">Lumbar</bdi>)</div>
+                                                <div class="zone-desc">@L["UI_310"] <bdi dir="ltr">L1–S1</bdi> @L["UI_444"]</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="anatomical-card" data-zone-key="si-joint" onclick="selectZoneCard('si-joint', '@L["UI_108"]', '@L["UI_085"]', '@L["UI_064"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_327"] (<bdi dir="ltr">SI Joint</bdi>)</div>
+                                                <div class="zone-desc">@L["UI_147"]</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="anatomical-card" onclick="selectZoneCard('الكتف الأيسر (Left Rotator Cuff)', 'التهاب أوتار أو اصطدام مفصل الكتف', 'ضعف العزم عند حمل الأشياء', this)">
-                                    <div class="zone-avatar"><i class="bi bi-bandaid"></i></div>
-                                    <div>
-                                        <div class="zone-title">الكتف الأيسر</div>
-                                        <div class="zone-desc">الكفة المدورة والوتر الرأسي</div>
+                                <!-- 2. Upper Extremities -->
+                                <div class="tab-pane fade" id="upper-zones">
+                                    <div class="anatomical-zone-grid">
+                                        <div class="anatomical-card" data-zone-key="right-shoulder" onclick="selectZoneCard('right-shoulder', '@L["UI_101"]', '@L["UI_036"]', '@L["UI_143"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_369"]</div>
+                                                <div class="zone-desc">@L["UI_105"]</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="anatomical-card" data-zone-key="left-shoulder" onclick="selectZoneCard('left-shoulder', '@L["UI_107"]', '@L["UI_099"]', '@L["UI_184"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_368"]</div>
+                                                <div class="zone-desc">@L["UI_161"]</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="anatomical-card" data-zone-key="elbow" onclick="selectZoneCard('elbow', '@L["UI_130"]', '@L["UI_067"]', '@L["UI_081"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_325"]</div>
+                                                <div class="zone-desc">@L["UI_096"]</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="anatomical-card" data-zone-key="wrist" onclick="selectZoneCard('wrist', '@L["UI_160"]', '@L["UI_058"]', '@L["UI_138"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_405"]</div>
+                                                <div class="zone-desc">@L["UI_162"]</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="anatomical-card" onclick="selectZoneCard('المرفق (Tennis / Golfer Elbow)', 'التهاب اللقيمة الوحشية أو الإنسية للمرفق', 'ألم عند مصافحة اليد أو حمل كوب', this)">
-                                    <div class="zone-avatar"><i class="bi bi-activity"></i></div>
-                                    <div>
-                                        <div class="zone-title">المرفق والساعد</div>
-                                        <div class="zone-desc">مرفق التنس والجولف والتهاب الأوتار</div>
-                                    </div>
-                                </div>
+                                <!-- 3. Lower Extremities -->
+                                <div class="tab-pane fade" id="lower-zones">
+                                    <div class="anatomical-zone-grid">
+                                        <div class="anatomical-card" data-zone-key="hip" onclick="selectZoneCard('hip', '@L["UI_141"]', '@L["UI_053"]', '@L["UI_127"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_286"]</div>
+                                                <div class="zone-desc">@L["UI_132"]</div>
+                                            </div>
+                                        </div>
 
-                                <div class="anatomical-card" onclick="selectZoneCard('الرسغ واليد (Carpal Tunnel)', 'متلازمة النفق الرسغي أو التهاب وتر الإبهام', 'تنميل بالأصابع وضعف قبضة اليد', this)">
-                                    <div class="zone-avatar"><i class="bi bi-hand-index"></i></div>
-                                    <div>
-                                        <div class="zone-title">الرسغ واليد</div>
-                                        <div class="zone-desc">النفق الرسغي وأوتار De Quervain</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                                        <div class="anatomical-card" data-zone-key="right-knee" onclick="selectZoneCard('right-knee', '@L["UI_171"]', '@L["UI_026"]', '@L["UI_110"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_345"]</div>
+                                                <div class="zone-desc">@L["UI_089"]</div>
+                                            </div>
+                                        </div>
 
-                        <!-- 3. Lower Extremities Zones -->
-                        <div class="tab-pane fade" id="lower-zones">
-                            <div class="anatomical-zone-grid">
-                                <div class="anatomical-card" onclick="selectZoneCard('مفصل الحوض والورك (Hip Joint)', 'خشونة مفصل الورك أو متلازمة العضلة الكمثرية', 'ألم مع المشي وثني الفخذ للداخل', this)">
-                                    <div class="zone-avatar"><i class="bi bi-vinyl"></i></div>
-                                    <div>
-                                        <div class="zone-title">مفصل الحوض والورك (Hip)</div>
-                                        <div class="zone-desc">عضلة الورك والكمثرية والمحفظة</div>
-                                    </div>
-                                </div>
+                                        <div class="anatomical-card" data-zone-key="left-knee" onclick="selectZoneCard('left-knee', '@L["UI_178"]', '@L["UI_062"]', '@L["UI_114"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_344"]</div>
+                                                <div class="zone-desc">@L["UI_100"]</div>
+                                            </div>
+                                        </div>
 
-                                <div class="anatomical-card" onclick="selectZoneCard('الركبة اليمنى (Right Knee)', 'تمزق أربطة (ACL/MCL) أو غضروف هلالي أو خشونة صابونة', 'تورم، طقطقة، عدم ثبات عند النزول', this)">
-                                    <div class="zone-avatar"><i class="bi bi-crosshair text-danger"></i></div>
-                                    <div>
-                                        <div class="zone-title">الركبة اليمنى</div>
-                                        <div class="zone-desc">الأربطة الصليبية والغضروف والصابونة</div>
-                                    </div>
-                                </div>
-
-                                <div class="anatomical-card" onclick="selectZoneCard('الركبة اليسرى (Left Knee)', 'تمزق أربطة أو متلازمة الألم الفخذي الرضفي', 'ألم حاد مع نزول الدرج أو الركوع', this)">
-                                    <div class="zone-avatar"><i class="bi bi-crosshair text-danger"></i></div>
-                                    <div>
-                                        <div class="zone-title">الركبة اليسرى</div>
-                                        <div class="zone-desc">الرباط الصليبي والغضاريف المفصلية</div>
-                                    </div>
-                                </div>
-
-                                <div class="anatomical-card" onclick="selectZoneCard('الكاحل والقدم (Ankle & Plantar Fascia)', 'التواء كاحل حاد أو شوكة عظمية والتهاب لفافة أخمصية', 'ألم مع الخطوات الأولى صباحاً', this)">
-                                    <div class="zone-avatar"><i class="bi bi-arrow-down-circle"></i></div>
-                                    <div>
-                                        <div class="zone-title">الكاحل والقدم</div>
-                                        <div class="zone-desc">أربطة الكاحل واللفافة الأخمصية وتر أكيليس</div>
+                                        <div class="anatomical-card" data-zone-key="ankle" onclick="selectZoneCard('ankle', '@L["UI_075"]', '@L["UI_056"]', '@L["UI_144"]', this)">
+                                            <div>
+                                                <div class="zone-title">@L["UI_347"]</div>
+                                                <div class="zone-desc">@L["UI_054"]</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -280,103 +293,104 @@
                 </div>
             </div>
 
-            <!-- STEP 3: Pain Scale & Clinical Details -->
+            <!-- STEP 3: Calibrated VAS Pain Scale & Clinical Details -->
             <div class="card-modern mb-4">
                 <div class="card-modern-header">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="zone-avatar" style="background-color: #fef3c7; color: #b45309;">
-                            <i class="bi bi-speedometer2"></i>
-                        </div>
+                        <span class="clinical-token">3</span>
                         <div>
-                            <h6 class="fw-bold mb-0 text-dark">الخطوة الثالثة: مقياس شدة الألم (VAS) وطبيعة الشكوى</h6>
-                            <small class="text-muted">مقياس التقييم البصري المعياري للآلام السريرية</small>
+                            <h2 class="card-modern-title">@L["UI_319"] (<bdi dir="ltr">VAS</bdi>) @L["UI_471"]</h2>
+                            <span class="card-modern-subtitle">@L["UI_031"]</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="card-modern-body">
-                    <!-- Interactive VAS Pain Box -->
+                    <!-- Calibrated VAS Pain Box -->
                     <div class="pain-meter-box mb-4">
                         <div class="pain-grade-display" id="painGradeBox">
                             <div>
-                                <span class="text-muted fw-bold d-block small">مستوى الألم المُبلغ عنه:</span>
-                                <span class="fw-bold fs-5" id="painGradeTitle">ألم متوسط مع حركة المفصل</span>
+                                <span class="text-muted small d-block">@L["UI_214"]</span>
+                                <span style="font-size: 16px; font-weight: 500; color: var(--text-primary);" id="painGradeTitle">@L["UI_126"]</span>
                             </div>
-                            <div class="d-flex align-items-baseline gap-1">
+                            <div class="d-flex align-items-baseline gap-1" dir="ltr">
                                 <span class="pain-grade-num text-warning" id="painGradeNum">5</span>
-                                <span class="text-muted fw-bold">/ 10</span>
+                                <span class="mono small text-muted">/ 10</span>
                             </div>
                         </div>
 
-                        <div class="px-2 mb-3">
-                            <input type="range" class="pain-range-track" min="1" max="10" step="1" asp-for="Intake.PainLevel" id="painSlider" oninput="handlePainChange(this.value)">
-                            <div class="d-flex justify-content-between text-muted fw-bold px-1 mt-2 small">
-                                <span>1 خفيف جداً</span>
-                                <span>3</span>
-                                <span>5 متوسط</span>
-                                <span>7 حاد</span>
-                                <span>10 لا يطاق</span>
+                        <div class="pain-scale-track-wrap">
+                            <input type="range" class="pain-range-track" min="1" max="10" step="1" asp-for="PainLevel" id="painSlider" oninput="handlePainChange(this.value)" aria-label="@L["UI_164"]" />
+                            <div class="pain-ticks-row">
+                                <span>1 @L["UI_450"]</span>
+                                <span>3 @L["UI_506"]</span>
+                                <span>5 @L["UI_500"]</span>
+                                <span>7 @L["UI_512"]</span>
+                                <span>10 @L["UI_453"]</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label asp-for="Intake.InjuryType" class="form-label-modern">التشخيص المبدئي أو تصنيف الإصابة</label>
-                            <input asp-for="Intake.InjuryType" id="injuryTypeInput" class="form-control form-control-modern" placeholder="انقر على منطقة الجسم لتعبئته تلقائياً أو اكتبه..." />
+                            <label asp-for="InjuryType" class="form-label-modern">@L["UI_200"]</label>
+                            <input asp-for="InjuryType" id="injuryTypeInput" class="form-control-modern" placeholder="@L["UI_022"]" />
                         </div>
 
                         <div class="col-md-6">
-                            <label asp-for="Intake.InjuryCause" class="form-label-modern">سبب الإصابة الرئيسي</label>
-                            <input asp-for="Intake.InjuryCause" class="form-control form-control-modern" placeholder="مثال: تمرين رياضي، حمل وزن ثقيل، جلوس متواصل..." />
+                            <label asp-for="InjuryCause" class="form-label-modern">@L["UI_417"]</label>
+                            <input asp-for="InjuryCause" class="form-control-modern" placeholder="@L["UI_076"]" />
                         </div>
 
                         <div class="col-md-4">
-                            <label asp-for="Intake.OnsetDate" class="form-label-modern">تاريخ بداية ظهور الألم</label>
-                            <input asp-for="Intake.OnsetDate" type="date" class="form-control form-control-modern" />
+                            <label asp-for="OnsetDate" class="form-label-modern">@L["UI_283"]</label>
+                            <input asp-for="OnsetDate" type="date" class="form-control-modern mono" />
                         </div>
 
                         <div class="col-md-8">
-                            <label asp-for="Intake.Symptoms" class="form-label-modern">الأعراض المصاحبة</label>
-                            <input asp-for="Intake.Symptoms" id="symptomsInput" class="form-control form-control-modern" placeholder="انقر على الوسوم السريعة بالأسفل..." />
-                            <div class="d-flex flex-wrap gap-1 mt-2">
-                                <span class="badge bg-light text-dark border cursor-pointer" onclick="appendSymptom('تنميل وخدر بالأطراف')">+ تنميل وخدر</span>
-                                <span class="badge bg-light text-dark border cursor-pointer" onclick="appendSymptom('تيبس صباحي بالمفصل')">+ تيبس صباحي</span>
-                                <span class="badge bg-light text-dark border cursor-pointer" onclick="appendSymptom('وخز كهربائي حارق')">+ وخز كهربائي</span>
-                                <span class="badge bg-light text-dark border cursor-pointer" onclick="appendSymptom('صعوبة في الوقوف أو المشي')">+ صعوبة حركة</span>
-                                <span class="badge bg-light text-dark border cursor-pointer" onclick="appendSymptom('تورم وسخونة موضعية')">+ تورم وسخونة</span>
+                            <label asp-for="Symptoms" class="form-label-modern">@L["UI_289"]</label>
+                            <input asp-for="Symptoms" id="symptomsInput" class="form-control-modern" placeholder="@L["UI_083"]" />
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <button type="button" class="chip-toggle" onclick="appendSymptom('@L["UI_244"]', this)">+ @L["UI_431"]</button>
+                                <button type="button" class="chip-toggle" onclick="appendSymptom('@L["UI_267"]', this)">+ @L["UI_432"]</button>
+                                <button type="button" class="chip-toggle" onclick="appendSymptom('@L["UI_299"]', this)">+ @L["UI_424"]</button>
+                                <button type="button" class="chip-toggle" onclick="appendSymptom('@L["UI_195"]', this)">+ @L["UI_438"]</button>
+                                <button type="button" class="chip-toggle" onclick="appendSymptom('@L["UI_266"]', this)">+ @L["UI_411"]</button>
                             </div>
                         </div>
 
                         <div class="col-md-6">
-                            <label asp-for="Intake.PainDescription" class="form-label-modern">طبيعة الألم وصفته الدقيقة</label>
-                            <input asp-for="Intake.PainDescription" class="form-control form-control-modern" placeholder="مثال: ألم نابض يزداد مع الانحناء، متقطع، حاد..." />
+                            <label asp-for="PainDescription" class="form-label-modern">@L["UI_454"]</label>
+                            <input asp-for="PainDescription" class="form-control-modern" placeholder="@L["UI_097"]" />
                         </div>
 
                         <div class="col-md-6">
-                            <label asp-for="Intake.MedicalHistoryFlags" class="form-label-modern">التاريخ الصحي والعمليات السابقة</label>
-                            <input asp-for="Intake.MedicalHistoryFlags" class="form-control form-control-modern" placeholder="مثال: ضغط، سكري، عمليات بالعمود الفقري، شرائح ومسامير..." />
+                            <label asp-for="MedicalHistoryFlags" class="form-label-modern">@L["UI_116"]</label>
+                            <input asp-for="MedicalHistoryFlags" class="form-control-modern" placeholder="@L["UI_041"]" />
                         </div>
 
-                        <div class="col-12 mt-3">
-                            <div class="form-check form-switch p-3 bg-light rounded-3 border">
-                                <input class="form-check-input ms-2" type="checkbox" asp-for="Intake.HasRadiologyReports" id="hasRadioCheck">
-                                <label class="form-check-label fw-bold text-dark" for="hasRadioCheck">
-                                    المريض يملك تقارير أو صور رنين مغناطيسي (MRI) أو أشعة سينية (X-Ray) جاهزة للعرض
-                                </label>
+                        <div class="col-12 mt-2">
+                            <div class="p-3 rounded-3 d-flex align-items-center gap-3" style="background-color: var(--bg-app); border: 1px solid var(--border-hairline);">
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" asp-for="HasRadiologyReports" id="hasRadioCheck" />
+                                    <label class="form-check-label" style="font-size: 14px; font-weight: 500; color: var(--text-primary);" for="hasRadioCheck">
+                                        @L["UI_136"] (<bdi dir="ltr">MRI</bdi>) @L["UI_337"] (<bdi dir="ltr">X-Ray</bdi>)
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Submit Button Bar -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
-                <a asp-controller="Dashboard" asp-action="Index" class="btn btn-modern btn-modern-outline px-4">
-                    إلغاء والعودة
+            <!-- Form Submit Bar -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <a asp-controller="Dashboard" asp-action="Index" class="btn-modern btn-modern-outline">
+                    @L["UI_341"]
                 </a>
-                <button type="submit" class="btn btn-modern btn-modern-primary px-5 py-3 fs-6">
-                    <i class="bi bi-save2 me-2"></i> حفظ استبيان المريض والبدء بالاستشارة الطبية &larr;
+                <button type="submit" class="btn-modern btn-modern-primary btn-lg">
+                    <span>@L["UI_119"]</span>
+                    <i class="bi bi-arrow-left"></i>
                 </button>
             </div>
         </form>
@@ -389,14 +403,21 @@
             document.getElementById('isNewClientInput').value = isNew;
             document.getElementById('newClientSection').style.display = isNew ? 'block' : 'none';
             document.getElementById('existingClientSection').style.display = isNew ? 'none' : 'block';
+
+            const lblNew = document.getElementById('labelModeNew');
+            const lblEx = document.getElementById('labelModeExisting');
+            if (lblNew && lblEx) {
+                lblNew.style.backgroundColor = isNew ? 'var(--bg-card)' : 'transparent';
+                lblNew.style.borderColor = isNew ? 'var(--border-hairline)' : 'transparent';
+                lblEx.style.backgroundColor = !isNew ? 'var(--bg-card)' : 'transparent';
+                lblEx.style.borderColor = !isNew ? 'var(--border-hairline)' : 'transparent';
+            }
         }
 
         function switchAnatomicalTab(targetId, btnElement) {
-            // Update active button state
             document.querySelectorAll('#anatomicalTabs .nav-link').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
 
-            // Switch visible panel
             document.querySelectorAll('#spine-zones, #upper-zones, #lower-zones').forEach(pane => {
                 pane.classList.remove('show', 'active');
             });
@@ -406,31 +427,41 @@
             }
         }
 
-        function selectZoneCard(zoneName, defaultInjury, defaultSymptoms, cardElement) {
+        function pickHotspot(zoneKey, paneId, tabBtnId) {
+            const tabBtn = document.getElementById(tabBtnId);
+            switchAnatomicalTab(paneId, tabBtn);
+            const card = document.querySelector(`.anatomical-card[data-zone-key="${zoneKey}"]`);
+            if (card) card.click();
+        }
+
+        function selectZoneCard(zoneKey, zoneName, defaultInjury, defaultSymptoms, cardElement) {
             document.getElementById('bodyPartInput').value = zoneName;
 
-            // Highlight card
             document.querySelectorAll('.anatomical-card').forEach(c => c.classList.remove('selected'));
-            cardElement.classList.add('selected');
+            if (cardElement) cardElement.classList.add('selected');
 
-            // Update badge indicator
+            document.querySelectorAll('.body-hotspot').forEach(h => {
+                h.classList.toggle('active', h.dataset.zoneKey === zoneKey);
+            });
+
             const badge = document.getElementById('selectedPartBadge');
-            badge.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> الموضع: <strong>${zoneName}</strong>`;
-            badge.style.backgroundColor = '#ccfbf1';
-            badge.style.color = '#0f766e';
+            badge.innerText = zoneName;
+            badge.classList.add('clinical-token-accent');
 
-            // Auto-suggest injury type and symptoms if empty
+            const figCaption = document.getElementById('figureCaption');
+            if (figCaption) figCaption.innerText = zoneName;
+
             const injuryInput = document.getElementById('injuryTypeInput');
-            if (!injuryInput.value || injuryInput.value.length === 0) {
+            if (injuryInput && !injuryInput.value) {
                 injuryInput.value = defaultInjury;
             }
 
             const symptomsInput = document.getElementById('symptomsInput');
-            if (!symptomsInput.value || symptomsInput.value.length === 0) {
+            if (symptomsInput && !symptomsInput.value) {
                 symptomsInput.value = defaultSymptoms;
             }
 
-            // Mark wizard step 2 as active/completed
+            document.getElementById('stepIndicator1').classList.add('completed');
             document.getElementById('stepIndicator2').classList.add('completed');
             document.getElementById('stepIndicator3').classList.add('active');
         }
@@ -443,29 +474,29 @@
             numEl.innerText = val;
 
             if (val <= 3) {
-                titleEl.innerText = "ألم خفيف ومحتمل (Mild Pain)";
-                numEl.className = "pain-grade-num text-success";
-                boxEl.style.backgroundColor = "#ecfdf5";
-                boxEl.style.borderColor = "#a7f3d0";
+                titleEl.innerText = '@L["UI_301"]';
+                numEl.className = 'pain-grade-num text-success';
+                boxEl.style.backgroundColor = 'var(--positive-soft)';
+                boxEl.style.borderColor = 'var(--positive-border)';
             } else if (val <= 6) {
-                titleEl.innerText = "ألم متوسط يؤثر على بعض الحركات (Moderate Pain)";
-                numEl.className = "pain-grade-num text-warning";
-                boxEl.style.backgroundColor = "#fefce8";
-                boxEl.style.borderColor = "#fef08a";
+                titleEl.innerText = '@L["UI_126"]';
+                numEl.className = 'pain-grade-num text-warning';
+                boxEl.style.backgroundColor = 'var(--warning-soft)';
+                boxEl.style.borderColor = 'var(--warning-border)';
             } else if (val <= 8) {
-                titleEl.innerText = "ألم حاد يعيق النشاط اليومي (Severe Pain)";
-                numEl.className = "pain-grade-num text-danger";
-                boxEl.style.backgroundColor = "#fff1f2";
-                boxEl.style.borderColor = "#fecdd3";
+                titleEl.innerText = '@L["UI_166"]';
+                numEl.className = 'pain-grade-num text-danger';
+                boxEl.style.backgroundColor = 'var(--negative-soft)';
+                boxEl.style.borderColor = 'var(--negative-border)';
             } else {
-                titleEl.innerText = "ألم مبرح وشديد جداً لا يطاق (Very Severe)";
-                numEl.className = "pain-grade-num text-danger fw-bolder";
-                boxEl.style.backgroundColor = "#ffe4e6";
-                boxEl.style.borderColor = "#fda4af";
+                titleEl.innerText = '@L["UI_125"]';
+                numEl.className = 'pain-grade-num text-danger';
+                boxEl.style.backgroundColor = 'var(--negative-soft)';
+                boxEl.style.borderColor = 'var(--negative)';
             }
         }
 
-        function appendSymptom(text) {
+        function appendSymptom(text, btn) {
             const input = document.getElementById('symptomsInput');
             if (input.value.length > 0) {
                 if (!input.value.includes(text)) {
@@ -474,6 +505,7 @@
             } else {
                 input.value = text;
             }
+            if (btn) btn.classList.add('active');
         }
     </script>
 }

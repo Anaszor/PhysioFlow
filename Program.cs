@@ -1,96 +1,133 @@
+using System.Globalization;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using PhysioClinic.Data;
-using PhysioClinic.Models;
-using PhysioClinic.Services.WhatsApp;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using PhysioClinic.Middlewares;
+using PhysioFlow.Application;
+using PhysioFlow.Infrastructure;
+using PhysioFlow.Infrastructure.Identity;
+using PhysioFlow.Infrastructure.Persistence;
+using PhysioFlow.Infrastructure.Persistence.Seeders;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Load optional local settings (git-ignored for secrets)
 builder.Configuration.AddJsonFile("appsettings.local.json", optional: true, reloadOnChange: true);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
-
-// Configure WhatsApp Automation Service
-builder.Services.Configure<WhatsAppSettings>(builder.Configuration.GetSection("WhatsApp"));
-builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
-
-// Configure Database (PostgreSQL or SQLite fallback for instant local preview)
-var provider = builder.Configuration.GetValue<string>("DatabaseProvider") ?? "Sqlite";
-var pgConn = builder.Configuration.GetConnectionString("PostgreSqlConnection");
-var sqliteConn = builder.Configuration.GetConnectionString("SqliteConnection") ?? "Data Source=physioclinic.db";
-
-builder.Services.AddDbContext<PhysioDbContext>(options =>
+// Enforce request body size limit (10 MB)
+builder.WebHost.ConfigureKestrel(options =>
 {
-    if (provider.Equals("PostgreSql", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(pgConn))
-    {
-        options.UseNpgsql(pgConn);
-    }
-    else
-    {
-        options.UseSqlite(sqliteConn);
-    }
+    options.Limits.MaxRequestBodySize = 10 * 1024 * 1024;
 });
 
-// Configure ASP.NET Core Identity & Roles
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+// Forwarded headers for Nginx / reverse proxy TLS termination
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
-    options.Password.RequireDigit = false;
-    options.Password.RequiredLength = 6;
-    options.Password.RequireNonAlphanumeric = false;
-    options.Password.RequireUppercase = false;
-    options.Password.RequireLowercase = false;
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 
-    options.User.RequireUniqueEmail = true;
-    options.SignIn.RequireConfirmedAccount = false;
-})
-.AddEntityFrameworkStores<PhysioDbContext>()
-.AddDefaultTokenProviders();
+// Localization (EN / AR with dynamic RTL/LTR switching)
+builder.Services.AddLocalization();
 
-// Configure Application Cookie
-builder.Services.ConfigureApplicationCookie(options =>
+builder.Services
+    .AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
+
+// Onion Architecture Layer Registration
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
+
+// Rate limiting for auth & public endpoints
+builder.Services.AddRateLimiter(options =>
 {
-    options.Cookie.HttpOnly = true;
-    options.Cookie.Name = ".PhysioFlow.Session";
-    options.ExpireTimeSpan = TimeSpan.FromDays(7);
-    options.LoginPath = "/Account/Login";
-    options.LogoutPath = "/Account/Logout";
-    options.AccessDeniedPath = "/Account/AccessDenied";
-    options.SlidingExpiration = true;
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddFixedWindowLimiter("auth", limiter =>
+    {
+        limiter.PermitLimit = 10;
+        limiter.Window = TimeSpan.FromMinutes(1);
+        limiter.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+        limiter.QueueLimit = 0;
+    });
 });
 
 var app = builder.Build();
 
-// Seed Database automatically on startup
+// Seed Database & Permissions idempotently on startup
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILogger<Program>>();
     try
     {
         var context = services.GetRequiredService<PhysioDbContext>();
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-        await DbInitializer.InitializeAsync(context, userManager, roleManager);
+        var timeProvider = services.GetRequiredService<TimeProvider>();
+        await DbInitializer.InitializeAsync(context, userManager, roleManager, timeProvider, logger, app.Lifetime.ApplicationStopping);
     }
     catch (Exception ex)
     {
-        var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "An error occurred while seeding the database.");
+        logger.LogError(ex, "An error occurred while initializing the database.");
     }
 }
 
-// Configure the HTTP request pipeline.
+app.UseForwardedHeaders();
+app.UseMiddleware<SecurityHeadersAndCorrelationMiddleware>();
+app.UseMiddleware<GlobalExceptionMiddleware>();
+
+var supportedCultures = new[]
+{
+    new CultureInfo("ar"),
+    new CultureInfo("en")
+};
+
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("ar"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures,
+    RequestCultureProviders =
+    [
+        new CookieRequestCultureProvider(),
+        new AcceptLanguageHeaderRequestCultureProvider()
+    ]
+});
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
 }
 
 app.UseStaticFiles();
 app.UseRouting();
 
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+
+// Stateless Health Probes (/health/live = process only, /health/ready = DB check)
+app.MapHealthChecks("/health/live", new HealthCheckOptions
+{
+    Predicate = _ => false
+}).AllowAnonymous();
+
+app.MapHealthChecks("/health/ready", new HealthCheckOptions
+{
+    Predicate = check => check.Tags.Contains("ready"),
+    ResultStatusCodes =
+    {
+        [HealthStatus.Healthy] = StatusCodes.Status200OK,
+        [HealthStatus.Degraded] = StatusCodes.Status200OK,
+        [HealthStatus.Unhealthy] = StatusCodes.Status503ServiceUnavailable
+    }
+}).AllowAnonymous();
 
 app.MapStaticAssets();
 

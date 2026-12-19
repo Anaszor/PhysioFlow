@@ -21,6 +21,7 @@ publish/
 *.db-wal
 *.sqlite
 *.sqlite3
+App_Data/
 
 ## OS & Temp Files
 Thumbs.db

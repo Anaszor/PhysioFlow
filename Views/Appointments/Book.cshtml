@@ -1,26 +1,26 @@
-@model PhysioClinic.Models.ViewModels.BookingViewModel
+@model BookingPageDto
 @{
-    ViewData["Title"] = "حجز موعد واختيار الفترة الزمنية";
+    var isRtl = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = L["Book_Title"].Value;
     var selectedClient = Model.Clients.FirstOrDefault(c => c.Id == Model.ClientId);
     var selectedClientText = selectedClient != null ? $"{selectedClient.FullName} ({selectedClient.Phone})" : "";
     var selectedTherapist = Model.Therapists.FirstOrDefault(t => t.Id == Model.TherapistId) ?? Model.Therapists.FirstOrDefault();
 }
 
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+<div class="page-header">
     <div>
-        <h3 class="fw-bold mb-1 text-dark">حجز جلسة واختيار الفترة الزمنية (Timeslots) 📅</h3>
-        <p class="text-muted mb-0">تحديد المعالج والتاريخ واختيار الفترة الزمنية المتاحة دون أي تضارب بالمواعيد.</p>
+        <h1 class="page-title">@L["Book_Title"]</h1>
+        <p class="page-subtitle">@L["Book_Subtitle"]</p>
     </div>
-    <div class="d-flex gap-2">
-        <a asp-action="Index" class="btn btn-modern btn-modern-outline">
-            <i class="bi bi-arrow-right me-1"></i> العودة لجدول المواعيد
-        </a>
-    </div>
+    <a asp-action="Index" class="btn-modern btn-modern-outline">
+        <i class="bi @(isRtl ? "bi-arrow-right" : "bi-arrow-left")"></i>
+        <span>@L["Book_BackToSchedule"]</span>
+    </a>
 </div>
 
 <form asp-action="Book" method="post" id="bookingForm">
     @Html.AntiForgeryToken()
-    <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm mb-4"></div>
+    <div asp-validation-summary="ModelOnly" class="clinic-alert clinic-alert-danger mb-4"></div>
 
     <input type="hidden" asp-for="SelectedTime" id="selectedTimeInput" />
     <input type="hidden" asp-for="DurationMinutes" id="durationMinutesInput" value="60" />
@@ -29,92 +29,102 @@
         <!-- Main Configuration Column -->
         <div class="col-lg-8">
             <!-- 1. Patient & Plan -->
-            <div class="card-modern mb-4">
-                <div class="card-modern-header d-flex align-items-center justify-content-between">
+            <div class="card-modern mb-4" style="overflow: visible;">
+                <div class="card-modern-header">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="zone-avatar" style="width: 36px; height: 36px; background-color: var(--primary-light); color: var(--primary-dark);">
-                            <i class="bi bi-person"></i>
-                        </div>
-                        <h6 class="fw-bold mb-0 text-dark">1. تحديد المريض والبرنامج العلاجي</h6>
+                        <span class="clinical-token">1</span>
+                        <h2 class="card-modern-title">@L["Book_PatientAndPlan"]</h2>
                     </div>
-                    <a asp-controller="Intake" asp-action="New" target="_blank" class="btn btn-sm btn-link text-decoration-none">
-                        <i class="bi bi-person-plus me-1"></i> مريض جديد
+                    <a asp-controller="Intake" asp-action="New" target="_blank" class="btn-modern btn-modern-soft btn-sm">
+                        <i class="bi bi-person-plus"></i>
+                        <span>@L["Book_RegisterNewPatient"]</span>
                     </a>
                 </div>
 
                 <div class="card-modern-body">
                     <div class="row g-3">
-                        <!-- Searchable Dropdown (Type and Filter + Dropdown) -->
-                        <div class="col-md-6 position-relative" id="patientDropdownWrapper">
-                            <label class="form-label-modern fw-bold">المريض المستفيد <span class="text-danger">*</span></label>
-                            
-                            <div class="input-group">
-                                <span class="input-group-text bg-white border-end-0 text-muted" style="border-radius: 0 10px 10px 0;"><i class="bi bi-search"></i></span>
-                                <input type="text" 
-                                       id="patientSearchInput" 
-                                       class="form-control form-control-modern border-start-0 border-end-0" 
-                                       placeholder="🔍 اكتب اسم المريض أو الجوال أو اختر من القائمة..." 
-                                       autocomplete="off" 
-                                       onfocus="openPatientDropdown()" 
+                        <div class="col-md-6" id="patientDropdownWrapper">
+                            <label class="form-label-modern" for="patientSearchInput">@L["Book_Patient"] <span class="text-danger">*</span></label>
+
+                            <div class="position-relative">
+                                <input type="text"
+                                       id="patientSearchInput"
+                                       class="form-control-modern"
+                                       style="padding-inline-end: 36px;"
+                                       placeholder="@L["Book_SearchPlaceholder"]"
+                                       autocomplete="off"
+                                       onfocus="openPatientDropdown()"
                                        oninput="filterPatients(this.value)"
-                                       onclick="openPatientDropdown()" 
+                                       onclick="openPatientDropdown()"
                                        value="@selectedClientText" />
-                                <button class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split bg-white text-muted" 
-                                        type="button" 
+                                <button type="button"
                                         id="patientDropdownBtn"
-                                        onclick="togglePatientDropdown()" 
-                                        style="border-radius: 10px 0 0 10px; border-color: var(--border-color);">
+                                        class="btn-icon-only position-absolute top-50 translate-middle-y"
+                                        style="inset-inline-end: 4px; width: 32px; height: 32px;"
+                                        onclick="togglePatientDropdown()"
+                                        aria-label="@L["UI_294"]">
+                                    <i class="bi bi-chevron-down"></i>
                                 </button>
+
+                                <div id="patientDropdownMenu" class="dropdown-menu w-100 position-absolute p-1" style="display: none; max-height: 248px; overflow-y: auto; z-index: 1050; top: calc(100% + 4px); inset-inline-start: 0; border-radius: var(--radius-control); background-color: var(--bg-card); border: 1px solid var(--border-strong); box-shadow: var(--shadow-float);">
+                                    @if (!Model.Clients.Any())
+                                    {
+                                        <div class="text-center py-3 px-2">
+                                            <div class="small text-muted mb-2">@L["UI_204"]</div>
+                                            <a asp-controller="Intake" asp-action="New" class="btn-modern btn-modern-primary btn-sm">
+                                                <i class="bi bi-person-plus"></i>
+                                                <span>@L["UI_328"]</span>
+                                            </a>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        @foreach (var c in Model.Clients)
+                                        {
+                                            <a class="dropdown-item py-2 px-3 rounded-2 d-flex align-items-center justify-content-between patient-item @(Model.ClientId == c.Id ? "active" : "")"
+                                               href="javascript:void(0)"
+                                               data-id="@c.Id"
+                                               data-name="@c.FullName"
+                                               data-phone="@c.Phone"
+                                               onclick="selectPatient('@c.Id', '@c.FullName', '@c.Phone')">
+                                                <div>
+                                                    <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);"><bdi>@c.FullName</bdi></div>
+                                                    <div class="mono small text-muted"><bdi dir="ltr">@c.Phone</bdi></div>
+                                                </div>
+                                                <i class="bi bi-check2 @(Model.ClientId == c.Id ? "" : "d-none") check-icon" style="color: var(--accent);"></i>
+                                            </a>
+                                        }
+                                        <div id="noPatientsFound" class="text-center py-3 text-muted small d-none">
+                                            @L["UI_196"]
+                                        </div>
+                                    }
+                                </div>
                             </div>
 
-                            <!-- Hidden standard select for form submission -->
                             <select asp-for="ClientId" id="clientSelect" class="d-none" required>
-                                <option value="">-- اختر ملف المريض --</option>
+                                <option value="">@L["UI_303"]</option>
                                 @foreach (var c in Model.Clients)
                                 {
                                     <option value="@c.Id" data-name="@c.FullName" data-phone="@c.Phone" selected="@(Model.ClientId == c.Id)">@c.FullName (@c.Phone)</option>
                                 }
                             </select>
-                            <span asp-validation-for="ClientId" class="text-danger small"></span>
-
-                            <!-- Floating Dropdown Menu -->
-                            <div id="patientDropdownMenu" class="dropdown-menu shadow-lg border p-1 w-100 position-absolute" style="display: none; max-height: 250px; overflow-y: auto; z-index: 1050; top: 100%; border-radius: 0.75rem; background: #ffffff;">
-                                @foreach (var c in Model.Clients)
-                                {
-                                    <a class="dropdown-item py-2 px-3 rounded-2 d-flex align-items-center justify-content-between patient-item @(Model.ClientId == c.Id ? "active bg-teal-subtle text-teal fw-bold" : "")" 
-                                       href="javascript:void(0)" 
-                                       data-id="@c.Id" 
-                                       data-name="@c.FullName" 
-                                       data-phone="@c.Phone"
-                                       onclick="selectPatient('@c.Id', '@c.FullName', '@c.Phone')">
-                                        <div>
-                                            <span class="fw-bold text-dark d-block" style="font-size: 0.88rem;">@c.FullName</span>
-                                            <small class="text-muted" dir="ltr"><i class="bi bi-telephone me-1"></i>@c.Phone</small>
-                                        </div>
-                                        <i class="bi bi-check2 text-teal @(Model.ClientId == c.Id ? "" : "d-none") check-icon" style="color: var(--primary);"></i>
-                                    </a>
-                                }
-                                <div id="noPatientsFound" class="text-center py-3 text-muted small d-none">
-                                    <i class="bi bi-person-x d-block fs-5 mb-1"></i>
-                                    لا يوجد مريض مطابق للبحث
-                                </div>
-                            </div>
+                            <span asp-validation-for="ClientId" class="text-danger small d-block mt-1"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label-modern fw-bold">الخطة / البرنامج العلاجي</label>
-                            <select asp-for="TreatmentPlanId" id="planSelect" class="form-select form-select-modern" onchange="updateSummary()">
-                                <option value="">-- جلسة استشارة عامة / تقييم أولي --</option>
+                            <label class="form-label-modern" for="planSelect">@L["Book_TreatmentPlan"]</label>
+                            <select asp-for="TreatmentPlanId" id="planSelect" class="form-select-modern" onchange="updateSummary()">
+                                <option value="">@L["Common_ConsultationEval"]</option>
                                 @foreach (var tp in Model.ActivePlans)
                                 {
-                                    <option value="@tp.Id" data-title="@tp.Title" selected="@(Model.TreatmentPlanId == tp.Id)">@tp.Title - @tp.Client?.FullName (الجلسة @(tp.CompletedSessions + 1) من @tp.TotalSessions)</option>
+                                    <option value="@tp.Id" data-title="@tp.Title" selected="@(Model.TreatmentPlanId == tp.Id)">@tp.Title — @tp.ClientName (@L["Common_Session"] @(tp.CompletedSessions + 1) / @tp.TotalSessions)</option>
                                 }
                             </select>
+                        </div>
 
-                            <div class="mt-3">
-                                <label class="form-label-modern fw-bold">ملاحظات الموعد (اختياري)</label>
-                                <input type="text" asp-for="Notes" class="form-control form-control-modern" placeholder="أية توجيهات أو ملاحظات قبل الجلسة..." />
-                            </div>
+                        <div class="col-12">
+                            <label class="form-label-modern" asp-for="Notes">@L["Book_PreSessionNotes"]</label>
+                            <input type="text" asp-for="Notes" class="form-control-modern" placeholder="@L["Book_PreSessionPlaceholder"]" />
                         </div>
                     </div>
                 </div>
@@ -124,18 +134,16 @@
             <div class="card-modern mb-4">
                 <div class="card-modern-header">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="zone-avatar" style="width: 36px; height: 36px; background-color: #ede9fe; color: #4338ca;">
-                            <i class="bi bi-person-badge"></i>
-                        </div>
-                        <h6 class="fw-bold mb-0 text-dark">2. الأخصائي المعالج وتاريخ الجلسة</h6>
+                        <span class="clinical-token">2</span>
+                        <h2 class="card-modern-title">@L["Book_TherapistAndDate"]</h2>
                     </div>
                 </div>
 
                 <div class="card-modern-body">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label-modern fw-bold">الأخصائي المشرف <span class="text-danger">*</span></label>
-                            <select asp-for="TherapistId" id="therapistSelect" class="form-select form-select-modern" onchange="onTherapistChanged()">
+                            <label class="form-label-modern" for="therapistSelect">@L["Book_Therapist"] <span class="text-danger">*</span></label>
+                            <select asp-for="TherapistId" id="therapistSelect" class="form-select-modern" onchange="onTherapistChanged()">
                                 @foreach (var th in Model.Therapists)
                                 {
                                     <option value="@th.Id" data-name="@th.FullName" data-title="@th.Title" data-spec="@th.Specialization" selected="@(Model.TherapistId == th.Id)">
@@ -143,23 +151,21 @@
                                     </option>
                                 }
                             </select>
-                            <div class="small text-muted mt-1 text-truncate" id="therapistSubtitle" style="font-size: 0.78rem;">
-                                @(selectedTherapist?.Title ?? "أخصائي معالج")
+                            <div class="small text-muted mt-1 text-truncate" id="therapistSubtitle">
+                                @(selectedTherapist?.Title ?? L["Role_Doctor"].Value)
                             </div>
-                            <span asp-validation-for="TherapistId" class="text-danger small"></span>
+                            <span asp-validation-for="TherapistId" class="text-danger small d-block mt-1"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label-modern fw-bold">تاريخ الجلسة <span class="text-danger">*</span></label>
-                            <div class="d-flex align-items-center gap-2">
-                                <input asp-for="SelectedDate" id="dateInput" type="date" class="form-control form-control-modern fw-bold" value="@Model.SelectedDate.ToString("yyyy-MM-dd")" onchange="loadSlotsAjax()" />
+                            <label class="form-label-modern" for="dateInput">@L["Book_SessionDate"] <span class="text-danger">*</span></label>
+                            <input asp-for="SelectedDate" id="dateInput" type="date" class="form-control-modern mono" value="@Model.SelectedDate.ToString("yyyy-MM-dd")" onchange="loadSlotsAjax()" />
+                            <div class="d-flex gap-2 mt-2" id="quickDateGroup">
+                                <button type="button" class="chip-toggle quick-date-chip" data-offset="0" onclick="setQuickDate(0)">@L["Common_Today"]</button>
+                                <button type="button" class="chip-toggle quick-date-chip" data-offset="1" onclick="setQuickDate(1)">@L["Common_Tomorrow"]</button>
+                                <button type="button" class="chip-toggle quick-date-chip" data-offset="2" onclick="setQuickDate(2)">@L["Common_DayAfter"]</button>
                             </div>
-                            <div class="d-flex gap-1 mt-2">
-                                <button type="button" class="btn btn-sm btn-light border py-0 px-2 rounded-pill small" onclick="setQuickDate(0)">اليوم</button>
-                                <button type="button" class="btn btn-sm btn-light border py-0 px-2 rounded-pill small" onclick="setQuickDate(1)">غداً</button>
-                                <button type="button" class="btn btn-sm btn-light border py-0 px-2 rounded-pill small" onclick="setQuickDate(2)">بعد غد</button>
-                            </div>
-                            <span asp-validation-for="SelectedDate" class="text-danger small"></span>
+                            <span asp-validation-for="SelectedDate" class="text-danger small d-block mt-1"></span>
                         </div>
                     </div>
                 </div>
@@ -167,45 +173,41 @@
 
             <!-- 3. Timeslots Grid -->
             <div class="card-modern mb-4" id="slotsCardContainer">
-                <div class="card-modern-header d-flex align-items-center justify-content-between">
+                <div class="card-modern-header">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="zone-avatar" style="width: 36px; height: 36px; background-color: #ecfdf5; color: #059669;">
-                            <i class="bi bi-clock"></i>
-                        </div>
+                        <span class="clinical-token">3</span>
                         <div>
-                            <h6 class="fw-bold mb-0 text-dark">3. اختيار الفترة الزمنية المتاحة (جلسة 60 دقيقة / ساعة)</h6>
-                            <small class="text-muted" id="slotsHeaderSubtitle">الفترات المتاحة خضراء، والمحجوزة رمادية</small>
+                            <h2 class="card-modern-title">@L["Book_AvailableSlots"]</h2>
+                            <span class="card-modern-subtitle" id="slotsHeaderSubtitle">@L["Book_Duration60"]</span>
                         </div>
                     </div>
-                    <div id="slotsLoadingSpinner" class="spinner-border spinner-border-sm text-teal d-none" role="status" style="color: var(--primary);">
-                        <span class="visually-hidden">جاري التحميل...</span>
+                    <div id="slotsLoadingSpinner" class="spinner-border spinner-border-sm text-accent d-none" role="status">
+                        <span class="visually-hidden">@L["UI_388"]</span>
                     </div>
                 </div>
 
                 <div class="card-modern-body" id="slotsBodyContainer">
                     <!-- Morning -->
                     <div class="mb-4">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="badge bg-warning-subtle text-warning border px-2 py-1"><i class="bi bi-sunrise-fill"></i></span>
-                            <h6 class="fw-bold mb-0 text-secondary">الفترة الصباحية (09:00 - 12:00)</h6>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span style="font-size: 14px; font-weight: 500; color: var(--text-primary);">@L["Book_MorningPeriod"]</span>
+                            <span class="clinical-token"><bdi dir="ltr">09:00 – 12:00</bdi></span>
                         </div>
-                        <div class="row g-2" id="morningSlotsRow">
+                        <div class="timeslot-grid" id="morningSlotsRow">
                             @foreach (var slot in Model.AvailableSlots.Where(s => s.Period == "صباحي"))
                             {
-                                <div class="col-6 col-sm-4 col-md-3">
-                                    <div class="timeslot-pill @(slot.IsAvailable ? "available" : "booked")" 
-                                         onclick="@(slot.IsAvailable ? $"pickSlot('{slot.Time}', this)" : "")">
-                                        <div class="timeslot-time">@slot.Time</div>
-                                        <div class="timeslot-status">
-                                            @if (slot.IsAvailable)
-                                            {
-                                                <span class="text-success"><i class="bi bi-check-circle me-1"></i>متاح</span>
-                                            }
-                                            else
-                                            {
-                                                <span class="text-muted"><i class="bi bi-lock-fill me-1"></i>محجوز</span>
-                                            }
-                                        </div>
+                                <div class="timeslot-pill @(slot.IsAvailable ? "available" : "booked")"
+                                     onclick="@(slot.IsAvailable ? $"pickSlot('{slot.Time}', this)" : "")">
+                                    <div class="timeslot-time"><bdi dir="ltr">@slot.Time</bdi></div>
+                                    <div class="timeslot-status">
+                                        @if (slot.IsAvailable)
+                                        {
+                                            <span style="color: var(--positive);">@L["UI_508"]</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-truncate d-block" title="@(slot.BookedByClientName ?? L["UI_502"].Value)">@(slot.BookedByClientName ?? L["UI_502"].Value)</span>
+                                        }
                                     </div>
                                 </div>
                             }
@@ -214,27 +216,25 @@
 
                     <!-- Afternoon -->
                     <div class="mb-4">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="badge bg-primary-subtle text-primary border px-2 py-1"><i class="bi bi-sun-fill"></i></span>
-                            <h6 class="fw-bold mb-0 text-secondary">فترة الظهيرة والعصر (13:00 - 16:00)</h6>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span style="font-size: 14px; font-weight: 500; color: var(--text-primary);">@L["Book_AfternoonPeriod"]</span>
+                            <span class="clinical-token"><bdi dir="ltr">13:00 – 16:00</bdi></span>
                         </div>
-                        <div class="row g-2" id="afternoonSlotsRow">
+                        <div class="timeslot-grid" id="afternoonSlotsRow">
                             @foreach (var slot in Model.AvailableSlots.Where(s => s.Period == "ظهراً" || s.Period == "عصراً"))
                             {
-                                <div class="col-6 col-sm-4 col-md-3">
-                                    <div class="timeslot-pill @(slot.IsAvailable ? "available" : "booked")" 
-                                         onclick="@(slot.IsAvailable ? $"pickSlot('{slot.Time}', this)" : "")">
-                                        <div class="timeslot-time">@slot.Time</div>
-                                        <div class="timeslot-status">
-                                            @if (slot.IsAvailable)
-                                            {
-                                                <span class="text-success"><i class="bi bi-check-circle me-1"></i>متاح</span>
-                                            }
-                                            else
-                                            {
-                                                <span class="text-muted"><i class="bi bi-lock-fill me-1"></i>محجوز</span>
-                                            }
-                                        </div>
+                                <div class="timeslot-pill @(slot.IsAvailable ? "available" : "booked")"
+                                     onclick="@(slot.IsAvailable ? $"pickSlot('{slot.Time}', this)" : "")">
+                                    <div class="timeslot-time"><bdi dir="ltr">@slot.Time</bdi></div>
+                                    <div class="timeslot-status">
+                                        @if (slot.IsAvailable)
+                                        {
+                                            <span style="color: var(--positive);">@L["UI_508"]</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-truncate d-block" title="@(slot.BookedByClientName ?? L["UI_502"].Value)">@(slot.BookedByClientName ?? L["UI_502"].Value)</span>
+                                        }
                                     </div>
                                 </div>
                             }
@@ -243,27 +243,25 @@
 
                     <!-- Evening -->
                     <div>
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="badge bg-indigo-subtle text-indigo border px-2 py-1" style="background-color: #ede9fe; color: #4338ca;"><i class="bi bi-moon-stars-fill"></i></span>
-                            <h6 class="fw-bold mb-0 text-secondary">الفترة المسائية (16:30 - 20:00)</h6>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span style="font-size: 14px; font-weight: 500; color: var(--text-primary);">@L["Book_EveningPeriod"]</span>
+                            <span class="clinical-token"><bdi dir="ltr">16:00 – 20:00</bdi></span>
                         </div>
-                        <div class="row g-2" id="eveningSlotsRow">
+                        <div class="timeslot-grid" id="eveningSlotsRow">
                             @foreach (var slot in Model.AvailableSlots.Where(s => s.Period == "مسائي"))
                             {
-                                <div class="col-6 col-sm-4 col-md-3">
-                                    <div class="timeslot-pill @(slot.IsAvailable ? "available" : "booked")" 
-                                         onclick="@(slot.IsAvailable ? $"pickSlot('{slot.Time}', this)" : "")">
-                                        <div class="timeslot-time">@slot.Time</div>
-                                        <div class="timeslot-status">
-                                            @if (slot.IsAvailable)
-                                            {
-                                                <span class="text-success"><i class="bi bi-check-circle me-1"></i>متاح</span>
-                                            }
-                                            else
-                                            {
-                                                <span class="text-muted"><i class="bi bi-lock-fill me-1"></i>محجوز</span>
-                                            }
-                                        </div>
+                                <div class="timeslot-pill @(slot.IsAvailable ? "available" : "booked")"
+                                     onclick="@(slot.IsAvailable ? $"pickSlot('{slot.Time}', this)" : "")">
+                                    <div class="timeslot-time"><bdi dir="ltr">@slot.Time</bdi></div>
+                                    <div class="timeslot-status">
+                                        @if (slot.IsAvailable)
+                                        {
+                                            <span style="color: var(--positive);">@L["UI_508"]</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-truncate d-block" title="@(slot.BookedByClientName ?? L["UI_502"].Value)">@(slot.BookedByClientName ?? L["UI_502"].Value)</span>
+                                        }
                                     </div>
                                 </div>
                             }
@@ -273,38 +271,39 @@
             </div>
         </div>
 
-        <!-- Sticky Booking Summary Sidebar -->
+        <!-- Sticky Booking Summary -->
         <div class="col-lg-4">
-            <div class="card-modern sticky-top" style="top: 90px;">
-                <div class="card-modern-header bg-light">
-                    <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-receipt text-teal me-2" style="color: var(--primary);"></i> ملخص تفاصيل الحجز</h6>
+            <div class="card-modern sticky-top">
+                <div class="card-modern-header">
+                    <h2 class="card-modern-title">@L["Book_Summary"]</h2>
+                    <span class="clinical-token clinical-token-ar" id="summaryDurationBadge">@L["Book_Minutes60"]</span>
                 </div>
 
                 <div class="card-modern-body">
-                    <div class="mb-3 pb-3 border-bottom">
-                        <span class="text-muted small d-block mb-1">المريض المستفيد:</span>
-                        <div class="fw-bold text-dark fs-6" id="summaryClient">-- لم يتم التحديد --</div>
+                    <div class="mb-3 pb-3 border-bottom" style="border-color: var(--border-hairline) !important;">
+                        <span class="text-muted small d-block mb-1">@L["Book_Patient"]</span>
+                        <div style="font-weight: 500; color: var(--text-primary);" id="summaryClient">@L["Book_NotSelected"]</div>
                     </div>
 
-                    <div class="mb-3 pb-3 border-bottom">
-                        <span class="text-muted small d-block mb-1">الأخصائي المعالج:</span>
-                        <div class="fw-bold text-teal fs-6" id="summaryTherapist" style="color: var(--primary);">-- لم يتم التحديد --</div>
+                    <div class="mb-3 pb-3 border-bottom" style="border-color: var(--border-hairline) !important;">
+                        <span class="text-muted small d-block mb-1">@L["Book_Therapist"]</span>
+                        <div style="font-weight: 500; color: var(--text-primary);" id="summaryTherapist">@L["Book_NotSelected"]</div>
                     </div>
 
-                    <div class="mb-3 pb-3 border-bottom">
-                        <span class="text-muted small d-block mb-1">تاريخ وموعد الجلسة:</span>
-                        <div class="fw-bold text-dark" id="summaryDate">@Model.SelectedDate.ToString("yyyy-MM-dd")</div>
-                        <div class="fw-bold fs-5 mt-1 text-primary" id="summaryTime">-- اختر الفترة الزمنية --</div>
-                        <span class="badge bg-light text-muted border mt-1" id="summaryDurationBadge">جلسة تأهيل 60 دقيقة (ساعة)</span>
+                    <div class="mb-3 pb-3 border-bottom" style="border-color: var(--border-hairline) !important;">
+                        <span class="text-muted small d-block mb-1">@L["Common_Date"]</span>
+                        <div class="mono" style="font-weight: 500; color: var(--text-primary);" id="summaryDate"><bdi dir="ltr">@Model.SelectedDate.ToString("yyyy-MM-dd")</bdi></div>
+                        <div class="mt-1" style="font-size: 15px; font-weight: 500; color: var(--text-muted);" id="summaryTime">@L["Book_ChooseSlot"]</div>
                     </div>
 
                     <div class="mb-4">
-                        <span class="text-muted small d-block mb-1">البرنامج العلاجي:</span>
-                        <div class="small text-secondary" id="summaryPlan">جلسة استشارة / تقييم أولي</div>
+                        <span class="text-muted small d-block mb-1">@L["Book_TreatmentPlan"]</span>
+                        <div class="small text-secondary" id="summaryPlan">@L["Common_ConsultationEval"]</div>
                     </div>
 
-                    <button type="submit" class="btn btn-modern btn-modern-primary w-100 py-3 fs-6" id="submitBookingBtn" disabled>
-                        <i class="bi bi-calendar-check-fill me-2"></i> تأكيد حجز الموعد &larr;
+                    <button type="submit" class="btn-modern btn-modern-primary btn-lg w-100" id="submitBookingBtn" disabled>
+                        <span>@L["Book_ConfirmButton"]</span>
+                        <i class="bi @(isRtl ? "bi-arrow-left" : "bi-arrow-right")"></i>
                     </button>
                 </div>
             </div>
@@ -354,24 +353,19 @@
 
             const noFound = document.getElementById('noPatientsFound');
             if (noFound) {
-                if (visibleCount === 0) {
-                    noFound.classList.remove('d-none');
-                } else {
-                    noFound.classList.add('d-none');
-                }
+                noFound.classList.toggle('d-none', visibleCount !== 0);
             }
         }
 
         function selectPatient(id, name, phone) {
             const selectEl = document.getElementById('clientSelect');
             if (selectEl) selectEl.value = id;
-            
+
             document.getElementById('patientSearchInput').value = `${name} (${phone})`;
-            
+
             document.querySelectorAll('.patient-item').forEach(item => {
                 const isMatch = item.dataset.id === id;
                 item.classList.toggle('active', isMatch);
-                item.classList.toggle('bg-teal-subtle', isMatch);
                 const check = item.querySelector('.check-icon');
                 if (check) check.classList.toggle('d-none', !isMatch);
             });
@@ -380,7 +374,6 @@
             updateSummary();
         }
 
-        // Close dropdown when clicking outside
         document.addEventListener('click', function(e) {
             const wrapper = document.getElementById('patientDropdownWrapper');
             if (wrapper && !wrapper.contains(e.target)) {
@@ -398,23 +391,49 @@
             loadSlotsAjax();
         }
 
-        function pickSlot(time, element) {
-            document.querySelectorAll('.timeslot-pill').forEach(el => el.classList.remove('selected'));
-            if (element) element.classList.add('selected');
-
-            document.getElementById('selectedTimeInput').value = time;
-            document.getElementById('summaryTime').innerText = "الساعة: " + time;
-            validateAndEnableSubmit();
-        }
-
-        function setQuickDate(daysOffset) {
+        function formatOffsetDate(daysOffset) {
             const d = new Date();
             d.setDate(d.getDate() + daysOffset);
             const yyyy = d.getFullYear();
             const mm = String(d.getMonth() + 1).padStart(2, '0');
             const dd = String(d.getDate()).padStart(2, '0');
-            const str = `${yyyy}-${mm}-${dd}`;
-            document.getElementById('dateInput').value = str;
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function syncQuickDateActive() {
+            const val = document.getElementById('dateInput')?.value || '';
+            document.querySelectorAll('.quick-date-chip').forEach(btn => {
+                const offset = parseInt(btn.dataset.offset || '0', 10);
+                btn.classList.toggle('active', val === formatOffsetDate(offset));
+            });
+        }
+
+        function setSummaryTimeDisplay(time) {
+            const el = document.getElementById('summaryTime');
+            if (!el) return;
+            if (time) {
+                el.classList.add('mono');
+                el.style.color = 'var(--accent)';
+                el.innerHTML = `<bdi dir="ltr">${time}</bdi>`;
+            } else {
+                el.classList.remove('mono');
+                el.style.color = 'var(--text-muted)';
+                el.innerText = '@L["Book_ChooseSlot"]';
+            }
+        }
+
+        function pickSlot(time, element) {
+            document.querySelectorAll('.timeslot-pill').forEach(el => el.classList.remove('selected'));
+            if (element) element.classList.add('selected');
+
+            document.getElementById('selectedTimeInput').value = time;
+            setSummaryTimeDisplay(time);
+            validateAndEnableSubmit();
+        }
+
+        function setQuickDate(daysOffset) {
+            document.getElementById('dateInput').value = formatOffsetDate(daysOffset);
+            syncQuickDateActive();
             loadSlotsAjax();
         }
 
@@ -424,6 +443,7 @@
             const spinner = document.getElementById('slotsLoadingSpinner');
             if (!therapistSelect || !dateInput) return;
 
+            syncQuickDateActive();
             const therapistId = therapistSelect.value;
             const date = dateInput.value;
             updateSummary();
@@ -449,27 +469,27 @@
             const morningRow = document.getElementById('morningSlotsRow');
             const afternoonRow = document.getElementById('afternoonSlotsRow');
             const eveningRow = document.getElementById('eveningSlotsRow');
-
             if (!morningRow || !afternoonRow || !eveningRow) return;
 
             morningRow.innerHTML = '';
             afternoonRow.innerHTML = '';
             eveningRow.innerHTML = '';
 
-            const selectedTime = document.getElementById('selectedTimeInput').value;
+            const selectedInput = document.getElementById('selectedTimeInput');
+            const selectedTime = selectedInput.value;
+            let stillValid = false;
 
             slots.forEach(slot => {
                 const isSelected = slot.time === selectedTime && slot.isAvailable;
+                if (isSelected) stillValid = true;
                 const html = `
-                    <div class="col-6 col-sm-4 col-md-3">
-                        <div class="timeslot-pill ${slot.isAvailable ? 'available' : 'booked'} ${isSelected ? 'selected' : ''}" 
-                             onclick="${slot.isAvailable ? `pickSlot('${slot.time}', this)` : ''}">
-                            <div class="timeslot-time">${slot.time}</div>
-                            <div class="timeslot-status">
-                                ${slot.isAvailable 
-                                    ? '<span class="text-success"><i class="bi bi-check-circle me-1"></i>متاح</span>' 
-                                    : `<span class="text-muted text-truncate d-block" title="${slot.bookedBy || 'محجوز'}"><i class="bi bi-lock-fill me-1"></i>${slot.bookedBy || 'محجوز'}</span>`}
-                            </div>
+                    <div class="timeslot-pill ${slot.isAvailable ? 'available' : 'booked'} ${isSelected ? 'selected' : ''}"
+                         onclick="${slot.isAvailable ? `pickSlot('${slot.time}', this)` : ''}">
+                        <div class="timeslot-time"><bdi dir="ltr">${slot.time}</bdi></div>
+                        <div class="timeslot-status">
+                            ${slot.isAvailable
+                                ? '<span style="color: var(--positive);">@L["UI_508"]</span>'
+                                : `<span class="text-truncate d-block" title="${slot.bookedBy || '@L["UI_502"]'}">${slot.bookedBy || '@L["UI_502"]'}</span>`}
                         </div>
                     </div>
                 `;
@@ -482,6 +502,12 @@
                     eveningRow.insertAdjacentHTML('beforeend', html);
                 }
             });
+
+            if (selectedTime && !stillValid) {
+                selectedInput.value = '';
+                setSummaryTimeDisplay('');
+                validateAndEnableSubmit();
+            }
         }
 
         function validateAndEnableSubmit() {
@@ -496,31 +522,32 @@
         function updateSummary() {
             const clientSelect = document.getElementById('clientSelect');
             const selectedClientId = clientSelect ? clientSelect.value : null;
-            let clientName = "-- لم يتم التحديد --";
-            
+            let clientName = '@L["Book_NotSelected"]';
+
             if (selectedClientId) {
                 const activeItem = document.querySelector(`.patient-item[data-id="${selectedClientId}"]`);
                 if (activeItem) {
-                    clientName = activeItem.dataset.name + ' (' + activeItem.dataset.phone + ')';
+                    clientName = `${activeItem.dataset.name} (${activeItem.dataset.phone})`;
                 }
             }
             document.getElementById('summaryClient').innerText = clientName;
 
             const therapistSelect = document.getElementById('therapistSelect');
-            const thName = therapistSelect.options[therapistSelect.selectedIndex]?.dataset.name || therapistSelect.options[therapistSelect.selectedIndex]?.text || "--";
+            const thName = therapistSelect.options[therapistSelect.selectedIndex]?.dataset.name || therapistSelect.options[therapistSelect.selectedIndex]?.text || '@L["Book_NotSelected"]';
             document.getElementById('summaryTherapist').innerText = thName;
 
             const planSelect = document.getElementById('planSelect');
-            const planTitle = planSelect.options[planSelect.selectedIndex]?.text || "جلسة استشارة / تقييم أولي";
+            const planTitle = planSelect.options[planSelect.selectedIndex]?.text || '@L["UI_194"]';
             document.getElementById('summaryPlan').innerText = planTitle;
 
             const dateInput = document.getElementById('dateInput');
-            document.getElementById('summaryDate').innerText = dateInput ? dateInput.value : '';
+            document.getElementById('summaryDate').innerHTML = `<bdi dir="ltr">${dateInput ? dateInput.value : ''}</bdi>`;
 
             validateAndEnableSubmit();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            syncQuickDateActive();
             updateSummary();
         });
     </script>

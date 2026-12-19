@@ -1,88 +1,55 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using PhysioClinic.Data;
-using PhysioClinic.Models;
+using Microsoft.Extensions.Localization;
+using PhysioClinic.Resources;
+using PhysioFlow.Application.Features.Consultations;
+using PhysioFlow.Domain.Enums;
 
-namespace PhysioClinic.Controllers
+namespace PhysioClinic.Controllers;
+
+[Authorize(Policy = Permissions.Consultations.Write)]
+public sealed class ConsultationController : Controller
 {
-    [Authorize(Roles = $"{ClinicRoles.Admin},{ClinicRoles.Doctor}")]
-    public class ConsultationController : Controller
+    private readonly IConsultationService _consultationService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
+
+    public ConsultationController(
+        IConsultationService consultationService,
+        IStringLocalizer<SharedResource> localizer)
     {
-        private readonly PhysioDbContext _context;
+        _consultationService = consultationService;
+        _localizer = localizer;
+    }
 
-        public ConsultationController(PhysioDbContext context)
+    public async Task<IActionResult> Create(int? clientId, CancellationToken cancellationToken)
+    {
+        var model = await _consultationService.GetCreatePageAsync(clientId, cancellationToken);
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(CreateConsultationRequest request, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
         {
-            _context = context;
+            var pageData = await _consultationService.GetCreatePageAsync(request.ClientId, cancellationToken);
+            request.Clients = pageData.Clients;
+            request.Therapists = pageData.Therapists;
+            return View(request);
         }
 
-        // GET: Consultation/Create?clientId=5
-        public async Task<IActionResult> Create(int? clientId)
+        var result = await _consultationService.CreateConsultationAsync(request, cancellationToken);
+        if (!result.Succeeded)
         {
-            var consultation = new Consultation
-            {
-                ConsultationDate = DateTime.Today
-            };
-
-            if (clientId.HasValue)
-            {
-                consultation.ClientId = clientId.Value;
-                var client = await _context.Clients
-                    .Include(c => c.IntakeForms)
-                    .FirstOrDefaultAsync(c => c.Id == clientId.Value);
-
-                if (client != null)
-                {
-                    ViewBag.Client = client;
-                    var latestIntake = client.IntakeForms.OrderByDescending(i => i.CreatedAt).FirstOrDefault();
-                    if (latestIntake != null)
-                    {
-                        consultation.ChiefComplaint = $"شكوى من ألم في {latestIntake.BodyPart} - ({latestIntake.InjuryType}). شدة الألم: {latestIntake.PainLevel}/10.";
-                    }
-                }
-            }
-
-            ViewBag.Clients = new SelectList(await _context.Clients.OrderBy(c => c.FullName).ToListAsync(), "Id", "FullName", clientId);
-            ViewBag.Therapists = new SelectList(await _context.Therapists.Where(t => t.IsActive).OrderBy(t => t.FullName).ToListAsync(), "Id", "FullName");
-
-            return View(consultation);
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            var pageData = await _consultationService.GetCreatePageAsync(request.ClientId, cancellationToken);
+            request.Clients = pageData.Clients;
+            request.Therapists = pageData.Therapists;
+            return View(request);
         }
 
-        // POST: Consultation/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Consultation consultation)
-        {
-            if (ModelState.IsValid)
-            {
-                consultation.CreatedAt = DateTime.UtcNow;
-                _context.Consultations.Add(consultation);
-                await _context.SaveChangesAsync();
-
-                TempData["SuccessMessage"] = "تم تسجيل الاستشارة والتشخيص السريري بنجاح!";
-                return RedirectToAction("Details", "Clients", new { id = consultation.ClientId });
-            }
-
-            ViewBag.Clients = new SelectList(await _context.Clients.OrderBy(c => c.FullName).ToListAsync(), "Id", "FullName", consultation.ClientId);
-            ViewBag.Therapists = new SelectList(await _context.Therapists.Where(t => t.IsActive).OrderBy(t => t.FullName).ToListAsync(), "Id", "FullName", consultation.TherapistId);
-            return View(consultation);
-        }
-
-        // GET: Consultation/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null) return NotFound();
-
-            var consultation = await _context.Consultations
-                .Include(c => c.Client)
-                .Include(c => c.Therapist)
-                .Include(c => c.TreatmentPlans)
-                .FirstOrDefaultAsync(m => m.Id == id);
-
-            if (consultation == null) return NotFound();
-
-            return View(consultation);
-        }
+        TempData["SuccessMessage"] = _localizer["Consultations_CreatedSuccess"].Value;
+        return RedirectToAction("Create", "TreatmentPlan", new { clientId = request.ClientId, consultationId = result.Value });
     }
 }

@@ -1,70 +1,81 @@
-@model PhysioClinic.Models.Client
+@model CreateClientRequest
 @{
-    ViewData["Title"] = "تسجيل ملف مريض جديد";
+    ViewData["Title"] = L["Patients_CreateTitle"].Value;
 }
 
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="clinic-card">
-            <div class="clinic-card-header">
-                <h5 class="fw-bold mb-0"><i class="bi bi-person-plus text-teal me-2" style="color: #0d9488;"></i> تسجيل ملف مريض جديد</h5>
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">@L["Patients_CreateTitle"]</h1>
+                <p class="page-subtitle">@L["Patients_Subtitle"]</p>
             </div>
-            <div class="p-4">
+            <a asp-action="Index" class="btn-modern btn-modern-outline">
+                <i class="bi bi-arrow-right"></i>
+                <span>@L["Patients_Title"]</span>
+            </a>
+        </div>
+
+        <div class="card-modern">
+            <div class="card-modern-body">
                 <form asp-action="Create" method="post">
                     @Html.AntiForgeryToken()
-                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div asp-validation-summary="ModelOnly" class="clinic-alert clinic-alert-danger mb-4"></div>
 
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label asp-for="FullName" class="form-label fw-bold">الاسم الكامل <span class="text-danger">*</span></label>
-                            <input asp-for="FullName" class="form-control" placeholder="الاسم ثلاثي أو رباعي" />
-                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                            <label asp-for="FullName" class="form-label-modern">@L["Patients_FullName"] <span class="text-danger">*</span></label>
+                            <input asp-for="FullName" class="form-control-modern" placeholder="@L["UI_234"]" />
+                            <span asp-validation-for="FullName" class="text-danger small d-block mt-1"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label asp-for="Phone" class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
-                            <input asp-for="Phone" class="form-control" placeholder="07XXXXXXXX أو +962 7 8xxx xxxx" />
-                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                            <label asp-for="Phone" class="form-label-modern">@L["Patients_Phone"] <span class="text-danger">*</span></label>
+                            <input asp-for="Phone" type="tel" class="form-control-modern ltr-input mono" placeholder="+962 7 8000 0000" />
+                            <span asp-validation-for="Phone" class="text-danger small d-block mt-1"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label asp-for="Email" class="form-label fw-bold">البريد الإلكتروني</label>
-                            <input asp-for="Email" type="email" class="form-control" />
-                            <span asp-validation-for="Email" class="text-danger small"></span>
+                            <label asp-for="Email" class="form-label-modern">@L["Auth_Email"]</label>
+                            <input asp-for="Email" type="email" class="form-control-modern ltr-input mono" placeholder="name@example.com" />
+                            <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
                         </div>
 
                         <div class="col-md-3">
-                            <label asp-for="Gender" class="form-label fw-bold">الجنس</label>
-                            <select asp-for="Gender" class="form-select">
-                                <option value="Male">ذكر</option>
-                                <option value="Female">أنثى</option>
+                            <label asp-for="Gender" class="form-label-modern">@L["Patients_Gender"]</label>
+                            <select asp-for="Gender" class="form-select-modern">
+                                <option value="Male">@L["Common_Male"]</option>
+                                <option value="Female">@L["Common_Female"]</option>
                             </select>
                         </div>
 
                         <div class="col-md-3">
-                            <label asp-for="DateOfBirth" class="form-label fw-bold">تاريخ الميلاد</label>
-                            <input asp-for="DateOfBirth" type="date" class="form-control" />
+                            <label asp-for="DateOfBirth" class="form-label-modern">@L["Patients_DateOfBirth"]</label>
+                            <input asp-for="DateOfBirth" type="date" class="form-control-modern mono" />
                         </div>
 
                         <div class="col-md-6">
-                            <label asp-for="Occupation" class="form-label fw-bold">المهنة / طبيعة النشاط</label>
-                            <input asp-for="Occupation" class="form-control" placeholder="مثال: مهندس، معلم، رياضي..." />
+                            <label asp-for="Occupation" class="form-label-modern">@L["UI_224"]</label>
+                            <input asp-for="Occupation" class="form-control-modern" placeholder="@L["UI_273"]" />
                         </div>
 
                         <div class="col-md-6">
-                            <label asp-for="EmergencyContact" class="form-label fw-bold">جهة اتصال الطوارئ</label>
-                            <input asp-for="EmergencyContact" class="form-control" placeholder="الاسم ورقم الهاتف والقرابة" />
+                            <label asp-for="EmergencyContact" class="form-label-modern">@L["Patients_EmergencyContact"]</label>
+                            <input asp-for="EmergencyContact" class="form-control-modern" placeholder="@L["UI_168"]" />
                         </div>
 
                         <div class="col-12">
-                            <label asp-for="Notes" class="form-label fw-bold">ملاحظات عامة</label>
-                            <textarea asp-for="Notes" rows="3" class="form-control"></textarea>
+                            <label asp-for="Notes" class="form-label-modern">@L["UI_399"]</label>
+                            <textarea asp-for="Notes" rows="3" class="form-control-modern" placeholder="@L["UI_187"]"></textarea>
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-between mt-4">
-                        <a asp-action="Index" class="btn btn-outline-secondary">إلغاء</a>
-                        <button type="submit" class="btn btn-clinic-primary px-4">حفظ الملف &larr;</button>
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top" style="border-color: var(--border-hairline) !important;">
+                        <a asp-action="Index" class="btn-modern btn-modern-outline">@L["Common_Cancel"]</a>
+                        <button type="submit" class="btn-modern btn-modern-primary">
+                            <span>@L["UI_449"]</span>
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
                     </div>
                 </form>
             </div>

@@ -1,147 +1,98 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using PhysioClinic.Data;
-using PhysioClinic.Models;
+using Microsoft.Extensions.Localization;
+using PhysioClinic.Resources;
+using PhysioFlow.Application.Features.TreatmentPlans;
+using PhysioFlow.Domain.Enums;
 
-namespace PhysioClinic.Controllers
+namespace PhysioClinic.Controllers;
+
+[Authorize(Policy = Permissions.TreatmentPlans.Read)]
+public sealed class TreatmentPlanController : Controller
 {
-    [Authorize]
-    public class TreatmentPlanController : Controller
+    private readonly ITreatmentPlanService _treatmentPlanService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
+
+    public TreatmentPlanController(
+        ITreatmentPlanService treatmentPlanService,
+        IStringLocalizer<SharedResource> localizer)
     {
-        private readonly PhysioDbContext _context;
+        _treatmentPlanService = treatmentPlanService;
+        _localizer = localizer;
+    }
 
-        public TreatmentPlanController(PhysioDbContext context)
+    public async Task<IActionResult> Index(string? status, int page = 1, CancellationToken cancellationToken = default)
+    {
+        ViewBag.CurrentStatus = status;
+        var paged = await _treatmentPlanService.GetPlansAsync(status, page, 24, cancellationToken);
+        return View(paged);
+    }
+
+    [Authorize(Policy = Permissions.TreatmentPlans.Write)]
+    public async Task<IActionResult> Create(int? clientId, int? consultationId, CancellationToken cancellationToken)
+    {
+        var model = await _treatmentPlanService.GetCreatePageAsync(clientId, consultationId, cancellationToken);
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.TreatmentPlans.Write)]
+    public async Task<IActionResult> Create(CreateTreatmentPlanRequest request, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
         {
-            _context = context;
+            var pageData = await _treatmentPlanService.GetCreatePageAsync(request.ClientId, request.ConsultationId, cancellationToken);
+            request.Clients = pageData.Clients;
+            request.Therapists = pageData.Therapists;
+            return View(request);
         }
 
-        // GET: TreatmentPlan
-        public async Task<IActionResult> Index(string? status)
+        var result = await _treatmentPlanService.CreatePlanAsync(request, cancellationToken);
+        if (!result.Succeeded)
         {
-            var query = _context.TreatmentPlans
-                .Include(tp => tp.Client)
-                .Include(tp => tp.Therapist)
-                .AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(status))
-            {
-                query = query.Where(tp => tp.Status == status);
-                ViewBag.CurrentStatus = status;
-            }
-
-            var plans = await query
-                .OrderByDescending(tp => tp.CreatedAt)
-                .ToListAsync();
-
-            return View(plans);
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value);
+            var pageData = await _treatmentPlanService.GetCreatePageAsync(request.ClientId, request.ConsultationId, cancellationToken);
+            request.Clients = pageData.Clients;
+            request.Therapists = pageData.Therapists;
+            return View(request);
         }
 
-        // GET: TreatmentPlan/Create?clientId=5&consultationId=2
-        [Authorize(Roles = $"{ClinicRoles.Admin},{ClinicRoles.Doctor}")]
-        public async Task<IActionResult> Create(int? clientId, int? consultationId)
+        TempData["SuccessMessage"] = _localizer["Plans_CreatedSuccess"].Value;
+        return RedirectToAction(nameof(Details), new { id = result.Value });
+    }
+
+    public async Task<IActionResult> Details(int? id, CancellationToken cancellationToken)
+    {
+        if (id is null)
         {
-            var plan = new TreatmentPlan
-            {
-                StartDate = DateTime.Today,
-                ExpectedEndDate = DateTime.Today.AddDays(30),
-                TotalSessions = 10,
-                Frequency = "3 جلسات أسبوعياً",
-                Status = "Active"
-            };
-
-            if (clientId.HasValue)
-            {
-                plan.ClientId = clientId.Value;
-                var client = await _context.Clients
-                    .Include(c => c.Consultations)
-                    .FirstOrDefaultAsync(c => c.Id == clientId.Value);
-
-                if (client != null)
-                {
-                    ViewBag.Client = client;
-                }
-            }
-
-            if (consultationId.HasValue)
-            {
-                plan.ConsultationId = consultationId.Value;
-                var consultation = await _context.Consultations.FindAsync(consultationId.Value);
-                if (consultation != null)
-                {
-                    plan.TherapistId = consultation.TherapistId;
-                    plan.Title = $"خطة علاج: {consultation.Diagnosis}";
-                }
-            }
-
-            ViewBag.Clients = new SelectList(await _context.Clients.OrderBy(c => c.FullName).ToListAsync(), "Id", "FullName", clientId);
-            ViewBag.Therapists = new SelectList(await _context.Therapists.Where(t => t.IsActive).OrderBy(t => t.FullName).ToListAsync(), "Id", "FullName", plan.TherapistId);
-            ViewBag.Consultations = new SelectList(await _context.Consultations.OrderByDescending(c => c.ConsultationDate).ToListAsync(), "Id", "Diagnosis", consultationId);
-
-            return View(plan);
+            return NotFound();
         }
 
-        // POST: TreatmentPlan/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = $"{ClinicRoles.Admin},{ClinicRoles.Doctor}")]
-        public async Task<IActionResult> Create(TreatmentPlan plan)
+        var plan = await _treatmentPlanService.GetPlanDetailsAsync(id.Value, cancellationToken);
+        if (plan is null)
         {
-            if (ModelState.IsValid)
-            {
-                plan.CreatedAt = DateTime.UtcNow;
-                _context.TreatmentPlans.Add(plan);
-                await _context.SaveChangesAsync();
-
-                TempData["SuccessMessage"] = "تم إنشاء وتفعيل الخطة العلاجية بنجاح!";
-                return RedirectToAction(nameof(Details), new { id = plan.Id });
-            }
-
-            ViewBag.Clients = new SelectList(await _context.Clients.OrderBy(c => c.FullName).ToListAsync(), "Id", "FullName", plan.ClientId);
-            ViewBag.Therapists = new SelectList(await _context.Therapists.Where(t => t.IsActive).OrderBy(t => t.FullName).ToListAsync(), "Id", "FullName", plan.TherapistId);
-            ViewBag.Consultations = new SelectList(await _context.Consultations.OrderByDescending(c => c.ConsultationDate).ToListAsync(), "Id", "Diagnosis", plan.ConsultationId);
-            return View(plan);
+            return NotFound();
         }
 
-        // GET: TreatmentPlan/Details/5
-        public async Task<IActionResult> Details(int? id)
+        return View(plan);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = Permissions.TreatmentPlans.Write)]
+    public async Task<IActionResult> IncrementSession(int id, string? concurrencyStamp, CancellationToken cancellationToken)
+    {
+        var result = await _treatmentPlanService.IncrementSessionAsync(id, concurrencyStamp, cancellationToken);
+        if (!result.Succeeded)
         {
-            if (id == null) return NotFound();
-
-            var plan = await _context.TreatmentPlans
-                .Include(tp => tp.Client)
-                .Include(tp => tp.Therapist)
-                .Include(tp => tp.Consultation)
-                .Include(tp => tp.Appointments.OrderByDescending(a => a.AppointmentDate))
-                .FirstOrDefaultAsync(m => m.Id == id);
-
-            if (plan == null) return NotFound();
-
-            return View(plan);
+            TempData["ErrorMessage"] = result.ErrorMessage ?? _localizer["Error_OperationFailed"].Value;
+        }
+        else
+        {
+            TempData["SuccessMessage"] = _localizer["Plans_SessionIncremented"].Value;
         }
 
-        // POST: TreatmentPlan/IncrementSession/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = $"{ClinicRoles.Admin},{ClinicRoles.Doctor}")]
-        public async Task<IActionResult> IncrementSession(int id)
-        {
-            var plan = await _context.TreatmentPlans.FindAsync(id);
-            if (plan != null)
-            {
-                if (plan.CompletedSessions < plan.TotalSessions)
-                {
-                    plan.CompletedSessions++;
-                    if (plan.CompletedSessions >= plan.TotalSessions)
-                    {
-                        plan.Status = "Completed";
-                    }
-                    await _context.SaveChangesAsync();
-                    TempData["SuccessMessage"] = $"تم تسجيل إتمام الجلسة رقم {plan.CompletedSessions} بنجاح!";
-                }
-            }
-            return RedirectToAction(nameof(Details), new { id });
-        }
+        return RedirectToAction(nameof(Details), new { id });
     }
 }

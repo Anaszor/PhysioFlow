@@ -1,100 +1,157 @@
 @model PhysioClinic.ViewModels.LoginViewModel
 @{
-    ViewData["Title"] = "تسجيل الدخول";
-    Layout = null; // Clean dedicated full-page auth layout
+    var currentLang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("en", StringComparison.OrdinalIgnoreCase) ? "en" : "ar";
+    var isRtl = currentLang == "ar";
+    ViewData["Title"] = L["Auth_SignInButton"].Value;
+    Layout = null;
 }
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="@currentLang" dir="@(isRtl ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>تسجيل الدخول - فيزيو فلو | PhysioFlow Clinic</title>
+    <title>@L["Auth_SignInButton"] — PhysioFlow</title>
 
-    <!-- Local Bootstrap 5.3 RTL CSS -->
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
-    <!-- Local Bootstrap Icons -->
+    <!-- Google Fonts: IBM Plex Sans Arabic + IBM Plex Sans + IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
     <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
-    <!-- PhysioFlow Modern Design System -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 
     <style>
-        body {
-            background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 50%, #e0f2fe 100%);
+        body.auth-page {
+            background-color: var(--bg-app);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
-            font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 24px 16px;
         }
 
         .auth-container {
             width: 100%;
-            max-width: 480px;
+            max-width: 440px;
+        }
+
+        .auth-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .auth-card {
-            background: #ffffff;
-            border-radius: 1.25rem;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
-            padding: 2.25rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-panel);
+            box-shadow: var(--shadow-float);
+            padding: 28px;
         }
 
-        .auth-brand-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 1rem;
-            background: var(--primary-gradient);
-            color: #ffffff;
+        .auth-divider {
+            height: 1px;
+            background-color: var(--border-hairline);
+            margin: 24px 0;
+        }
+
+        .demo-account-row {
+            width: 100%;
+            background-color: var(--bg-app);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-control);
+            padding: 10px 12px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 1.85rem;
-            box-shadow: 0 10px 20px rgba(13, 148, 136, 0.3);
-            margin: 0 auto 1.25rem auto;
-        }
-
-        .demo-account-pill {
-            background-color: var(--slate-50);
-            border: 1px dashed var(--slate-300);
-            border-radius: 0.75rem;
-            padding: 0.85rem 1rem;
+            justify-content: space-between;
+            gap: 12px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            text-align: start;
+            transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
         }
 
-        .demo-account-pill:hover {
-            border-color: var(--primary);
-            background-color: var(--primary-subtle);
-            transform: translateY(-2px);
+        .demo-account-row:hover {
+            background-color: var(--bg-raised);
+            border-color: var(--border-strong);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-inline-start: 40px;
+            padding-inline-end: 12px;
+        }
+
+        .password-toggle-btn {
+            position: absolute;
+            inset-inline-end: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: var(--radius-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+        }
+
+        .password-toggle-btn:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-raised);
         }
     </style>
 </head>
-<body>
+<body class="auth-page">
     <div class="auth-container">
-        <!-- Brand Logo Header -->
-        <div class="text-center mb-4">
-            <div class="auth-brand-icon">
+        <!-- Brand Header -->
+        <div class="auth-brand">
+            <div class="brand-icon-box" style="width: 40px; height: 40px;" aria-hidden="true">
                 <i class="bi bi-activity"></i>
             </div>
-            <h3 class="fw-bold mb-1 text-dark">Physio<span style="color: var(--primary);">Flow</span></h3>
-            <p class="text-muted small">نظام إدارة عيادات العلاج الطبيعي والتأهيل السريري</p>
+            <div>
+                <div class="brand-wordmark" style="font-size: 18px;"><bdi dir="ltr">PhysioFlow</bdi></div>
+                <span class="brand-subtitle">@L["App_Subtitle"]</span>
+            </div>
+            <form asp-controller="Home" asp-action="SetLanguage" method="post" class="ms-auto m-0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="culture" value="@(isRtl ? "en" : "ar")" />
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                <button type="submit" class="btn-modern btn-modern-soft btn-sm">
+                    <i class="bi bi-translate"></i>
+                    <span>@(isRtl ? "EN" : "العربية")</span>
+                </button>
+            </form>
         </div>
 
-        <!-- Main Login Card -->
+        <!-- Login Surface -->
         <div class="auth-card">
-            <div class="mb-4 text-center">
-                <h5 class="fw-bold text-dark mb-1">تسجيل دخول الطاقم الطبي</h5>
-                <span class="text-muted small">أدخل بريدك الإلكتروني وكلمة المرور للوصول للنظام</span>
+            <div class="mb-4">
+                <h1 style="font-size: 20px; margin-bottom: 4px;">@L["Auth_LoginTitle"]</h1>
+                <p class="text-muted small mb-0">@L["Auth_LoginSubtitle"]</p>
             </div>
 
             @if (TempData["SuccessMessage"] != null)
             {
-                <div class="alert alert-success d-flex align-items-center gap-2 py-2 small mb-3 rounded-3">
-                    <i class="bi bi-check-circle-fill text-success"></i>
-                    <div>@TempData["SuccessMessage"]</div>
+                <div class="clinic-alert clinic-alert-success mb-3" role="alert">
+                    <i class="bi bi-check-circle"></i>
+                    <span>@TempData["SuccessMessage"]</span>
                 </div>
             }
 
@@ -102,97 +159,81 @@
                 @Html.AntiForgeryToken()
                 <input type="hidden" asp-for="ReturnUrl" />
 
-                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-3 rounded-3"></div>
+                <div asp-validation-summary="ModelOnly" class="clinic-alert clinic-alert-danger mb-3"></div>
 
-                <!-- Email Field -->
                 <div class="mb-3">
-                    <label asp-for="Email" class="form-label-modern small">البريد الإلكتروني المهني</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
-                        <input asp-for="Email" id="emailInput" class="form-control form-control-modern border-start-0" placeholder="name@physioflow.com" autocomplete="email" />
-                    </div>
-                    <span asp-validation-for="Email" class="text-danger small"></span>
+                    <label asp-for="Email" class="form-label-modern">@L["Auth_Email"]</label>
+                    <input asp-for="Email" id="emailInput" type="email" class="form-control-modern ltr-input" placeholder="name@physioflow.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
                 </div>
 
-                <!-- Password Field -->
                 <div class="mb-3">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <label asp-for="Password" class="form-label-modern small mb-0">كلمة المرور</label>
-                    </div>
-                    <div class="input-group">
-                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-shield-lock"></i></span>
-                        <input asp-for="Password" id="passwordInput" type="password" class="form-control form-control-modern border-start-0" placeholder="••••••••" autocomplete="current-password" />
-                        <button class="btn btn-outline-secondary border-start-0 border-end-0 bg-white text-muted" type="button" onclick="togglePasswordVisibility()">
+                    <label asp-for="Password" class="form-label-modern">@L["Auth_Password"]</label>
+                    <div class="password-wrap">
+                        <input asp-for="Password" id="passwordInput" type="password" class="form-control-modern ltr-input" placeholder="@L["Auth_Password"]" autocomplete="current-password" />
+                        <button class="password-toggle-btn" type="button" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
                             <i class="bi bi-eye" id="eyeIcon"></i>
                         </button>
                     </div>
-                    <span asp-validation-for="Password" class="text-danger small"></span>
+                    <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
                 </div>
 
-                <!-- Remember Me & Policy Note -->
-                <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="d-flex align-items-center mb-4">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" asp-for="RememberMe" id="rememberMeCheck" />
-                        <label class="form-check-label text-muted small" for="rememberMeCheck">
-                            تذكرني على هذا الجهاز
+                        <label class="form-check-label text-secondary small" for="rememberMeCheck">
+                            @L["Auth_RememberMe"]
                         </label>
                     </div>
                 </div>
 
-                <!-- Submit Button -->
-                <button type="submit" class="btn btn-modern btn-modern-primary w-100 py-2 fs-6">
-                    <i class="bi bi-box-arrow-in-left me-1"></i> تسجيل الدخول
+                <button type="submit" class="btn-modern btn-modern-primary btn-lg w-100">
+                    <span>@L["Auth_SignInButton"]</span>
                 </button>
             </form>
 
-            <hr class="my-4 text-muted" />
+            <div class="auth-divider"></div>
 
-            <!-- One-Click Quick Role Switcher for Instant Testing -->
+            <!-- Demo Role Quick Fill -->
             <div>
                 <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="fw-bold small text-dark"><i class="bi bi-key-fill text-warning me-1"></i> تجربة سريعة للأدوار (Demo):</span>
-                    <span class="badge bg-light text-muted border" style="font-size: 0.7rem;">انقر للتعبئة الفورية</span>
+                    <span style="font-size: 13px; font-weight: 500; color: var(--text-primary);">@L["Auth_DemoAccounts"]</span>
+                    <span class="text-muted small">@L["Auth_ClickToFill"]</span>
                 </div>
 
                 <div class="d-flex flex-column gap-2">
-                    <div class="demo-account-pill d-flex align-items-center justify-content-between" onclick="fillCredentials('admin@physioflow.com', 'Admin@123')">
+                    <button type="button" class="demo-account-row" onclick="fillCredentials('admin@physioflow.com', 'Admin@123')">
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-purple text-white rounded-pill px-2 py-1" style="background-color: #6366f1;">Admin</span>
-                            <span class="small fw-bold text-dark">مدير النظام (كامل الصلاحيات)</span>
+                            <span class="clinical-token"><bdi dir="ltr">Admin</bdi></span>
+                            <span class="small" style="color: var(--text-primary);">@L["Role_Admin"]</span>
                         </div>
-                        <i class="bi bi-arrow-left text-muted"></i>
-                    </div>
+                        <i class="bi @(isRtl ? "bi-arrow-left" : "bi-arrow-right") text-muted"></i>
+                    </button>
 
-                    <div class="demo-account-pill d-flex align-items-center justify-content-between" onclick="fillCredentials('firas@physioflow.com', 'Doctor@123')">
+                    <button type="button" class="demo-account-row" onclick="fillCredentials('doctor@physioflow.com', 'Doctor@123')">
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge text-white rounded-pill px-2 py-1" style="background-color: #0d9488;">Doctor</span>
-                            <span class="small fw-bold text-dark">أخصائي معالج (فحص، خطط، إنجاز)</span>
+                            <span class="clinical-token"><bdi dir="ltr">Doctor</bdi></span>
+                            <span class="small" style="color: var(--text-primary);">@L["Role_Doctor"]</span>
                         </div>
-                        <i class="bi bi-arrow-left text-muted"></i>
-                    </div>
+                        <i class="bi @(isRtl ? "bi-arrow-left" : "bi-arrow-right") text-muted"></i>
+                    </button>
 
-                    <div class="demo-account-pill d-flex align-items-center justify-content-between" onclick="fillCredentials('reception@physioflow.com', 'Recep@123')">
+                    <button type="button" class="demo-account-row" onclick="fillCredentials('reception@physioflow.com', 'Recep@123')">
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge text-white rounded-pill px-2 py-1" style="background-color: #0284c7;">Receptionist</span>
-                            <span class="small fw-bold text-dark">موظف استقبال (حجز وتقييم أولي)</span>
+                            <span class="clinical-token"><bdi dir="ltr">Reception</bdi></span>
+                            <span class="small" style="color: var(--text-primary);">@L["Role_Receptionist"]</span>
                         </div>
-                        <i class="bi bi-arrow-left text-muted"></i>
-                    </div>
+                        <i class="bi @(isRtl ? "bi-arrow-left" : "bi-arrow-right") text-muted"></i>
+                    </button>
                 </div>
             </div>
 
-            <!-- Patient Login Notice -->
-            <div class="mt-4 p-3 rounded-3 bg-light border text-center">
-                <div class="small text-muted">
-                    <i class="bi bi-info-circle text-primary me-1"></i>
-                    <strong>سجلات المرضى:</strong>
-                    المرضى لا يمتلكون حسابات دخول، وتتم إدارتهم ومتابعة برامجهم من قِبل الطاقم الطبي والاستقبال مباشرة.
-                </div>
-            </div>
+            <p class="text-muted small mt-4 mb-0">
+                @L["Auth_StaffOnlyNotice"]
+            </p>
         </div>
     </div>
 
-    <!-- Local Bootstrap JS Bundle -->
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function fillCredentials(email, password) {
@@ -214,14 +255,13 @@
             }
         }
 
-        // Mobile-safe smooth submission (prevents iOS Chrome/Safari 302 text-file download bug)
         document.getElementById('loginForm')?.addEventListener('submit', async function (e) {
             e.preventDefault();
             const form = this;
             const submitBtn = form.querySelector('button[type="submit"]');
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> جاري التحقق والدخول...';
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span>@L["UI_413"]</span>';
             }
 
             try {
@@ -243,7 +283,6 @@
                     return;
                 }
 
-                // If error / re-displaying validation
                 document.open();
                 document.write(text);
                 document.close();
